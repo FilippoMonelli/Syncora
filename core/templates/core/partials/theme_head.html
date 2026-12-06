@@ -1,0 +1,13 @@
+{# Applica il tema prima del disegno della pagina, per evitare il lampo di colore. #}
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var d = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (!d.dataset.themePref) { try { d.dataset.themePref = localStorage.getItem("itd-theme") || "auto"; } catch (e) { d.dataset.themePref = "auto"; } }
+  function apply() { var p = d.dataset.themePref; d.dataset.theme = p === "auto" ? (mq.matches ? "dark" : "light") : p; }
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  try { localStorage.setItem("itd-theme", d.dataset.themePref); } catch (e) {}
+  window.itdSetTheme = function (t) { d.dataset.themePref = t; apply(); try { localStorage.setItem("itd-theme", t); } catch (e) {} };
+})();
+</script>

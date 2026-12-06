@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Profilo" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Profilo, aspetto e notifiche" %}</h1></div></div>
+<div class="card" style="max-width:620px"><div class="card-body">
+  <div class="who" style="margin-bottom:18px">{% avatar request.user "lg" %}<div><strong>{{ request.user|display_name }}</strong><br><span class="muted mono">{{ request.user.username }}</span>{% if is_ldap %} <span class="tag">{% translate "Active Directory" %}</span>{% endif %}</div></div>
+  <form method="post" class="form">{% csrf_token %}
+    <h3>{% translate "Aspetto" %}</h3>
+    <div class="theme-choices" role="radiogroup" aria-label="{% translate "Tema" %}">
+      {% for v, label in themes %}
+      <label class="theme-choice"><input type="radio" name="theme" value="{{ v }}" {% if form.theme.value == v %}checked{% endif %} onchange="window.itdSetTheme(this.value)">
+        <span class="tc-preview tc-{{ v }}"><i></i><b></b></span>
+        <span class="tc-name">{{ label }}</span></label>
+      {% endfor %}
+    </div>
+    <div class="help muted" style="font-size:.82rem">{% translate "La scelta vale solo per te e resta salvata nel tuo profilo, su qualsiasi computer. Puoi cambiarla in ogni momento anche dai pulsanti" %} <strong>{% translate "Chiaro / Scuro / Auto" %}</strong> {% translate "in fondo al menu laterale." %}</div>
+    <div style="max-width:280px;margin-top:10px">{% include "core/_field.html" with f=form.language %}</div>
+    <h3 style="margin-top:6px">{% translate "Dati personali" %}</h3>
+    <div class="form-row">{% include "core/_field.html" with f=form.first_name %}{% include "core/_field.html" with f=form.last_name %}</div>
+    {% include "core/_field.html" with f=form.email %}
+    <h3 style="margin-top:6px">{% translate "Notifiche via mail" %}</h3>
+    {% include "core/_field.html" with f=form.notify_email %}
+    {% include "core/_field.html" with f=form.daily_digest %}
+    <div class="help muted" style="font-size:.82rem">{% translate "Ricevi una mail quando ti viene assegnata un'attività o un progetto, e ogni mattina un riepilogo di ciò che è in ritardo o scade a breve (solo se c'è qualcosa)." %}</div>
+    {% if not is_ldap %}
+    <h3 style="margin-top:6px">{% translate "Sicurezza" %}</h3>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <span>{% translate "Doppia autenticazione" %} {% if request.user.profile.totp_enabled %}<span class="cstate cstate-ok">{% translate "Attiva" %}</span>{% else %}<span class="faint">{% translate "non attiva" %}</span>{% endif %}</span>
+      <a class="btn btn-sm" href="{% url 'profile_2fa' %}">{% if request.user.profile.totp_enabled %}{% translate "Gestisci" %}{% else %}{% translate "Attiva" context "verbo" %}{% endif %}</a></div>
+    {% endif %}
+    <div class="form-foot" style="justify-content:space-between">
+      {% if not is_ldap %}<a class="btn btn-ghost" href="{% url 'password_change' %}">{% translate "Cambia password" %}</a>{% else %}<span></span>{% endif %}
+      <button class="btn btn-primary" type="submit">{% translate "Salva" %}</button>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ request.LANGUAGE_CODE|default:'it' }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include "core/partials/theme_head.html" %}
+  <title>{% blocktranslate %}Accesso · {{ SITE_NAME }}{% endblocktranslate %}</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+  <link rel="icon" href="{% static 'core/syncora.svg' %}" type="image/svg+xml">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="card login-card">
+    <div class="brand"><img class="brand-mark" src="{% static 'core/syncora.svg' %}" alt="" width="28" height="28">{{ SITE_NAME }}</div>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+      {% if error %}<ul class="messages"><li class="error">{{ error }}</li></ul>{% endif %}
+      <div class="field">
+        <label for="id_code">{% translate "Codice di verifica" %}</label>
+        <input type="text" name="code" id="id_code" inputmode="numeric" autocomplete="one-time-code" autofocus required
+               maxlength="12" class="mono" style="font-size:1.3rem;letter-spacing:.2em;text-align:center" placeholder="123456">
+        <div class="help">{% translate "Apri l'app di autenticazione sul telefono e scrivi le 6 cifre che vedi per Syncora. Se non hai il telefono, usa uno dei codici di recupero." %}</div>
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-content:center">{% translate "Verifica" %}</button>
+      <a class="btn btn-ghost" href="{% url 'login' %}" style="justify-content:center">{% translate "Annulla" %}</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

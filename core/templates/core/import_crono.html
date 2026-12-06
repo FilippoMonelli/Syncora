@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Importa cronoprogramma" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'import_projects' %}">{% translate "Importa da Excel" %}</a></div>
+  <h1>{% translate "Importa il cronoprogramma" %}</h1>
+  <div class="sub">{% blocktranslate with sheets=sheets|length %}{{ filename }}: {{ sheets }} fogli, uno per periodo. I progetti vengono presi dal foglio scelto; le note dei fogli precedenti diventano il diario di bordo, con la data del periodo.{% endblocktranslate %}</div></div></div>
+
+<form method="get" class="card card-body form" style="margin-bottom:18px">
+  <div class="row" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end">
+    <div class="field" style="margin:0"><label>{% translate "Progetti dal foglio" %}</label>
+      <select name="sheet" onchange="this.form.submit()">{% for s in sheets %}<option value="{{ forloop.counter0 }}" {% if forloop.counter0 == ci %}selected{% endif %}>{% blocktranslate with name=s.name period=s.period|date:"M Y" items=s.items|length %}{{ name }} ({{ period }}, {{ items }} righe){% endblocktranslate %}</option>{% endfor %}</select></div>
+    <input type="hidden" name="history" value="0">
+    <label class="field-check"><input type="checkbox" name="history" value="1" {% if history %}checked{% endif %} onchange="this.form.submit()"> <span>{% translate "Usa anche i fogli precedenti (diario ricostruito, data di inizio)" %}</span></label>
+    {% if history %}<label class="field-check"><input type="checkbox" name="closed" value="1" {% if include_closed %}checked{% endif %} onchange="this.form.submit()"> <span>{% blocktranslate %}Importa anche i {{ closed_count }} progetti usciti dal cronoprogramma, come{% endblocktranslate %} <strong>{% translate "conclusi" %}</strong></span></label>{% endif %}
+  </div>
+  {% if not history %}<div class="help">{% blocktranslate with name=plan.current.name %}Viene importato solo il foglio «{{ name }}»: le sue note diventano l'ultimo aggiornamento nel diario di ogni progetto.{% endblocktranslate %}</div>{% endif %}
+  {% if skipped %}<div class="help">{% blocktranslate with skipped=skipped|join:", " %}Fogli ignorati perché non indicano un periodo o non hanno la stessa struttura: {{ skipped }}.{% endblocktranslate %}</div>{% endif %}
+</form>
+
+<form method="post" onsubmit="const b=this.querySelector('button.btn-primary');if(b.disabled)return false;b.disabled=true;b.textContent='Importazione in corso…'">{% csrf_token %}
+  <input type="hidden" name="confirm" value="1"><input type="hidden" name="sheet" value="{{ ci }}">
+  <input type="hidden" name="history" value="{% if history %}1{% else %}0{% endif %}"><input type="hidden" name="closed" value="{% if include_closed %}1{% endif %}">
+  <div class="grid grid-main">
+    <section class="card">
+      <div class="card-head"><h2>{% blocktranslate with projects=plan.projects|length %}{{ projects }} progetti{% endblocktranslate %}{% if include_closed %} {% blocktranslate with closed=plan.closed|length %}+ {{ closed }} conclusi{% endblocktranslate %}{% endif %}</h2><span class="faint">{% blocktranslate %}{{ n_log }} aggiornamenti nel diario{% endblocktranslate %}</span></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>{% translate "Area / Comune" %}</th><th>{% translate "Progetto" %}</th><th>{% translate "Referente" %}</th><th>{% translate "Scadenza" %}</th><th>{% translate "Dal" %}</th><th>{% translate "Diario" %}</th></tr></thead>
+        <tbody>{% for p in plan.projects %}<tr>
+          <td class="faint" style="font-size:.82rem">{{ p.item.area_label }}</td>
+          <td>{{ p.item.title }}{% if p.when_text and not p.due %}<div class="faint" style="font-size:.78rem">{{ p.when_text }}</div>{% endif %}</td>
+          <td>{{ p.item.owner }}</td>
+          <td style="white-space:nowrap">{{ p.due|date:"d/m/Y"|default:"—" }}</td>
+          <td style="white-space:nowrap" class="faint">{{ p.first_seen|date:"M Y"|default:"—" }}</td>
+          <td>{% if p.history %}<details><summary style="cursor:pointer">{{ p.history|length }}</summary><ul style="font-size:.8rem;margin:4px 0;padding-left:16px">{% for d, n, lines in p.history %}<li><strong>{{ n }}</strong>: {{ lines|join:" · "|truncatechars:160 }}</li>{% endfor %}</ul></details>{% else %}<span class="faint">—</span>{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    <aside class="grid">
+      <section class="card card-body form">
+        <h3 style="margin:0">{% translate "Referenti" %}</h3>
+        <div class="help">{% translate "Collegati agli utenti per nome; correggi se serve." %}</div>
+        {% for r in persons %}<div class="field" style="margin:0"><label>{{ r.name }} <span class="faint">({{ r.count }})</span></label>
+          <select name="person_{{ r.i }}"><option value="">{% translate "— nessun utente —" %}</option>{% for u in users %}<option value="{{ u.pk }}" {% if r.user and r.user.pk == u.pk %}selected{% endif %}>{{ u.get_full_name|default:u.username }}</option>{% endfor %}</select></div>{% empty %}<p class="muted">{% translate "Nessun referente indicato." %}</p>{% endfor %}
+      </section>
+      <section class="card card-body form">
+        <h3 style="margin:0">{% translate "Aree e Comuni" %}</h3>
+        <div class="help">{% translate "Le voci della prima colonna che sono Comuni vengono collegate all'ente; le altre restano come area del progetto." %}</div>
+        {% for a in areas %}<div class="field" style="margin:0"><label>{{ a.label }} <span class="faint">({{ a.count }})</span></label>
+          <select name="area_{{ a.i }}" onchange="this.nextElementSibling.hidden=this.value!=='new'">
+            <option value="" {% if not a.value %}selected{% endif %}>{% translate "Area del progetto" %}</option>
+            {% for e in entities %}<option value="e:{{ e.pk }}" {% if a.entity_pk == e.pk %}selected{% endif %}>{% blocktranslate with name=e.name %}Comune: {{ name }}{% endblocktranslate %}</option>{% endfor %}
+            <option value="new" {% if a.value == "new" %}selected{% endif %}>{% translate "Nuovo Comune…" %}</option>
+          </select><input type="text" name="area_name_{{ a.i }}" value="{{ a.name }}" {% if a.value != "new" %}hidden{% endif %} style="margin-top:4px"></div>{% endfor %}
+      </section>
+      <section class="card card-body form">
+        <label class="field-check"><input type="checkbox" name="update_existing" value="1" checked> <span>{% translate "Aggiorna i progetti già presenti con lo stesso titolo invece di duplicarli" %}</span></label>
+        <div class="form-foot"><a class="btn" href="{% url 'import_projects' %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Importa" %}</button></div>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

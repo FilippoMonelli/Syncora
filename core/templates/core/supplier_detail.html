@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ s.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'supplier_list' %}">{% translate "Fornitori" %}</a>{% if s.category %} / {{ s.category }}{% endif %}</div><h1>{{ s.name }}</h1>{% if not s.active %}<div class="sub">{% translate "Non più attivo" %}</div>{% endif %}</div>
+  <div class="actions"><a class="btn" href="{% url 'contract_create' %}?fornitore={{ s.pk }}">{% translate "＋ Contratto" %}</a><a class="btn" href="{% url 'supplier_edit' s.pk %}">{% translate "Modifica" %}</a></div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Assistenza" %}</h2></div>
+      <div class="facts">
+        {% if s.support_phone %}<div class="fact"><span class="fact-label">{% translate "Telefono assistenza" %}</span><span class="fact-value"><a href="tel:{{ s.support_phone }}">{{ s.support_phone }}</a></span></div>{% endif %}
+        {% if s.support_email %}<div class="fact"><span class="fact-label">{% translate "Email assistenza" %}</span><span class="fact-value"><a href="mailto:{{ s.support_email }}">{{ s.support_email }}</a></span></div>{% endif %}
+        {% if s.support_portal %}<div class="fact"><span class="fact-label">{% translate "Portale / ticket" %}</span><span class="fact-value"><a href="{{ s.support_portal }}" target="_blank" rel="noopener">{% translate "Apri ↗" %}</a></span></div>{% endif %}
+        {% if s.customer_code %}<div class="fact"><span class="fact-label">{% translate "Nostro codice cliente" %}</span><span class="fact-value mono">{{ s.customer_code }}</span></div>{% endif %}
+        {% if not s.support_phone and not s.support_email and not s.support_portal and not s.customer_code %}<div class="card-empty">{% translate "Nessun dato di assistenza." %}</div>{% endif %}
+      </div>
+      {% if s.notes %}<div class="card-body tl-text" style="border-top:1px solid var(--border)">{{ s.notes|urlize }}</div>{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Licenze e contratti" %} <span class="badge-count">{{ contracts|length }}</span></h2></div>
+      {% if contracts %}<ul class="list">{% for c in contracts %}
+        <li><div class="grow"><a class="title" href="{{ c.get_absolute_url }}">{{ c.name }}</a><div class="meta"><span>{{ c.get_kind_display }}</span>{% if c.reference %}<span>{{ c.reference }}</span>{% endif %}</div></div>
+          <span class="muted" style="font-size:.84rem">{{ c.end_date|date:"d/m/Y"|default:"—" }}</span><span class="cstate cstate-{{ c.state }}">{{ c.state_label }}</span></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessun contratto collegato." %}</div>{% endif %}
+    </section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="card-head"><h2>{% translate "Recapiti" %}</h2></div><div class="facts">
+      {% if s.phone %}<div class="fact"><span class="fact-label">{% translate "Telefono" %}</span><span class="fact-value"><a href="tel:{{ s.phone }}">{{ s.phone }}</a></span></div>{% endif %}
+      {% if s.email %}<div class="fact"><span class="fact-label">{% translate "Email" %}</span><span class="fact-value"><a href="mailto:{{ s.email }}">{{ s.email }}</a></span></div>{% endif %}
+      {% if s.website %}<div class="fact"><span class="fact-label">{% translate "Sito" %}</span><span class="fact-value"><a href="{{ s.website }}" target="_blank" rel="noopener">{{ s.website|cut:"https://"|cut:"http://"|truncatechars:30 }}</a></span></div>{% endif %}
+      {% if s.vat %}<div class="fact"><span class="fact-label">{% translate "P. IVA" %}</span><span class="fact-value mono">{{ s.vat }}</span></div>{% endif %}
+      {% if s.address %}<div class="fact"><span class="fact-label">{% translate "Indirizzo" %}</span><span class="fact-value">{{ s.address }}</span></div>{% endif %}
+    </div></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Referenti" %}</h2></div>
+      {% if contacts %}<ul class="list">{% for p in contacts %}
+        <li><div class="grow"><span class="title" style="font-weight:600">{{ p.name }}</span><div class="meta">{% if p.role %}<span>{{ p.role }}</span>{% endif %}{% if p.phone %}<a href="tel:{{ p.phone }}">{{ p.phone }}</a>{% endif %}{% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}{% if p.notes %}<span>{{ p.notes }}</span>{% endif %}</div></div></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessun referente." %}</div>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

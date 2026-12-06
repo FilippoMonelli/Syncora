@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Manutenzioni programmate" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Manutenzioni programmate" %}</h1><div class="sub">{% translate "Controlli periodici con checklist: ogni esecuzione viene registrata con il suo esito." %}</div></div>
+  <a class="btn btn-primary" href="{% url 'maintenance_create' %}">{% translate "＋ Nuova manutenzione" %}</a>
+</div>
+<form class="toolbar" method="get">
+  <div class="seg"><a href="?mostra=attive&ente={{ ente }}" class="{% if show == 'attive' %}on{% endif %}">{% translate "Attive" %}{% if n_late %} · <span class="due-late">{% blocktranslate %}{{ n_late }} in ritardo{% endblocktranslate %}</span>{% endif %}</a><a href="?mostra=disattivate&ente={{ ente }}" class="{% if show == 'disattivate' %}on{% endif %}">{% translate "Disattivate" %}</a><a href="?mostra=tutte&ente={{ ente }}" class="{% if show == 'tutte' %}on{% endif %}">{% translate "Tutte" %}</a></div>
+  <input type="hidden" name="mostra" value="{{ show }}">
+  {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if ente == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+</form>
+{% if plans %}
+<div class="card table-wrap"><table class="table">
+  <thead><tr><th>{% translate "Manutenzione" %}</th><th>{% translate "Frequenza" %}</th><th>{% translate "Responsabile" %}</th><th>{% translate "Ultima esecuzione" %}</th><th>{% translate "Prossima" %}</th></tr></thead>
+  <tbody>{% for p in plans %}
+    <tr class="{% if p.state == 'late' %}is-late{% endif %}">
+      <td class="t-title"><a href="{{ p.get_absolute_url }}">{{ p.name }}</a><div class="t-sub">{{ p.system }} {% include "core/partials/entities.html" with items=p.entities.all %}</div></td>
+      <td>{{ p.get_recurrence_display }}</td>
+      <td><span class="who">{% avatar p.owner "sm" %}{{ p.owner|display_name }}</span></td>
+      <td>{% if p.last_run %}{{ p.last_run.performed_at|date:"d/m/Y" }} <span class="outcome outcome-{% if p.last_run.outcome == 'ok' %}ok{% elif p.last_run.outcome == 'issues' %}issues{% else %}rolled_back{% endif %}">{{ p.last_run.get_outcome_display }}</span>{% else %}<span class="faint">{% translate "mai" %}</span>{% endif %}</td>
+      <td style="white-space:nowrap">{% if p.active %}{{ p.next_due|date:"d/m/Y" }}<div class="t-sub">{% due p.next_due %}</div>{% else %}<span class="faint">{% translate "disattivata" %}</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<div class="card empty-state"><h2>{% translate "Nessuna manutenzione" %}</h2><p>{% translate "Esempi: prova di ripristino dei backup ogni mese, aggiornamento firmware degli switch ogni 3 mesi, verifica UPS e temperatura del CED, revisione degli account inattivi." %}</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Inventario" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Inventario" %}</h1><div class="sub">{% translate "Server, rete, storage e gli altri apparati dell'ufficio, con sede, indirizzi, garanzia e contratti collegati." %}</div></div>
+  <div class="actions">
+    <a class="btn" href="{% url 'asset_export' %}?{{ request.GET.urlencode }}">{% translate "Esporta CSV" %}</a>
+    {% if can_edit %}<a class="btn btn-primary" href="{% url 'asset_create' %}">{% translate "＋ Nuovo apparato" %}</a>{% endif %}
+  </div>
+</div>
+<div class="stats">
+  <div class="card stat"><div class="stat-label">{% translate "In servizio o di scorta" %}</div><div class="stat-value">{{ stats.total }}</div>
+    <div class="stat-note">{% for k, label, n in stats.kinds|slice:":4" %}{% if not forloop.first %} · {% endif %}{{ n }} {{ label|lower }}{% endfor %}</div></div>
+  <a class="card stat{% if stats.warranty_soon %} is-late{% endif %}" href="?stato=garanzia"><div class="stat-label">{% translate "Garanzia scaduta o in scadenza" %}</div>
+    <div class="stat-value">{{ stats.warranty_soon }}</div><div class="stat-note">{% translate "entro 60 giorni" %}</div></a>
+</div>
+<form class="toolbar" method="get">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca per nome, IP, host, seriale, sede…" %}"></div>
+  <select name="tipo" onchange="this.form.submit()"><option value="">{% translate "Tutti i tipi" %}</option>{% for k, label in kinds %}<option value="{{ k }}" {% if k == kind %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  <select name="stato" onchange="this.form.submit()">
+    <option value="attivi" {% if status == "attivi" %}selected{% endif %}>{% translate "In servizio e di scorta" %}</option>
+    <option value="garanzia" {% if status == "garanzia" %}selected{% endif %}>{% translate "Garanzia da guardare" %}</option>
+    {% for k, label in statuses %}<option value="{{ k }}" {% if k == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    <option value="tutti" {% if status == "tutti" %}selected{% endif %}>{% translate "Tutti" %}</option>
+  </select>
+  {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if e.pk|stringformat:"d" == ente %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+</form>
+{% if assets %}
+<div class="card table-wrap"><table class="table">
+  <thead><tr><th>{% translate "Nome" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Sede / locale" %}</th><th>{% translate "Indirizzo IP" %}</th><th>{% translate "Modello" %}</th><th>{% translate "Garanzia" %}</th></tr></thead>
+  <tbody>{% for a in assets %}
+    <tr>
+      <td class="t-title"><a href="{{ a.get_absolute_url }}">{{ a.name }}</a><div class="t-sub">{% if a.hostname and a.hostname != a.name %}<span class="mono">{{ a.hostname }}</span> {% endif %}{% if a.status != 'in_use' %}<span class="tag">{{ a.get_status_display }}</span> {% endif %}{% include "core/partials/entities.html" with items=a.entities.all %}</div></td>
+      <td>{{ a.get_kind_display }}</td>
+      <td>{{ a.location|default:"—" }}</td>
+      <td class="mono" style="font-size:.85rem">{% for ip in a.ip_list %}{{ ip }}{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+      <td>{{ a.manufacturer }} {{ a.model }}{% if a.serial %}<div class="t-sub mono">{{ a.serial }}</div>{% endif %}</td>
+      <td style="white-space:nowrap">{% if a.warranty_end %}{{ a.warranty_end|date:"d/m/Y" }}{% if a.warranty_state == "expired" %} <span class="cstate cstate-expired">{% translate "Scaduta" %}</span>{% elif a.warranty_state == "expiring" %} <span class="cstate cstate-expiring">{% translate "In scadenza" %}</span>{% endif %}{% else %}<span class="faint">—</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="card empty-state"><h2>{% if q or kind or ente or status != "attivi" %}{% translate "Nessun apparato trovato" %}{% else %}{% translate "L'inventario è vuoto" %}{% endif %}</h2>
+  <p>{% translate "Aggiungi server, switch, firewall, NAS e access point: per ognuno sede, IP, numero di serie e fine garanzia. Poi collega garanzie e contratti, manutenzioni e procedure." %}</p>
+  {% if can_edit %}<a class="btn btn-primary" href="{% url 'asset_create' %}">{% translate "＋ Nuovo apparato" %}</a>{% endif %}</div>
+{% endif %}
+{% endblock %}

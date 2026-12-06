@@ -1,0 +1,23 @@
+# Configurazione locale e segreti
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dati e file generati
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.mo

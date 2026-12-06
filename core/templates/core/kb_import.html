@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Importa nella base di conoscenza" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'kb_index' %}">{% translate "Base di conoscenza" %}</a></div><h1>{% translate "Importa un documento" %}</h1>
+  <div class="sub">{% translate "Se il documento inizia con un indice di collegamenti, ogni voce dell'indice diventa una procedura con il suo testo; altrimenti i titoli diventano sezioni e procedure. Elenchi, immagini e collegamenti vengono mantenuti." %}</div></div></div>
+{% if step == "upload" %}
+<div class="card" style="max-width:720px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    <div class="field"><label for="f">{% translate "Documento Word (.docx)" %}</label><input type="file" id="f" name="file" accept=".docx" required></div>
+    <details style="font-size:.88rem"><summary style="cursor:pointer;font-weight:600">{% translate "Come lo scarico da Google Drive?" %}</summary>
+      <ol style="color:var(--muted);margin:8px 0 0;padding-left:20px"><li>{% translate "Apri il documento in Google Documenti." %}</li><li><strong>{% translate "File → Scarica → Microsoft Word (.docx)" %}</strong>.</li><li>{% translate "Carica qui il file scaricato." %}</li></ol>
+      <p class="muted" style="margin-top:6px">{% translate "Se il documento ha dei «sottodocumenti» separati, scarica e importa anche quelli: puoi metterli sotto la stessa sezione." %}</p></details>
+    <div class="form-foot"><button class="btn btn-primary">{% translate "Continua" %}</button></div>
+  </form>
+</div></div>
+{% else %}
+<div class="grid grid-main">
+  <section class="card">
+    <div class="card-head"><h2>{% blocktranslate %}Anteprima: {{ n }} voci{% endblocktranslate %}</h2>{% if n_images %}<span class="faint">{% blocktranslate %}{{ n_images }} immagini{% endblocktranslate %}</span>{% endif %}</div>
+    {% if index_entries %}<div class="card-body" style="padding-bottom:0"><div class="notice {% if warnings %}notice-warn{% else %}notice-ok{% endif %}">
+      {% translate "Trovato un indice con" %} <strong>{{ index_entries }}</strong> {% translate "collegamenti:" %} <strong>{{ matched }}</strong> {% translate "abbinati alla loro procedura." %}
+      {% if warnings %}<ul style="margin:6px 0 0;padding-left:18px">{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+    </div></div>{% endif %}
+    <div class="kb-tree kb-plan">{% include "core/partials/kb_plan.html" with nodes=plan %}</div>
+  </section>
+  <aside class="grid">
+    <form method="post" class="card card-body form">{% csrf_token %}<input type="hidden" name="replan" value="1">
+      <h3 style="margin:0">{% translate "Come dividere il documento" %}</h3>
+      {% if levels %}<div class="field"><label>{% translate "Ogni procedura inizia da un titolo di livello" %}</label>
+        <select name="split" onchange="this.form.submit()">{% for l in levels %}<option value="{{ l }}" {% if l == split %}selected{% endif %}>{% blocktranslate %}Titolo {{ l }}{% endblocktranslate %}</option>{% endfor %}</select>
+        <div class="help">{% translate "I titoli di livello superiore diventano sezioni; quelli inferiori restano dentro il testo." %}</div></div>{% endif %}
+      <label class="field-check"><input type="checkbox" name="links_items" value="1" {% if links_items %}checked{% endif %} onchange="this.form.submit()"> <span>{% translate "I paragrafi che contengono solo un collegamento diventano voci «Collegamento»" %}</span></label>
+    </form>
+    <form method="post" class="card card-body form">{% csrf_token %}<input type="hidden" name="confirm" value="1">
+      <input type="hidden" name="split" value="{{ split }}"><input type="hidden" name="links_items" value="{% if links_items %}1{% endif %}">
+      <div class="field"><label>{% translate "Nome della sezione che conterrà tutto" %}</label><input type="text" name="container_title" value="{{ doc_title }}"></div>
+      <div class="field"><label>{% translate "Mettila sotto" %}</label><select name="parent"><option value="">{% translate "— in cima —" %}</option>{% for pk, t in parents %}<option value="{{ pk }}">{{ t }}</option>{% endfor %}</select></div>
+      <div class="form-foot"><a class="btn" href="{% url 'kb_import' %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Importa" %}</button></div>
+    </form>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

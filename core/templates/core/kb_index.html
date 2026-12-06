@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Base di conoscenza" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Base di conoscenza" %}</h1><div class="sub">{% blocktranslate with v_count=count %}Procedure standard, note tecniche e collegamenti utili dell'ufficio · {{ v_count }} voci{% endblocktranslate %}</div></div>
+  <div class="actions">
+    <a class="btn" href="{% url 'kb_import' %}">{% translate "Importa documento" %}</a>
+    {% if count %}<a class="btn" href="{% url 'kb_export_all' %}">{% translate "PDF completo" %}</a>{% endif %}
+    <a class="btn btn-primary" href="{% url 'article_create' %}">{% translate "＋ Nuova voce" %}</a>
+  </div>
+</div>
+<form class="toolbar" method="get">
+  <div class="search" style="max-width:520px"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca in procedure, note e collegamenti…" %}" autofocus></div>
+  {% if tags %}<select name="tag" onchange="this.form.submit()"><option value="">{% translate "Tutte le etichette" %}</option>{% for t in tags %}<option value="{{ t }}" {% if t == tag %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>{% endif %}
+  <button class="btn">{% translate "Cerca" %}</button>{% if q or tag %}<a class="btn btn-ghost" href="{% url 'kb_index' %}">{% translate "Azzera" %}</a>{% endif %}
+</form>
+<div class="grid grid-main">
+  <section class="card">
+    <form id="bulk" method="post" action="{% url 'kb_bulk_delete' %}" data-confirm="{% translate "Eliminare {n} voci? Le voci contenute che non hai selezionato salgono di livello." %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% if results is not None %}
+    <div class="card-head"><h2>{% translate "Risultati" %} <span class="badge-count">{{ results|length }}</span></h2>{% if results %}<label class="kb-selall"><input type="checkbox" class="kb-check" data-bulk-all> {% translate "Seleziona tutti" %}</label>{% endif %}</div>
+    {% if results %}<ul class="list">{% for a in results %}
+      <li><input type="checkbox" class="kb-check" name="ids" value="{{ a.pk }}" aria-label="{% blocktranslate with title=a.title %}Seleziona {{ title }}{% endblocktranslate %}"><div class="grow"><a class="title" href="{{ a.get_absolute_url }}">{{ a.title }}</a><div class="meta"><span>{{ a.get_kind_display }}</span>{% if a.parent %}<span>{% blocktranslate with title=a.parent.title %}in {{ title }}{% endblocktranslate %}</span>{% endif %}{% if a.tags %}<span>{{ a.tags }}</span>{% endif %}</div></div>
+        {% if a.url %}<a class="btn btn-sm" href="{{ a.url }}" target="_blank" rel="noopener">{% translate "Apri ↗" %}</a>{% endif %}</li>{% endfor %}</ul>
+    {% else %}<div class="card-empty">{% translate "Nessun risultato." %}</div>{% endif %}
+    {% else %}
+    <div class="card-head"><h2>{% translate "Indice" %}</h2>{% if tree %}<label class="kb-selall"><input type="checkbox" class="kb-check" data-bulk-all> {% translate "Seleziona tutte" %}</label>{% endif %}</div>
+    {% if tree %}<div class="kb-tree">{% include "core/partials/kb_tree.html" with nodes=tree bulk=True %}</div>
+    {% else %}<div class="card-empty">{% translate "La base di conoscenza è vuota. Crea la prima procedura, oppure importa il vostro documento da Google Drive." %}</div>{% endif %}
+    {% endif %}
+    <div style="padding:0 12px 12px">{% include "core/partials/bulk_bar.html" with noun_end="e" %}</div>
+    </form>
+  </section>
+  <aside class="card">
+    <div class="card-head"><h2>{% translate "Aggiornate di recente" %}</h2></div>
+    {% if recent %}<ul class="list">{% for a in recent %}<li><div class="grow"><a class="title" href="{{ a.get_absolute_url }}">{{ a.title }}</a><div class="meta"><span>{{ a.updated_at|date:"d/m/Y" }}</span><span>{{ a.updated_by|display_name }}</span></div></div></li>{% endfor %}</ul>
+    {% else %}<div class="card-empty">—</div>{% endif %}
+  </aside>
+</div>
+{% endblock %}

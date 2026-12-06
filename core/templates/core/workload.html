@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Carico di lavoro" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Carico di lavoro" %}</h1><div class="sub">{% translate "Attività aperte di ciascuno, per settimana di scadenza. Più è scura la casella, più è piena la settimana." %}</div></div>
+</div>
+{% if rows %}
+<div class="card table-wrap">
+  <table class="table workload">
+    <thead><tr>
+      <th>{% translate "Persona" %}</th><th class="wl-late">{% translate "In ritardo" %}</th>
+      {% for s, e in weeks %}<th class="wl-week">{% if forloop.first %}{% translate "Questa sett." %}{% else %}{{ s|date:"j/n" }}–{{ e|date:"j/n" }}{% endif %}</th>{% endfor %}
+      <th>{% translate "Dopo" %}</th><th>{% translate "Senza data" %}</th><th title="{% translate "Ore registrate nelle ultime 4 settimane" %}">{% translate "Ore (4 sett.)" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><span class="who">{% avatar r.user "md" %}<span><strong>{{ r.user|display_name }}</strong><br><span class="faint" style="font-size:.78rem">{% blocktranslate with total=r.total projects=r.projects %}{{ total }} attività · {{ projects }} progetti{% endblocktranslate %}</span></span></span></td>
+        <td class="wl-cell">{% if r.late %}<details class="wl-d"><summary class="wl-n wl-late-n">{{ r.late|length }}</summary><div class="wl-pop">{% for t in r.late %}<a href="{{ t.get_absolute_url }}">{{ t.title }}<span>{{ t.due_date|date:"d/m" }} · {{ t.project.title }}</span></a>{% endfor %}</div></details>{% else %}<span class="faint">—</span>{% endif %}</td>
+        {% for c in r.cells %}
+        <td class="wl-cell">{% if c.n %}<details class="wl-d"><summary class="wl-n wl-l{{ c.level }}">{{ c.n }}{% if c.est %}<small>{{ c.est|floatformat:"-1" }} h</small>{% endif %}</summary><div class="wl-pop">{% for t in c.items %}<a href="{{ t.get_absolute_url }}">{{ t.title }}<span>{{ t.due_date|date:"D d/m" }} · {{ t.project.title }}</span></a>{% endfor %}</div></details>{% else %}<span class="faint">·</span>{% endif %}</td>
+        {% endfor %}
+        <td class="wl-cell">{{ r.later|default:"·" }}</td>
+        <td class="wl-cell">{% if r.nodate %}<details class="wl-d"><summary class="wl-n">{{ r.nodate|length }}</summary><div class="wl-pop">{% for t in r.nodate %}<a href="{{ t.get_absolute_url }}">{{ t.title }}<span>{{ t.project.title }}</span></a>{% endfor %}</div></details>{% else %}·{% endif %}</td>
+        <td class="wl-cell muted">{{ r.logged }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="faint" style="font-size:.82rem;margin-top:8px">{% translate "Clicca su un numero per vedere le attività. Se nelle attività indichi la stima delle ore, compare anche il totale stimato della settimana." %}</p>
+{% else %}<div class="card empty-state"><h2>{% translate "Nessuna attività aperta" %}</h2></div>{% endif %}
+
+<section class="card" style="margin-top:18px">
+  <div class="card-head"><h2>{% translate "Attività senza assegnatario" %} <span class="badge-count">{{ n_unassigned }}</span></h2></div>
+  {% if unassigned %}<ul class="list">{% for t in unassigned %}
+    <li><div class="grow"><a class="title" href="{{ t.get_absolute_url }}">{{ t.title }}</a><div class="meta"><span>{{ t.project.title }}</span></div></div>{% due t.due_date %}<a class="btn btn-sm" href="{% url 'task_edit' t.pk %}">{% translate "Assegna" %}</a></li>{% endfor %}</ul>
+  {% else %}<div class="card-empty">{% translate "Tutte le attività aperte hanno un assegnatario." %}</div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% blocktranslate with title=project.title %}Timeline · {{ title }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{% url 'project_list' %}">{% translate "Progetti" %}</a> / <a href="{{ project.get_absolute_url }}">{{ project.title }}</a></div>
+    <h1>{% translate "Timeline" %}</h1>
+    <div class="sub">{% translate "Tutto quello che è successo nel progetto, in ordine cronologico. Gli eventi non si possono modificare né cancellare." %}</div>
+  </div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'project_export' project.pk %}">{% translate "Esporta PDF certificato" %}</a></div>
+</div>
+
+<div class="grid grid-main">
+  <div>
+    <div class="toolbar">
+      <div class="seg">
+        <a href="?mostra=tutto" class="{% if what == 'tutto' %}on{% endif %}">{% translate "Tutto" %}</a>
+        <a href="?mostra=diario" class="{% if what == 'diario' %}on{% endif %}">{% translate "Diario" %}</a>
+        <a href="?mostra=attivita" class="{% if what == 'attivita' %}on{% endif %}">{% translate "Attività" %}</a>
+        <a href="?mostra=modifiche" class="{% if what == 'modifiche' %}on{% endif %}">{% translate "Modifiche" %}</a>
+      </div>
+    </div>
+    {% if days %}
+    {% for day, items in days %}
+    <div class="tl-day">{{ day|date:"l j F Y"|capfirst }}</div>
+    <ol class="card tl-full">
+      {% for e in items %}
+      <li class="tl-ev tl-{{ e.action }}">
+        <span class="tl-time">{{ e.at|date:"H:i" }}</span>
+        <span class="tl-icon">{{ e.icon }}</span>
+        <div class="tl-body">
+          <div class="tl-msg">{{ e.text|linebreaksbr }}</div>
+          <div class="tl-who">{{ e.user_label }}{% if e.data.sha256 %} · <span class="mono" title="{% translate "SHA-256 del file" %}">{{ e.data.sha256|slice:":16" }}…</span>{% endif %}</div>
+          {% if e.data.modifiche %}
+          <table class="changes">
+            {% for c in e.data.modifiche %}<tr><td>{{ c.campo }}</td><td class="old">{{ c.prima }}</td><td>→</td><td>{{ c.dopo }}</td></tr>{% endfor %}
+          </table>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endfor %}
+    {% else %}
+    <div class="card empty-state"><h2>{% translate "Nessun evento" %}</h2><p>{% translate "La timeline si riempie man mano che il progetto viene modificato." %}</p></div>
+    {% endif %}
+  </div>
+
+  <aside class="grid">
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Integrità" %}</h2></div>
+      <div class="card-body">
+        {% if chain_ok %}
+        <div class="integrity ok">{% translate "✓ Timeline integra" %}</div>
+        <p class="muted" style="font-size:.84rem">{% blocktranslate %}{{ n_events }} eventi concatenati: ognuno contiene l'impronta del precedente, quindi una modifica fatta direttamente sul database verrebbe scoperta.{% endblocktranslate %}</p>
+        {% else %}
+        <div class="integrity bad">{% translate "✕ Timeline alterata" %}</div>
+        <p style="font-size:.84rem">{% blocktranslate with created_at=bad.created_at|date:"d/m/Y H:i" message=bad.message|truncatechars:60 %}L'evento del {{ created_at }} («{{ message }}») non corrisponde alla sua impronta: qualcuno ha modificato i dati fuori dall'applicazione.{% endblocktranslate %}</p>
+        {% endif %}
+        {% if last_hash %}<div class="faint mono" style="font-size:.72rem;word-break:break-all">{% blocktranslate %}Ultimo anello: {{ last_hash }}{% endblocktranslate %}</div>{% endif %}
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Export precedenti" %}</h2></div>
+      {% if exports %}
+      <ul class="list">
+        {% for x in exports %}
+        <li><div class="grow"><span class="title">{% blocktranslate with pk=x.pk %}Export n. {{ pk }}{% endblocktranslate %}</span><div class="meta"><span>{{ x.created_at|date:"d/m/Y H:i" }}</span><span>{{ x.user_label }}</span></div></div></li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="card-empty">{% translate "Nessun export." %}</div>{% endif %}
+      <div class="card-body" style="border-top:1px solid var(--border)"><a href="{% url 'verify_document' %}" style="font-size:.86rem">{% translate "Verifica un PDF già esportato →" %}</a></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

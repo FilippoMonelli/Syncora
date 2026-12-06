@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if plan.pk %}{% translate "Modifica manutenzione" %}{% else %}{% translate "Nuova manutenzione" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'maintenance_list' %}">{% translate "Manutenzioni" %}</a>{% if plan.pk %} / <a href="{{ plan.get_absolute_url }}">{{ plan.name }}</a>{% endif %}</div>
+  <h1>{% if plan.pk %}{% translate "Modifica manutenzione" %}{% else %}{% translate "Nuova manutenzione" %}{% endif %}</h1></div></div>
+<div class="card" style="max-width:860px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}
+    <div class="form-row">{% include "core/_field.html" with f=form.name %}{% include "core/_field.html" with f=form.system %}</div>
+    {% if form.entities %}{% include "core/_field.html" with f=form.entities %}{% endif %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.recurrence %}{% include "core/_field.html" with f=form.next_due %}{% include "core/_field.html" with f=form.notice_days %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.owner %}{% include "core/_field.html" with f=form.instructions %}</div>
+    {% include "core/_field.html" with f=form.checklist %}
+    {% include "core/_field.html" with f=form.active %}
+    <datalist id="sistemi">{% for s in systems %}<option value="{{ s }}">{% endfor %}</datalist>
+    <div class="form-foot"><a class="btn" href="{% if plan.pk %}{{ plan.get_absolute_url }}{% else %}{% url 'maintenance_list' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

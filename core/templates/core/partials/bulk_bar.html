@@ -1,0 +1,36 @@
+{% load i18n %}<div class="bulkbar" id="bulkbar" hidden>
+  <span><strong id="bulk-n">0</strong> {% if noun_end == "e" %}{% translate "selezionate" context "voci" %}{% else %}{% translate "selezionati" %}{% endif %}</span>
+  <button type="button" class="btn btn-ghost btn-sm" data-bulk-clear>{% translate "Deseleziona" %}</button>
+  <span class="grow"></span>
+  <button class="btn btn-sm btn-delete">{% translate "Elimina selezionati" %}</button>
+</div>
+<script>
+(function () {
+  const form = document.getElementById("bulk");
+  if (!form) return;
+  const boxes = () => [...form.querySelectorAll("input[name=ids]")];
+  const bar = document.getElementById("bulkbar"), count = document.getElementById("bulk-n");
+  function refresh() {
+    const all = boxes(), n = all.filter(b => b.checked).length;
+    count.textContent = n;
+    bar.hidden = !n;
+    form.querySelectorAll("[data-bulk-all]").forEach(a => { a.checked = n > 0 && n === all.length; a.indeterminate = n > 0 && n < all.length; });
+  }
+  form.addEventListener("change", e => {
+    const t = e.target;
+    if (t.matches("[data-bulk-all]")) boxes().forEach(b => b.checked = t.checked);
+    else if (t.name === "ids" && t.hasAttribute("data-cascade")) {
+      // in un albero, selezionare una voce seleziona anche quelle che contiene
+      t.closest("li").querySelectorAll("input[name=ids]").forEach(b => b.checked = t.checked);
+    }
+    refresh();
+  });
+  bar.querySelector("[data-bulk-clear]").addEventListener("click", () => { boxes().forEach(b => b.checked = false); refresh(); });
+  form.addEventListener("submit", e => {
+    const n = boxes().filter(b => b.checked).length;
+    if (!n || !confirm(form.dataset.confirm.replace("{n}", n))) { e.preventDefault(); return; }
+    bar.querySelector(".btn-delete").disabled = true;
+  });
+  refresh();
+})();
+</script>

@@ -1,0 +1,6 @@
+{% load i18n %}<ul>{% for n in nodes %}
+  <li class="kb-node kb-{{ n.kind }}">
+    {% if n.kids %}<details {% if n.depth == 0 %}open{% endif %}><summary>{% if bulk %}<input type="checkbox" class="kb-check" name="ids" value="{{ n.pk }}" data-cascade aria-label="{% blocktranslate with title=n.title %}Seleziona {{ title }} e il suo contenuto{% endblocktranslate %}">{% endif %}<span class="kb-ic">{{ n.icon }}</span><a href="{{ n.get_absolute_url }}">{{ n.title }}</a> <span class="faint" style="font-size:.78rem">{{ n.kids|length }}</span></summary>
+      {% include "core/partials/kb_tree.html" with nodes=n.kids bulk=bulk %}</details>
+    {% else %}<div class="kb-leaf">{% if bulk %}<input type="checkbox" class="kb-check" name="ids" value="{{ n.pk }}" data-cascade aria-label="{% blocktranslate with title=n.title %}Seleziona {{ title }}{% endblocktranslate %}">{% endif %}<span class="kb-ic">{{ n.icon }}</span><a href="{{ n.get_absolute_url }}">{{ n.title }}</a>{% if n.url %} <a class="kb-ext" href="{{ n.url }}" target="_blank" rel="noopener" title="{% translate "Apri il collegamento" %}">↗</a>{% endif %}</div>{% endif %}
+  </li>{% endfor %}</ul>

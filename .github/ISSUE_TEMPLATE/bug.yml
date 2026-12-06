@@ -1,0 +1,72 @@
+name: 🐞 Segnala un problema / Report a bug
+description: Qualcosa non funziona come dovrebbe / Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie per la segnalazione. Più è precisa, prima si sistema.
+        Thanks for reporting. The more precise, the faster the fix.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cosa stavi facendo / Steps to reproduce
+      description: Passo per passo, partendo dalla pagina in cui eri / Step by step, starting from the page you were on
+      placeholder: |
+        1. Apro Progetti → «Nuovo progetto»
+        2. Compilo il titolo e lascio vuota la scadenza
+        3. Premo «Salva»
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Cosa ti aspettavi / Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Cosa è successo invece / What happened instead
+      description: Trascina qui uno screenshot, se puoi / Drop a screenshot here if you can
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log del container / Container logs
+      description: |
+        Le ultime righe del container `web` (o `worker`), con `docker compose logs --tail 50 web` o dalla pagina Logs del container in Portainer. Togli password e dati personali.
+        Last lines of the `web` (or `worker`) container. Remove passwords and personal data.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Versione o commit / Version or commit
+      placeholder: "0.4, oppure / or 7f366a3"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installazione / Installation
+      options:
+        - Docker compose
+        - Portainer
+        - Kubernetes
+        - Altro / Other
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: "Firefox 133, Edge 131…"
+  - type: dropdown
+    id: role
+    attributes:
+      label: Ruolo dell'utente / User role
+      options:
+        - Super admin
+        - Responsabile / Manager
+        - Tecnico / Technician
+        - Amministrativo / Administrative
+        - Non so / Don't know

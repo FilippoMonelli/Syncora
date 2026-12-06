@@ -1,0 +1,1 @@
+{% load i18n %}{% if o.recurrence %}<span class="flag" title="{{ o.get_recurrence_display }}">↻</span>{% endif %}{% if o.waiting_dependencies %}<span class="flag flag-wait" title="{% translate "In attesa di altri progetti o attività" %}">⏳</span>{% endif %}

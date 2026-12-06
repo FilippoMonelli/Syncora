@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if a.pk %}{% translate "Modifica apparato" %}{% else %}{% translate "Nuovo apparato" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'asset_list' %}">{% translate "Inventario" %}</a></div><h1>{% if a.pk %}{{ a.name }}{% else %}{% translate "Nuovo apparato" %}{% endif %}</h1></div></div>
+<form method="post" class="form" style="max-width:900px">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <div class="card"><div class="card-body form">
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.name %}{% include "core/_field.html" with f=form.kind %}{% include "core/_field.html" with f=form.status %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.location %}{% include "core/_field.html" with f=form.owner %}</div>
+    {% if form.entities %}{% include "core/_field.html" with f=form.entities %}{% endif %}
+    <h3>{% translate "Rete" %}</h3>
+    <div class="form-row">{% include "core/_field.html" with f=form.hostname %}{% include "core/_field.html" with f=form.ip_address %}</div>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.mac_address %}{% include "core/_field.html" with f=form.os_firmware %}{% include "core/_field.html" with f=form.management_url %}</div>
+    <h3>{% translate "Acquisto e garanzia" %}</h3>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.manufacturer %}{% include "core/_field.html" with f=form.model %}{% include "core/_field.html" with f=form.serial %}</div>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.asset_tag %}{% include "core/_field.html" with f=form.purchase_date %}{% include "core/_field.html" with f=form.warranty_end %}</div>
+    {% include "core/_field.html" with f=form.supplier %}
+    <h3>{% translate "Collegamenti" %}</h3>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.contracts %}{% include "core/_field.html" with f=form.maintenances %}{% include "core/_field.html" with f=form.articles %}</div>
+    <div class="help muted" style="font-size:.82rem">{% translate "Tieni premuto Ctrl (o Cmd sul Mac) per sceglierne più di uno." %}</div>
+    {% include "core/_field.html" with f=form.notes %}
+    <datalist id="sedi">{% for l in locations %}<option value="{{ l }}">{% endfor %}</datalist>
+    <datalist id="marche">{% for m in makers %}<option value="{{ m }}">{% endfor %}</datalist>
+  </div></div>
+  <div class="form-foot"><a class="btn" href="{% if a.pk %}{{ a.get_absolute_url }}{% else %}{% url 'asset_list' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+</form>
+{% endblock %}

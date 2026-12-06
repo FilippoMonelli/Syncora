@@ -1,0 +1,61 @@
+{% load syncora i18n %}
+<section class="card" id="licenza">
+  <div class="card-head"><h2>{% translate "Licenza" %}</h2>
+    <span class="muted" style="font-size:.88rem">{% if c.quantity is not None %}{% blocktranslate with used=c.seats_used total=c.quantity %}{{ used }} installazioni su {{ total }}{% endblocktranslate %}{% else %}{% blocktranslate count n=c.seats_used %}{{ n }} installazione{% plural %}{{ n }} installazioni{% endblocktranslate %}{% endif %}</span></div>
+  {% if c.quantity %}<div class="card-body" style="padding-bottom:0"><div class="progress{% if c.seats_used > c.quantity %} is-over{% endif %}"><span style="width:{% widthratio c.seats_used c.quantity 100 %}%"></span></div>
+    {% if c.seats_used > c.quantity %}<div class="notice notice-late" style="margin-top:10px">{% blocktranslate with over=c.seats_free|stringformat:"d"|slice:"1:" %}Ci sono {{ over }} installazioni in più delle licenze acquistate.{% endblocktranslate %}</div>{% endif %}</div>{% endif %}
+
+  <h3 class="card-sub">{% translate "Product key" %}</h3>
+  {% if keys %}<ul class="list">{% for k in keys %}
+    <li><div class="grow"><span class="title mono" data-key-id="{{ k.pk }}">{{ k.masked }}</span>
+        <div class="meta">{% if k.label %}<span>{{ k.label }}</span>{% endif %}<span>{% blocktranslate count n=k.seats %}{{ n }} installazione coperta{% plural %}{{ n }} installazioni coperte{% endblocktranslate %}</span>{% if k.used %}<span>{% blocktranslate with used=k.used %}{{ used }} in uso{% endblocktranslate %}</span>{% endif %}</div></div>
+      {% if can_keys %}
+      <button type="button" class="btn btn-sm" data-reveal="{% url 'license_key_reveal' k.pk %}">{% translate "Mostra" %}</button>
+      <button type="button" class="btn btn-sm btn-ghost" data-copy hidden>{% translate "Copia" %}</button>
+      <form method="post" action="{% url 'license_key_delete' k.pk %}" onsubmit="return confirm('{% translate "Eliminare questa product key?" as m %}{{ m|escapejs }}')">{% csrf_token %}<button class="btn btn-sm btn-ghost btn-danger" title="{% translate "Elimina" %}">✕</button></form>
+      {% endif %}</li>{% endfor %}</ul>
+  {% else %}<div class="card-empty">{% translate "Nessuna product key salvata." %}</div>{% endif %}
+  {% if can_keys %}
+  <details class="card-body" style="border-top:1px solid var(--border)"><summary class="muted">{% translate "＋ Aggiungi una product key" %}</summary>
+    <form method="post" action="{% url 'license_key_add' c.pk %}" class="form" style="margin-top:10px" autocomplete="off">{% csrf_token %}
+      {% include "core/_field.html" with f=key_form.key %}
+      <div class="form-row">{% include "core/_field.html" with f=key_form.label %}{% include "core/_field.html" with f=key_form.seats %}</div>
+      <div class="help muted" style="font-size:.82rem">{% translate "La chiave viene salvata cifrata. Si vede solo con «Mostra», riservato a responsabili e super admin, e ogni visualizzazione resta nello storico." %}</div>
+      <div class="form-foot"><button class="btn btn-primary">{% translate "Salva la chiave" %}</button></div>
+    </form></details>
+  {% elif keys %}<div class="card-body faint" style="font-size:.82rem;border-top:1px solid var(--border)">{% translate "Le chiavi complete sono visibili solo a responsabili e super admin." %}</div>{% endif %}
+
+  <h3 class="card-sub">{% translate "Installazioni e assegnazioni" %}</h3>
+  {% if assignments %}<ul class="list">{% for a in assignments %}
+    <li><div class="grow">
+        <span class="title" style="font-weight:600">{% if a.user %}{{ a.user|display_name }}{% endif %}{% if a.user and a.asset %} · {% endif %}{% if a.asset %}<a href="{{ a.asset.get_absolute_url }}">{{ a.asset.name }}</a>{% endif %}{% if a.target %}{% if a.user or a.asset %} · {% endif %}{{ a.target }}{% endif %}</span>
+        <div class="meta"><span>{% blocktranslate with d=a.assigned_on|date:"d/m/Y" %}dal {{ d }}{% endblocktranslate %}</span>{% if a.key %}<span class="mono">{{ a.key.masked }}</span>{% endif %}{% if a.notes %}<span>{{ a.notes }}</span>{% endif %}</div></div>
+      {% if can_assign %}<form method="post" action="{% url 'license_unassign' a.pk %}" onsubmit="return confirm('{% translate "Liberare questa installazione?" as m %}{{ m|escapejs }}')">{% csrf_token %}<button class="btn btn-sm btn-ghost">{% translate "Libera" %}</button></form>{% endif %}</li>{% endfor %}</ul>
+  {% else %}<div class="card-empty">{% translate "Nessuna installazione registrata." %}</div>{% endif %}
+  {% if can_assign %}
+  <details class="card-body" style="border-top:1px solid var(--border)"><summary class="muted">{% translate "＋ Registra un'installazione" %}</summary>
+    <form method="post" action="{% url 'license_assign' c.pk %}" class="form" style="margin-top:10px">{% csrf_token %}
+      <div class="form-row form-row-3">{% include "core/_field.html" with f=assign_form.user %}{% include "core/_field.html" with f=assign_form.asset %}{% include "core/_field.html" with f=assign_form.target %}</div>
+      <div class="form-row form-row-3">{% if keys %}{% include "core/_field.html" with f=assign_form.key %}{% endif %}{% include "core/_field.html" with f=assign_form.assigned_on %}{% include "core/_field.html" with f=assign_form.notes %}</div>
+      <div class="help muted" style="font-size:.82rem">{% translate "Basta una delle tre: la persona, l'apparato dell'inventario o una postazione scritta a mano." %}</div>
+      <div class="form-foot"><button class="btn btn-primary">{% translate "Registra" %}</button></div>
+    </form></details>
+  {% endif %}
+</section>
+{% if can_keys and keys %}
+<script>
+document.querySelectorAll("[data-reveal]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const li = btn.closest("li"), span = li.querySelector("[data-key-id]"), copy = li.querySelector("[data-copy]");
+    const fd = new FormData(); fd.append("csrfmiddlewaretoken", "{{ csrf_token }}");
+    fetch(btn.dataset.reveal, {method: "POST", body: fd, headers: {"X-Requested-With": "fetch"}})
+      .then(r => r.json()).then(j => {
+        if (!j.ok) { alert(j.error); return; }
+        span.textContent = j.key; btn.hidden = true; copy.hidden = false;
+        copy.onclick = () => navigator.clipboard && navigator.clipboard.writeText(j.key);
+        setTimeout(() => location.reload(), 60000);  // dopo un minuto torna nascosta
+      });
+  });
+});
+</script>
+{% endif %}

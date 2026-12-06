@@ -1,0 +1,117 @@
+# Esempio di deploy su Kubernetes. Stessa immagine del docker compose.
+#   kubectl apply -f k8s/syncora.yaml
+# Prima: crea il secret con  kubectl -n syncora create secret generic syncora-env --from-env-file=.env
+#        (aggiungendo DATABASE_URL che punta al vostro PostgreSQL)
+# Se usi più repliche del web, il volume degli allegati deve essere ReadWriteMany (NFS, Synology, Longhorn…).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: syncora
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: syncora-media
+  namespace: syncora
+spec:
+  accessModes: ["ReadWriteMany"]
+  resources:
+    requests:
+      storage: 20Gi
+---
+# Migrazioni del database: rilanciare a ogni aggiornamento dell'immagine
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: syncora-migrate
+  namespace: syncora
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: registry.intranet.local/syncora:1.0
+          command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py ensure_admin"]
+          envFrom: [{ secretRef: { name: syncora-env } }]
+          env: [{ name: RUN_MIGRATIONS, value: "0" }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syncora-web
+  namespace: syncora
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: syncora-web } }
+  template:
+    metadata: { labels: { app: syncora-web } }
+    spec:
+      securityContext: { runAsUser: 1000, fsGroup: 1000 }
+      containers:
+        - name: web
+          image: registry.intranet.local/syncora:1.0
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: syncora-env } }]
+          env:
+            - { name: RUN_MIGRATIONS, value: "0" }
+            - { name: BEHIND_PROXY, value: "1" }
+          volumeMounts: [{ name: media, mountPath: /data/media }]
+          readinessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, initialDelaySeconds: 20, periodSeconds: 30 }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+      volumes:
+        - name: media
+          persistentVolumeClaim: { claimName: syncora-media }
+---
+# Promemoria: una sola replica (in alternativa, un CronJob con "python manage.py send_reminders")
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syncora-worker
+  namespace: syncora
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: syncora-worker } }
+  template:
+    metadata: { labels: { app: syncora-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: registry.intranet.local/syncora:1.0
+          command: ["python", "manage.py", "run_worker"]
+          envFrom: [{ secretRef: { name: syncora-env } }]
+          env: [{ name: RUN_MIGRATIONS, value: "0" }]
+          resources:
+            requests: { cpu: 20m, memory: 128Mi }
+            limits: { memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: syncora-web
+  namespace: syncora
+spec:
+  selector: { app: syncora-web }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: syncora
+  namespace: syncora
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+spec:
+  rules:
+    - host: syncora.intranet.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: syncora-web, port: { number: 80 } } }

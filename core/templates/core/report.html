@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Report mensile" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% blocktranslate with label=d.label %}Report · {{ label }}{% endblocktranslate %}</h1><div class="sub">{% translate "Riepilogo di cosa è stato fatto nel mese, in PDF da archiviare o inviare." %}</div></div>
+  <div class="actions">
+    <form method="get"><select name="mese" onchange="this.form.submit()">{% for mm in months %}<option value="{{ mm|date:'Y-m' }}" {% if mm|date:'Y-m' == sel %}selected{% endif %}>{{ mm|date:"F Y"|capfirst }}</option>{% endfor %}</select></form>
+    <a class="btn btn-primary" href="?mese={{ sel }}&formato=pdf">{% translate "Scarica PDF" %}</a>
+  </div>
+</div>
+<div class="stats" style="grid-template-columns:repeat(6,1fr)">
+  <div class="card stat"><div class="stat-label">{% translate "Progetti completati" %}</div><div class="stat-value">{{ d.done|length }}</div></div>
+  <div class="card stat"><div class="stat-label">{% translate "Progetti nuovi" %}</div><div class="stat-value">{{ d.created|length }}</div></div>
+  <div class="card stat"><div class="stat-label">{% translate "Attività completate" %}</div><div class="stat-value">{{ d.n_tasks_done }}</div></div>
+  <div class="card stat {% if d.overdue %}is-late{% endif %}"><div class="stat-label">{% translate "In ritardo" %}</div><div class="stat-value">{{ d.overdue|length }}</div></div>
+  <div class="card stat"><div class="stat-label">{% translate "Ore registrate" %}</div><div class="stat-value" style="font-size:1.5rem">{{ d.hours_total|hours }}</div></div>
+  <div class="card stat"><div class="stat-label">{% translate "Modifiche ai sistemi" %}</div><div class="stat-value">{{ d.changes|length }}</div></div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    <section class="card"><div class="card-head"><h2>{% translate "Completati nel mese" %}</h2></div>
+      {% if d.done %}<ul class="list">{% for p in d.done %}<li><div class="grow"><a class="title" href="{{ p.get_absolute_url }}">{{ p.title }}</a><div class="meta"><span>{{ p.owner|display_name }}</span><span>{{ p.completed_at|date:"d/m" }}</span></div></div>
+        {% if p.late_days is not None %}{% if p.late_days > 0 %}<span class="due due-late">{% blocktranslate with late_days=p.late_days %}{{ late_days }} gg di ritardo{% endblocktranslate %}</span>{% else %}<span class="due due-done">{% translate "in tempo" %}</span>{% endif %}{% endif %}</li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessuno." %}</div>{% endif %}</section>
+    <section class="card"><div class="card-head"><h2>{% translate "In ritardo" %}</h2></div>
+      {% if d.overdue %}<ul class="list">{% for p in d.overdue %}<li><div class="grow"><a class="title" href="{{ p.get_absolute_url }}">{{ p.title }}</a><div class="meta"><span>{{ p.owner|display_name }}</span></div></div>{% due p.due_date %}</li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessuno." %}</div>{% endif %}</section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="card-head"><h2>{% translate "Invia il report" %}</h2></div>
+      <form method="post" class="card-body form">{% csrf_token %}
+        <div class="field"><label>{% translate "Destinatari" %}</label><input type="text" name="to" value="{{ recipients|join:', ' }}" placeholder="{% translate "indirizzo@ente.it" %}"></div>
+        <button class="btn">{% blocktranslate with label=d.label %}Invia {{ label }}{% endblocktranslate %}</button>
+        <div class="help">{% if cfg.report_enabled %}{% translate "Invio automatico attivo: il primo del mese parte il report del mese precedente." %}{% else %}{% translate "L'invio automatico si attiva in Impostazioni → Posta e promemoria." %}{% endif %}</div>
+      </form>
+    </section>
+    {% if logs %}<section class="card"><div class="card-head"><h2>{% translate "Inviati in automatico" %}</h2></div><ul class="list">{% for l in logs %}<li><div class="grow">{{ l.period }}<div class="meta"><span>{{ l.sent_at|date:"d/m/Y H:i" }}</span></div></div></li>{% endfor %}</ul></section>{% endif %}
+  </aside>
+</div>
+{% endblock %}

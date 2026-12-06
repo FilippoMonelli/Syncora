@@ -1,0 +1,9 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Accesso non consentito" %}{% endblock %}
+{% block content %}
+<div class="card empty-state" style="max-width:620px;margin:40px auto">
+  <h2>{% translate "Accesso non consentito" %}</h2>
+  <p>{% if text %}{{ text }}{% else %}{% translate "Questa sezione non è prevista per il tuo ruolo. Se pensi di doverci accedere, chiedi al responsabile." %}{% endif %}</p>
+  <a class="btn" href="javascript:history.back()">{% translate "Torna indietro" %}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% load i18n %}{% include "core/email/_layout_start.html" %}
+<p>{% blocktranslate with first_name=user.first_name|default:user.username %}Ciao {{ first_name }},{% endblocktranslate %}</p>
+<p style="white-space:pre-wrap">{{ text }}</p>
+<p style="margin-top:18px"><a href="{{ site_url }}{{ url }}" style="display:inline-block;background:#1f5f63;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600">{% translate "Apri" %}</a></p>
+{% include "core/email/_layout_end.html" %}

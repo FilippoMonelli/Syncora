@@ -1,0 +1,4 @@
+{% load i18n %}{% include "core/email/_layout_start.html" %}
+<p>{% blocktranslate with first_name=user.first_name|default:user.username %}Ciao {{ first_name }},{% endblocktranslate %}</p>
+<p>{% blocktranslate %}questa è una mail di prova: se la stai leggendo, l'invio da {{ site_name }} funziona.{% endblocktranslate %}</p>
+{% include "core/email/_layout_end.html" %}

@@ -1,0 +1,79 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ a.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'asset_list' %}">{% translate "Inventario" %}</a> / {{ a.get_kind_display }}</div>
+    <h1>{{ a.name }}</h1>
+    <div class="sub">{% if a.manufacturer or a.model %}{{ a.manufacturer }} {{ a.model }} · {% endif %}{{ a.get_status_display }}{% if a.location %} · {{ a.location }}{% endif %}</div></div>
+  <div class="actions">
+    {% if a.management_url %}<a class="btn" href="{{ a.management_url }}" target="_blank" rel="noopener">{% translate "Gestione ↗" %}</a>{% endif %}
+    {% if can_edit %}<a class="btn" href="{% url 'asset_create' %}?copia={{ a.pk }}" title="{% translate "Nuovo apparato con gli stessi dati di base" %}">{% translate "Duplica" %}</a>
+    <a class="btn" href="{% url 'asset_edit' a.pk %}">{% translate "Modifica" %}</a>{% endif %}
+  </div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Contratti, licenze e garanzie" %} <span class="badge-count">{{ contracts|length }}</span></h2></div>
+      {% if contracts %}<ul class="list">{% for c in contracts %}
+        <li><div class="grow"><a class="title" href="{{ c.get_absolute_url }}">{{ c.name }}</a><div class="meta"><span>{{ c.get_kind_display }}</span>{% if c.supplier %}<span>{{ c.supplier.name }}</span>{% endif %}</div></div>
+          <span class="muted" style="font-size:.84rem">{{ c.end_date|date:"d/m/Y"|default:"—" }}</span><span class="cstate cstate-{{ c.state }}">{{ c.state_label }}</span></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessun contratto collegato." %}</div>{% endif %}
+    </section>
+    {% if licenses %}<section class="card">
+      <div class="card-head"><h2>{% translate "Licenze installate" %} <span class="badge-count">{{ licenses|length }}</span></h2></div>
+      <ul class="list">{% for l in licenses %}<li><div class="grow"><a class="title" href="{{ l.contract.get_absolute_url }}#licenza">{{ l.contract.product|default:l.contract.name }}</a>
+        <div class="meta">{% if l.user %}<span>{{ l.user|display_name }}</span>{% endif %}{% if l.key %}<span class="mono">{{ l.key.masked }}</span>{% endif %}<span>{% blocktranslate with d=l.assigned_on|date:"d/m/Y" %}dal {{ d }}{% endblocktranslate %}</span></div></div></li>{% endfor %}</ul>
+    </section>{% endif %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Manutenzioni programmate" %}</h2></div>
+      {% if maintenances %}<ul class="list">{% for m in maintenances %}
+        <li><div class="grow"><a class="title" href="{{ m.get_absolute_url }}">{{ m.name }}</a><div class="meta"><span>{{ m.get_recurrence_display }}</span></div></div>
+          {% if m.active %}{% due m.next_due %}{% else %}<span class="faint">{% translate "disattivata" %}</span>{% endif %}</li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessuna manutenzione collegata." %}</div>{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Modifiche registrate" %}</h2>
+        {% if "changes" in P %}<a class="btn btn-ghost btn-sm" href="{% url 'change_create' %}?sistema={{ a.name|urlencode }}">{% translate "＋ Registra" %}</a>{% endif %}</div>
+      {% if changes %}<ul class="list">{% for c in changes %}
+        <li><div class="grow"><a class="title" href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="meta"><span>{{ c.performed_at|date:"d/m/Y" }}</span><span>{{ c.get_kind_display }}</span></div></div></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessuna modifica registrata con questo nome come sistema." %}</div>{% endif %}
+    </section>
+    {% if a.notes %}<section class="card"><div class="card-head"><h2>{% translate "Note" %}</h2></div><div class="card-body tl-text">{{ a.notes|urlize }}</div></section>{% endif %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Storico" %}</h2></div>
+      {% if events %}<ol class="tl-full">{% for e in events %}
+        <li class="tl-ev tl-{{ e.action }}"><span class="tl-time">{{ e.created_at|date:"d/m/y" }}</span><span class="tl-icon">•</span>
+          <div class="tl-body"><div class="tl-msg">{{ e.message }}</div><div class="tl-who">{{ e.user_label }} · {{ e.created_at|date:"H:i" }}</div></div></li>{% endfor %}</ol>
+      {% else %}<div class="card-empty">—</div>{% endif %}
+    </section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="facts">
+      <div class="fact"><span class="fact-label">{% translate "Tipo" %}</span><span class="fact-value">{{ a.get_kind_display }}</span></div>
+      <div class="fact"><span class="fact-label">{% translate "Stato" %}</span><span class="fact-value">{{ a.get_status_display }}</span></div>
+      {% if a.location %}<div class="fact"><span class="fact-label">{% translate "Sede / locale" %}</span><span class="fact-value">{{ a.location }}</span></div>{% endif %}
+      {% with ents=a.entities.all %}{% if ents %}<div class="fact"><span class="fact-label">{% translate "Comuni" %}</span><span class="fact-value">{% include "core/partials/entities.html" with items=ents %}</span></div>{% endif %}{% endwith %}
+      {% if a.owner %}<div class="fact"><span class="fact-label">{% translate "Referente" %}</span><span class="fact-value"><span class="who">{% avatar a.owner "sm" %}{{ a.owner|display_name }}</span></span></div>{% endif %}
+    </div></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Rete" %}</h2></div><div class="facts">
+      {% if a.hostname %}<div class="fact"><span class="fact-label">{% translate "Nome host" %}</span><span class="fact-value mono">{{ a.hostname }}</span></div>{% endif %}
+      {% for ip in a.ip_list %}<div class="fact"><span class="fact-label">{% if forloop.first %}{% translate "Indirizzo IP" %}{% endif %}</span><span class="fact-value mono">{{ ip }}</span></div>{% endfor %}
+      {% if a.mac_address %}<div class="fact"><span class="fact-label">{% translate "MAC" %}</span><span class="fact-value mono">{{ a.mac_address }}</span></div>{% endif %}
+      {% if a.os_firmware %}<div class="fact"><span class="fact-label">{% translate "Sistema / firmware" %}</span><span class="fact-value">{{ a.os_firmware }}</span></div>{% endif %}
+      {% if not a.hostname and not a.ip_list and not a.mac_address and not a.os_firmware %}<div class="card-empty">—</div>{% endif %}
+    </div></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Acquisto e garanzia" %}</h2></div><div class="facts">
+      {% if a.serial %}<div class="fact"><span class="fact-label">{% translate "Numero di serie" %}</span><span class="fact-value mono">{{ a.serial }}</span></div>{% endif %}
+      {% if a.asset_tag %}<div class="fact"><span class="fact-label">{% translate "N. inventario" %}</span><span class="fact-value mono">{{ a.asset_tag }}</span></div>{% endif %}
+      {% if a.supplier %}<div class="fact"><span class="fact-label">{% translate "Fornitore" %}</span><span class="fact-value"><a href="{{ a.supplier.get_absolute_url }}">{{ a.supplier.name }}</a></span></div>{% endif %}
+      {% if a.purchase_date %}<div class="fact"><span class="fact-label">{% translate "Data di acquisto" %}</span><span class="fact-value">{{ a.purchase_date|date:"d/m/Y" }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Fine garanzia" %}</span><span class="fact-value">{% if a.warranty_end %}{{ a.warranty_end|date:"d/m/Y" }}{% if a.warranty_state == "expired" %} <span class="cstate cstate-expired">{% translate "Scaduta" %}</span>{% elif a.warranty_state == "expiring" %} <span class="cstate cstate-expiring">{% translate "In scadenza" %}</span>{% endif %}{% else %}—{% endif %}</span></div>
+    </div></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Procedure" %}</h2></div>
+      {% if articles %}<ul class="list">{% for x in articles %}<li><div class="grow"><a class="title" href="{{ x.get_absolute_url }}">{{ x.title }}</a></div></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Nessuna procedura collegata." %}</div>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

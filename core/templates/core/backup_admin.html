@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Backup" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Impostazioni" %}</h1><div class="sub">{% translate "Visibili e modificabili solo dai super amministratori." %}</div></div></div>
+{% include "core/partials/settings_tabs.html" %}
+{% if last and not last.ok %}<ul class="messages"><li class="error">{% blocktranslate with created_at=last.created_at|date:"d/m/Y H:i" message=last.message %}L'ultimo backup ({{ created_at }}) non è riuscito: {{ message }}{% endblocktranslate %}</li></ul>{% endif %}
+<div class="grid grid-main">
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Backup disponibili" %} <span class="badge-count">{{ files|length }}</span></h2>
+        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="run"><button class="btn btn-primary btn-sm" onclick="this.disabled=true;this.textContent='Backup in corso…';this.form.submit()">{% translate "Esegui backup ora" %}</button></form></div>
+      {% if files %}<ul class="list">{% for f in files %}
+        <li><span class="ficon">{% translate "TGZ" %}</span><div class="grow"><span class="title mono" style="font-size:.86rem">{{ f.name }}</span>
+          <div class="meta"><span>{{ f.date|date:"d/m/Y H:i" }}</span><span>{{ f.size|filesizeformat }}</span>{% if "_prerestore" in f.name %}<span>{% translate "prima di un ripristino" %}</span>{% elif "_manual" in f.name %}<span>{% translate "manuale" %}</span>{% endif %}</div></div>
+          <a class="btn btn-sm" href="{% url 'backup_download' f.name %}">{% translate "Scarica" %}</a></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Ancora nessun backup." %}</div>{% endif %}
+      <div class="card-body faint" style="font-size:.8rem;border-top:1px solid var(--border)">{% translate "Cartella:" %} <span class="mono">{{ dir }}</span> {% blocktranslate with total=total|filesizeformat %}· spazio occupato {{ total }}{% endblocktranslate %}</div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Come si ripristina" %}</h2></div>
+      <div class="card-body" style="font-size:.88rem">
+        <p>{% translate "Il ripristino sostituisce tutti i dati, quindi si fa dal server e non da qui. Prima del ripristino viene salvato in automatico un backup dello stato attuale." %}</p>
+        <pre class="cmd">docker compose stop web worker
+docker compose run --rm web python manage.py restore              # elenco dei backup
+docker compose run --rm web python manage.py restore syncora_AAAAMMGG-HHMMSS.tar.gz
+docker compose up -d</pre>
+        <p class="muted">{% translate "L'archivio contiene il dump del database e tutti gli allegati: si può ripristinare anche su un altro server, o su Kubernetes, con la stessa versione di Syncora o una più recente." %}</p>
+      </div>
+    </section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="card-head"><h2>{% translate "Backup automatico" %}</h2></div>
+      <form method="post" class="card-body form">{% csrf_token %}<input type="hidden" name="action" value="save">
+        {% include "core/_field.html" with f=form.backup_enabled %}
+        <div class="form-row">{% include "core/_field.html" with f=form.backup_hour %}{% include "core/_field.html" with f=form.backup_keep %}</div>
+        <button class="btn btn-primary">{% translate "Salva" %}</button>
+        <div class="help">{% translate "Se un backup non riesce, i super amministratori ricevono una mail." %}{% if last_ok %} {% blocktranslate with created_at=last_ok.created_at|date:"d/m/Y H:i" %}Ultimo riuscito: {{ created_at }}.{% endblocktranslate %}{% endif %}</div>
+      </form></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Ultime esecuzioni" %}</h2></div>
+      <ul class="list">{% for l in logs %}<li><span class="chk-dot {% if l.ok %}ok{% else %}bad{% endif %}">{% if l.ok %}✓{% else %}✕{% endif %}</span>
+        <div class="grow"><div style="font-size:.84rem">{{ l.created_at|date:"d/m/Y H:i" }} · {{ l.get_kind_display|default:l.kind }}</div><div class="meta"><span>{% if l.ok %}{{ l.size|filesizeformat }} · {{ l.message }}{% else %}{{ l.message|truncatechars:120 }}{% endif %}</span></div></div></li>
+        {% empty %}<li class="muted">—</li>{% endfor %}</ul></section>
+  </aside>
+</div>
+{% endblock %}

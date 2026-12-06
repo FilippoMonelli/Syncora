@@ -1,0 +1,76 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<div class="project-head">
+  <div class="crumbs"><a href="{% url 'project_list' %}">{% translate "Progetti" %}</a> / <a href="{{ project.get_absolute_url }}">{{ project.title }}</a></div>
+  <div class="page-head" style="margin:0">
+    <div><h1 class="{% if task.status == 'done' %}is-done-title{% endif %}">{{ task.title }}{% include "core/partials/flags.html" with o=task %}</h1></div>
+    <div class="actions">
+      {% if can_edit %}<form method="post" action="{% url 'task_toggle' task.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+        <button class="btn {% if task.status != 'done' %}btn-primary{% endif %}">{% if task.status == 'done' %}{% translate "Riapri" %}{% else %}{% translate "✓ Segna come fatta" %}{% endif %}</button></form>
+      <a class="btn" href="{% url 'task_edit' task.pk %}">{% translate "Modifica" %}</a>{% endif %}
+    </div>
+  </div>
+  {% if blockers %}<div class="notice notice-wait">⏳ <span>{% translate "In attesa di:" %} {% for b in blockers %}<a href="{{ b.get_absolute_url }}">{% if b.project %}{{ b.title }}{% else %}{{ b }}{% endif %}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>{% endif %}
+  {% if task.description %}<div class="project-desc">{{ task.description|urlize }}</div>{% endif %}
+</div>
+
+<div class="grid grid-main">
+  <section class="card" id="commenti">
+    <div class="card-head"><h2>{% translate "Commenti" %} <span class="badge-count">{{ comments|length }}</span></h2></div>
+    {% if comments %}
+    <ul class="timeline">
+      {% for c in comments %}
+      <li class="tl-item">
+        {% avatar c.author "md" %}
+        <div>
+          <div class="tl-head"><strong>{{ c.author|display_name }}</strong><span>{{ c.created_at|date:"j M Y, H:i" }}</span>
+            {% if c.author == request.user or request.user.is_staff %}
+            <form method="post" action="{% url 'comment_delete' c.pk %}" style="margin-left:auto" onsubmit="return confirm('{% translate "Eliminare il commento?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% translate "Elimina" %}</button></form>{% endif %}
+          </div>
+          <div class="tl-text">{{ c.text|mentions }}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<div class="card-empty">{% translate "Nessun commento. Scrivi qui domande, aggiornamenti o passaggi di consegne." %}</div>{% endif %}
+    <form class="log-form" method="post" action="{% url 'comment_add' task.pk %}" style="border-top:1px solid var(--border);border-bottom:0">{% csrf_token %}
+      <div>{{ comment_form.text }}</div>
+      <div class="row"><span class="faint" style="font-size:.8rem">{% translate "Chi menzioni con @ riceve una mail; anche chi è assegnato all'attività viene avvisato." %}</span><button class="btn btn-primary btn-sm">{% translate "Commenta" %}</button></div>
+    </form>
+  </section>
+
+  <aside class="grid">
+    <section class="card">
+      <div class="facts">
+        <div class="fact"><span class="fact-label">{% translate "Stato" %}</span><span class="fact-value">{{ task.get_status_display }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Assegnata a" %}</span><span class="fact-value who">{% avatar task.assignee "sm" %}{{ task.assignee|display_name }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Scadenza" %}</span><span class="fact-value">{% if task.due_date %}{{ task.due_date|date:"d/m/Y" }} · {% due task.due_date task.status %}{% else %}—{% endif %}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Priorità" %}</span><span class="fact-value prio prio-{{ task.priority }}">{{ task.get_priority_display }}</span></div>
+        {% if task.recurrence %}<div class="fact"><span class="fact-label">{% translate "Si ripete" %}</span><span class="fact-value">↻ {{ task.get_recurrence_display }}</span></div>{% endif %}
+        {% if task.completed_at %}<div class="fact"><span class="fact-label">{% translate "Completata" %}</span><span class="fact-value">{{ task.completed_at|date:"d/m/Y H:i" }}</span></div>{% endif %}
+      </div>
+    </section>
+
+    <section class="card" id="ore">
+      <div class="card-head"><h2>{% translate "Ore lavorate" %}</h2><strong class="{% if over_estimate %}due-late{% endif %}">{{ total_label }}{% if task.estimated_hours %} <span class="muted" style="font-weight:500">{% blocktranslate with estimated_hours=task.estimated_hours %}/ {{ estimated_hours }} h stimate{% endblocktranslate %}</span>{% endif %}</strong></div>
+      {% if pct is not None %}<div class="card-body" style="padding-bottom:0"><div class="progress {% if over_estimate %}is-over{% endif %}"><span style="width:{{ pct }}%"></span></div></div>{% endif %}
+      <form class="time-form" method="post" action="{% url 'time_add' task.pk %}">{% csrf_token %}
+        {{ time_form.date }}{{ time_form.hours }}
+        <button class="btn btn-sm btn-primary">{% translate "Registra" %}</button>
+        <div style="grid-column:1/-1">{{ time_form.note }}</div>
+      </form>
+      {% if entries %}
+      <ul class="list">
+        {% for e in entries %}
+        <li><div class="grow"><span class="title" style="font-weight:600">{{ e.hours|hours }}</span><div class="meta"><span>{{ e.user|display_name }} · {{ e.date|date:"d/m/Y" }}</span>{% if e.note %}<span>{{ e.note }}</span>{% endif %}</div></div>
+          {% if e.user == request.user or request.user.is_staff %}<form method="post" action="{% url 'time_delete' e.pk %}" onsubmit="return confirm('{% translate "Eliminare?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm" title="{% translate "Elimina" %}">✕</button></form>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if by_person|length > 1 %}<div class="card-body faint" style="font-size:.82rem;border-top:1px solid var(--border)">{% for p in by_person %}{{ p.name }}: {{ p.h }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+      {% else %}<div class="card-empty" style="padding:16px">{% translate "Ancora nessuna ora registrata." %}</div>{% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}{% include "core/partials/mentions_js.html" %}{% endblock %}

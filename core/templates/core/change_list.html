@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Registro delle modifiche" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Registro delle modifiche" %}</h1><div class="sub">{% translate "Cosa è stato cambiato su server, rete e servizi: quando, da chi, perché e come tornare indietro." %}</div></div>
+  <a class="btn btn-primary" href="{% url 'change_create' %}">{% translate "＋ Registra modifica" %}</a>
+</div>
+<form class="toolbar" method="get">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca nelle modifiche…" %}"></div>
+  {% if systems %}<select name="sistema" onchange="this.form.submit()"><option value="">{% translate "Tutti i sistemi" %}</option>{% for s in systems %}<option value="{{ s }}" {% if s == system %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>{% endif %}
+  {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if ente == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+  <select name="tipo" onchange="this.form.submit()"><option value="">{% translate "Tutti i tipi" %}</option>{% for v, l in kinds %}<option value="{{ v }}" {% if v == kind %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn">{% translate "Filtra" %}</button>
+</form>
+{% if changes %}
+<div class="card table-wrap"><table class="table">
+  <thead><tr><th>{% translate "Quando" %}</th><th>{% translate "Sistema" %}</th><th>{% translate "Modifica" context "registro modifiche" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Impatto" %}</th><th>{% translate "Esito" %}</th><th>{% translate "Da" %}</th></tr></thead>
+  <tbody>{% for c in changes %}
+    <tr><td style="white-space:nowrap">{{ c.performed_at|date:"d/m/Y H:i" }}</td>
+      <td><a href="?sistema={{ c.system|urlencode }}">{{ c.system }}</a></td>
+      <td class="t-title"><a href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="t-sub">{% if c.project %}{{ c.project.title }} {% endif %}{% include "core/partials/entities.html" with items=c.entities.all %}</div></td>
+      <td>{{ c.get_kind_display }}</td>
+      <td><span class="impact impact-{{ c.impact }}">{{ c.get_impact_display }}</span></td>
+      <td><span class="outcome outcome-{{ c.outcome }}">{{ c.get_outcome_display }}</span></td>
+      <td><span class="who">{% avatar c.performed_by "sm" %}</span></td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<div class="card empty-state"><h2>{% translate "Nessuna modifica registrata" %}</h2><p>{% translate "Annota qui ogni cambiamento a configurazioni, aggiornamenti e installazioni: quando qualcosa smette di funzionare, sai subito cosa è cambiato." %}</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if project %}{% translate "Modifica progetto" %}{% else %}{% translate "Nuovo progetto" %}{% endif %}{% endblock %}
+{% block scripts %}{% include "core/partials/dep_picker.html" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <div class="crumbs"><a href="{% url 'project_list' %}">{% translate "Progetti" %}</a>{% if project %} / <a href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% endif %}</div>
+  <h1>{% if project %}{% translate "Modifica progetto" %}{% else %}{% translate "Nuovo progetto" %}{% endif %}</h1>
+</div>{% if not project and templates %}<div class="actions"><span class="muted" style="font-size:.88rem">{% translate "oppure parti da un modello:" %}</span>
+  <select onchange="if(this.value)location.href=this.value"><option value="">{% translate "Scegli…" %}</option>{% for t in templates %}<option value="{% url 'template_use' t.pk %}">{{ t.name }}</option>{% endfor %}</select></div>{% endif %}</div>
+<div class="card" style="max-width:820px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}
+    {% if form.non_field_errors %}<ul class="messages"><li class="error">{{ form.non_field_errors|join:" " }}</li></ul>{% endif %}
+    {% include "core/_field.html" with f=form.title %}
+    <div class="form-row">{% include "core/_field.html" with f=form.code %}{% include "core/_field.html" with f=form.area %}</div>
+    {% if form.entities %}{% include "core/_field.html" with f=form.entities %}{% endif %}
+    {% include "core/_field.html" with f=form.description %}
+    <div class="form-row">{% include "core/_field.html" with f=form.owner %}{% include "core/_field.html" with f=form.members %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.status %}{% include "core/_field.html" with f=form.priority %}</div>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.start_date %}{% include "core/_field.html" with f=form.due_date %}{% include "core/_field.html" with f=form.recurrence %}</div>
+    {% include "core/_field.html" with f=form.depends_on %}
+    <p class="muted" style="font-size:.82rem;margin:0">{% translate "Responsabile e scadenza si possono lasciare vuoti per i progetti ancora da pianificare. Se il progetto dipende da altri non ancora completati, resta «In attesa» e passa a «Da avviare» da solo quando si sbloccano, con una mail al responsabile." %}</p>
+    <datalist id="aree">{% for a in areas %}<option value="{{ a }}">{% endfor %}</datalist>
+    <div class="form-foot">
+      <a class="btn" href="{% if project %}{{ project.get_absolute_url }}{% else %}{% url 'project_list' %}{% endif %}">{% translate "Annulla" %}</a>
+      <button class="btn btn-primary" type="submit">{% if project %}{% translate "Salva modifiche" %}{% else %}{% translate "Crea progetto" %}{% endif %}</button>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

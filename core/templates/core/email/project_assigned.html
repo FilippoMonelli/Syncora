@@ -1,0 +1,10 @@
+{% include "core/email/_layout_start.html" %}{% load syncora i18n %}
+<p>{% blocktranslate with first_name=user.first_name|default:user.username %}Ciao {{ first_name }},{% endblocktranslate %}</p>
+<p>{% if by_user %}{% blocktranslate with by_user=by_user|display_name %}{{ by_user }} ti ha indicato{% endblocktranslate %}{% else %}{% translate "Sei stato indicato" %}{% endif %} {% translate "come responsabile del progetto:" %}</p>
+<table cellpadding="0" cellspacing="0" style="width:100%;background:#faf9f6;border:1px solid #e4e1d8;border-radius:8px;margin:8px 0 18px"><tr><td style="padding:14px 16px">
+<div style="font-weight:700;font-size:16px">{{ project.title }}</div>
+<div style="color:#6b706b;font-size:13px;margin-top:4px">{% if project.area %}{{ project.area }} · {% endif %}{% if project.start_date %}{% blocktranslate with start_date=project.start_date|date:"d/m/Y" %}dal {{ start_date }}{% endblocktranslate %} {% endif %}{% if project.due_date %}{% translate "· scadenza" %} <strong style="color:#1f2422">{{ project.due_date|date:"d/m/Y" }}</strong>{% endif %}</div>
+{% if project.description %}<div style="margin-top:10px;font-size:14px;white-space:pre-wrap">{{ project.description|truncatechars:600 }}</div>{% endif %}
+</td></tr></table>
+<a href="{{ site_url }}{{ project.get_absolute_url }}" style="display:inline-block;background:#1f5f63;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600">{% translate "Apri il progetto" %}</a>
+{% include "core/email/_layout_end.html" %}

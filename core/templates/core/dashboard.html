@@ -1,0 +1,97 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Panoramica" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% blocktranslate with first_name=request.user.first_name|default:request.user.username %}Ciao {{ first_name }}{% endblocktranslate %}</h1>
+    <div class="sub">{{ today|date:"l j F Y"|capfirst }}</div>
+  </div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'project_create' %}">{% translate "＋ Nuovo progetto" %}</a></div>
+</div>
+
+<div class="stats">
+  <a class="card stat" href="{% url 'project_list' %}?status=open">
+    <div class="stat-label">{% translate "Progetti aperti" %}</div>
+    <div class="stat-value">{{ stats.open }}</div>
+    <div class="stat-note">{% blocktranslate with active=stats.active %}{{ active }} in corso{% endblocktranslate %}</div>
+  </a>
+  <a class="card stat {% if stats.overdue %}is-late{% endif %}" href="{% url 'project_list' %}?status=overdue">
+    <div class="stat-label">{% translate "In ritardo" %}</div>
+    <div class="stat-value">{{ stats.overdue }}</div>
+    <div class="stat-note">{% translate "scadenza superata" %}</div>
+  </a>
+  <a class="card stat {% if stats.this_week %}is-soon{% endif %}" href="{% url 'project_list' %}?status=open&sort=due">
+    <div class="stat-label">{% translate "Scadono entro 7 giorni" %}</div>
+    <div class="stat-value">{{ stats.this_week }}</div>
+    <div class="stat-note">{% translate "progetti" %}</div>
+  </a>
+  <a class="card stat {% if stats.my_overdue %}is-late{% endif %}" href="{% url 'my_tasks' %}">
+    <div class="stat-label">{% translate "Le mie attività" %}</div>
+    <div class="stat-value">{{ stats.my_tasks }}</div>
+    <div class="stat-note">{% if stats.my_overdue %}{% blocktranslate with my_overdue=stats.my_overdue %}{{ my_overdue }} in ritardo{% endblocktranslate %}{% else %}{% translate "nessuna in ritardo" %}{% endif %}</div>
+  </a>
+</div>
+
+<div class="grid grid-2">
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Le mie attività" %} <span class="badge-count">{{ stats.my_tasks }}</span></h2><a href="{% url 'my_tasks' %}" class="btn btn-ghost btn-sm">{% translate "Tutte →" %}</a></div>
+    {% if my_tasks %}
+    <ul class="list tasks">
+      {% for t in my_tasks %}
+      <li>
+        <form method="post" action="{% url 'task_toggle' t.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="check" title="{% translate "Segna come fatta" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button></form>
+        <div class="grow">
+          <a class="title" href="{{ t.get_absolute_url }}">{{ t.title }}</a>
+          <div class="meta"><span>{{ t.project.title }}</span></div>
+        </div>
+        {% due t.due_date %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<div class="card-empty">{% translate "Nessuna attività aperta assegnata a te." %}</div>{% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Prossime scadenze" %}</h2><a href="{% url 'project_list' %}?sort=due" class="btn btn-ghost btn-sm">{% translate "Progetti →" %}</a></div>
+    {% if overdue_projects or upcoming %}
+    <ul class="list">
+      {% for p in overdue_projects %}
+      <li>
+        {% avatar p.owner "sm" %}
+        <div class="grow"><a class="title" href="{{ p.get_absolute_url }}">{{ p.title }}</a>
+          <div class="meta">{% if p.area %}<span>{{ p.area }}</span>{% endif %}<span>{{ p.owner|display_name }}</span></div></div>
+        {% due p.due_date %}
+      </li>
+      {% endfor %}
+      {% for p in upcoming %}
+      <li>
+        {% avatar p.owner "sm" %}
+        <div class="grow"><a class="title" href="{{ p.get_absolute_url }}">{{ p.title }}</a>
+          <div class="meta">{% if p.area %}<span>{{ p.area }}</span>{% endif %}<span>{{ p.owner|display_name }}</span></div></div>
+        {% due p.due_date %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<div class="card-empty">{% translate "Nessuna scadenza nelle prossime tre settimane." %}</div>{% endif %}
+  </section>
+</div>
+
+<section class="card" style="margin-top:18px">
+  <div class="card-head"><h2>{% translate "Ultimi aggiornamenti" %}</h2></div>
+  {% if recent %}
+  <ul class="timeline">
+    {% for e in recent %}
+    <li class="tl-item">
+      {% avatar e.author "md" %}
+      <div>
+        <div class="tl-head"><strong>{{ e.author|display_name }}</strong> {% translate "su" %} <a href="{{ e.project.get_absolute_url }}#diario">{{ e.project.title }}</a>
+          <span class="kind kind-{{ e.kind }}">{{ e.get_kind_display }}</span><span>{% blocktranslate with created_at=e.created_at|timesince %}· {{ created_at }} fa{% endblocktranslate %}</span></div>
+        <div class="tl-text">{{ e.text|truncatechars:280 }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<div class="card-empty">{% translate "Ancora nessun aggiornamento nel diario di bordo." %}</div>{% endif %}
+</section>
+{% endblock %}

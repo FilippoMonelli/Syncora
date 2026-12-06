@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Riunioni" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Riunioni" %}</h1><div class="sub">{% translate "Ordine del giorno preparato dai progetti, verbale e decisioni che finiscono nel diario." %}</div></div>
+  <a class="btn btn-primary" href="{% url 'meeting_create' %}">{% translate "＋ Nuova riunione" %}</a>
+</div>
+<div class="grid grid-2">
+  <section class="card"><div class="card-head"><h2>{% translate "In programma" %}</h2></div>
+    {% if upcoming %}<ul class="list">{% for m in upcoming %}
+      <li><div class="grow"><a class="title" href="{{ m.get_absolute_url }}">{{ m.title }}</a><div class="meta"><span>{{ m.starts_at|date:"l j F, H:i"|capfirst }}</span>{% if m.location %}<span>{{ m.location }}</span>{% endif %}<span>{% blocktranslate with v_count=m.items.count %}{{ v_count }} punti{% endblocktranslate %}</span></div></div></li>{% endfor %}</ul>
+    {% else %}<div class="card-empty">{% translate "Nessuna riunione in programma." %}</div>{% endif %}
+  </section>
+  <section class="card"><div class="card-head"><h2>{% translate "Svolte" %}</h2></div>
+    {% if past %}<ul class="list">{% for m in past %}
+      <li><div class="grow"><a class="title" href="{{ m.get_absolute_url }}">{{ m.title }}</a><div class="meta"><span>{{ m.starts_at|date:"d/m/Y" }}</span><span>{% blocktranslate with v_count=m.items.count %}{{ v_count }} punti{% endblocktranslate %}</span></div></div>
+        <a class="btn btn-sm" href="{% url 'meeting_pdf' m.pk %}">{% translate "Verbale PDF" %}</a></li>{% endfor %}</ul>
+    {% else %}<div class="card-empty">—</div>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ plan.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'maintenance_list' %}">{% translate "Manutenzioni" %}</a>{% if plan.system %} / {{ plan.system }}{% endif %}</div><h1>{{ plan.name }}</h1>
+    <div class="sub">{% blocktranslate with get_recurrence_display=plan.get_recurrence_display next_due=plan.next_due|date:"d/m/Y" %}{{ get_recurrence_display }} · prossima il {{ next_due }}{% endblocktranslate %} {% if plan.active %}{% due plan.next_due %}{% else %}{% translate "· disattivata" %}{% endif %}</div></div>
+  <div class="actions">{% if plan.instructions %}<a class="btn" href="{{ plan.instructions.get_absolute_url }}">{% translate "Procedura" %}</a>{% endif %}<a class="btn" href="{% url 'maintenance_edit' plan.pk %}">{% translate "Modifica" %}</a></div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    {% if plan.active %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Registra un'esecuzione" %}</h2></div>
+      <form method="post" class="card-body form">{% csrf_token %}
+        {% if items %}<div class="field"><label>{% translate "Controlli" %}</label>
+          <div class="checklist">{% for i, it in items %}<label class="field-check"><input type="checkbox" name="chk_{{ i }}" value="1"> <span>{{ it }}</span></label>{% endfor %}</div></div>{% endif %}
+        <div class="form-row form-row-3">{% include "core/_field.html" with f=form.performed_at %}{% include "core/_field.html" with f=form.outcome %}{% include "core/_field.html" with f=form.duration_minutes %}</div>
+        {% include "core/_field.html" with f=form.notes %}
+        <label class="field-check"><input type="checkbox" name="log_change" value="1"> <span>{% translate "Se ci sono anomalie, annotale anche nel registro delle modifiche" %}</span></label>
+        <div class="form-foot"><button class="btn btn-primary">{% translate "Registra esecuzione" %}</button></div>
+      </form>
+    </section>
+    {% endif %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Storico" %} <span class="badge-count">{{ runs|length }}</span></h2></div>
+      {% if runs %}<ul class="list">{% for r in runs %}
+        <li style="align-items:flex-start"><span class="chk-dot {% if r.outcome == 'ok' %}ok{% else %}bad{% endif %}">{% if r.outcome == 'ok' %}✓{% else %}!{% endif %}</span>
+          <div class="grow"><strong>{{ r.performed_at|date:"d/m/Y" }}</strong> · {{ r.get_outcome_display }}<div class="meta"><span>{{ r.performed_by|display_name }}</span>{% if r.duration_minutes %}<span>{% blocktranslate with duration_minutes=r.duration_minutes %}{{ duration_minutes }} min{% endblocktranslate %}</span>{% endif %}</div>
+            {% if r.notes %}<div class="tl-text" style="font-size:.88rem;margin-top:4px">{{ r.notes }}</div>{% endif %}
+            {% if r.results %}<div class="run-checks">{% for c in r.results %}<span class="{% if c.done %}ok{% else %}no{% endif %}">{% if c.done %}✓{% else %}✕{% endif %} {{ c.item }}</span>{% endfor %}</div>{% endif %}</div></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Mai eseguita." %}</div>{% endif %}
+    </section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="facts">
+      <div class="fact"><span class="fact-label">{% translate "Responsabile" %}</span><span class="fact-value who">{% avatar plan.owner "sm" %}{{ plan.owner|display_name }}</span></div>
+      <div class="fact"><span class="fact-label">{% translate "Frequenza" %}</span><span class="fact-value">{{ plan.get_recurrence_display }}</span></div>
+      <div class="fact"><span class="fact-label">{% translate "Avviso" %}</span><span class="fact-value">{% blocktranslate with notice_days=plan.notice_days %}{{ notice_days }} gg prima{% endblocktranslate %}</span></div>
+      {% with ents=plan.entities.all %}{% if ents %}<div class="fact"><span class="fact-label">{% translate "Comuni" %}</span><span class="fact-value">{% include "core/partials/entities.html" with items=ents %}</span></div>{% endif %}{% endwith %}
+    </div></section>
+    {% if plan.active %}
+    <form method="post" action="{% url 'maintenance_skip' plan.pk %}" class="card card-body form" onsubmit="return confirm('{% translate "Rimandare al periodo successivo senza eseguirla?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}
+      <div class="field"><label>{% translate "Saltare questa scadenza?" %}</label><input type="text" name="reason" placeholder="{% translate "Motivo (resta nello storico)" %}"></div>
+      <button class="btn btn-sm">{% translate "Rimanda al periodo successivo" %}</button>
+    </form>{% endif %}
+      {% with linked=plan.assets.all %}{% if linked and "assets.view" in P %}<section class="card"><div class="card-head"><h2>{% translate "Apparati" %} <span class="badge-count">{{ linked|length }}</span></h2></div>
+      <ul class="list">{% for x in linked %}<li><div class="grow"><a class="title" href="{{ x.get_absolute_url }}">{{ x.name }}</a><div class="meta"><span>{{ x.get_kind_display }}</span>{% if x.location %}<span>{{ x.location }}</span>{% endif %}</div></div></li>{% endfor %}</ul></section>{% endif %}{% endwith %}
+  </aside>
+</div>
+{% endblock %}

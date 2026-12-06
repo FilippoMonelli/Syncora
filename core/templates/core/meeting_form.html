@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Nuova riunione" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'meeting_list' %}">{% translate "Riunioni" %}</a></div><h1>{% translate "Nuova riunione" %}</h1>
+  <div class="sub">{% translate "L'ordine del giorno è già proposto in base allo stato dei progetti" %}{% if last %} {% blocktranslate with starts_at=last.starts_at|date:"d/m" %}e a cosa è cambiato dalla riunione del {{ starts_at }}{% endblocktranslate %}{% endif %}{% translate ": togli quello che non serve." %}</div></div></div>
+<form method="post" class="form">{% csrf_token %}
+<div class="grid grid-main">
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Ordine del giorno" %}</h2></div>
+    {% for label, kind, items in groups %}
+      <div class="agenda-group"><div class="group-title {% if kind == 'late' %}late{% elif kind == 'due' or kind == 'contract' %}soon{% endif %}" style="margin:12px 18px 6px">{{ label }} <span class="badge-count">{{ items|length }}</span></div>
+      {% for i, c in items %}<label class="agenda-cand"><input type="checkbox" name="cand_{{ i }}" value="1" {% if kind != 'done' %}checked{% endif %}><span><strong>{{ c.3 }}</strong><br><span class="muted" style="font-size:.82rem">{{ c.4 }}</span></span></label>{% endfor %}</div>
+    {% empty %}<div class="card-empty">{% translate "Nessun progetto in ritardo, in scadenza o in attesa." %}</div>{% endfor %}
+    <div class="card-body" style="border-top:1px solid var(--border)"><div class="field"><label for="free">{% translate "Altri punti (uno per riga)" %}</label><textarea id="free" name="free" rows="3" placeholder="{% blocktranslate %}Es. ferie di dicembre&#10;Acquisti di fine anno{% endblocktranslate %}"></textarea></div></div>
+  </section>
+  <aside class="card"><div class="card-body form">
+    {% include "core/_field.html" with f=form.title %}
+    {% include "core/_field.html" with f=form.starts_at %}
+    {% include "core/_field.html" with f=form.location %}
+    <div class="field"><label>{% translate "Partecipanti" %}</label><div class="checks-list">{{ form.attendees }}</div></div>
+    <button class="btn btn-primary">{% translate "Crea riunione" %}</button>
+  </div></aside>
+</div>
+</form>
+{% endblock %}

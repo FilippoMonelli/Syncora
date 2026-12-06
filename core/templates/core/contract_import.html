@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Importa dal calendario" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'contract_list' %}">{% translate "Licenze e contratti" %}</a></div><h1>{% translate "Importa dal calendario" %}</h1>
+  <div class="sub">{% translate "Carica il calendario di Zimbra (o Outlook, Google) in cui tenete le scadenze: ogni appuntamento diventa una licenza o un contratto." %}</div></div></div>
+{% if step == "upload" %}
+<div class="card" style="max-width:720px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    <div class="field"><label for="f">{% translate "File del calendario (.ics)" %}</label><input type="file" name="file" id="f" accept=".ics,text/calendar" required></div>
+    <details style="font-size:.88rem"><summary style="cursor:pointer;font-weight:600">{% translate "Come esporto il calendario da Zimbra?" %}</summary>
+      <ol style="color:var(--muted);margin:8px 0 0;padding-left:20px">
+        <li>{% translate "In Zimbra apri" %} <strong>{% translate "Preferenze → Importa/Esporta" %}</strong>.</li>
+        <li>{% translate "In «Esporta» scegli" %} <strong>{% translate "Calendario" %}</strong>{% translate ", seleziona l'agenda delle scadenze e premi" %} <strong>{% translate "Esporta" %}</strong>{% translate ": scarichi un file .ics." %}</li>
+        <li>{% translate "In alternativa, tasto destro sul calendario → «Condividi» o «Esporta», a seconda della versione." %}</li>
+      </ol></details>
+    <div class="form-foot"><button class="btn btn-primary">{% translate "Continua" %}</button></div>
+  </form>
+</div></div>
+{% else %}
+<form method="post">{% csrf_token %}<input type="hidden" name="confirm" value="1">
+  <div class="card table-wrap"><table class="table">
+    <thead><tr><th><input type="checkbox" checked onclick="document.querySelectorAll('.sel').forEach(c=>c.checked=this.checked)"></th><th>{% translate "Nome" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Scadenza" %}</th><th>{% translate "Note" %}</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td><input type="checkbox" class="sel" name="sel_{{ forloop.counter0 }}" value="1" {% if r.selected %}checked{% endif %}></td>
+        <td><input type="text" name="name_{{ forloop.counter0 }}" value="{{ r.title }}"></td>
+        <td><select name="kind_{{ forloop.counter0 }}">{% for v, l in kinds %}<option value="{{ v }}" {% if v == r.kind %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></td>
+        <td style="white-space:nowrap">{{ r.date|date:"d/m/Y" }}{% if r.recurring %} <span class="faint" title="{% translate "Appuntamento ricorrente: presa la prossima occorrenza" %}">↻</span>{% endif %}</td>
+        <td class="t-sub" style="max-width:280px" title="{{ r.notes }}">{{ r.notes|truncatechars:80 }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="actions" style="justify-content:space-between;margin-top:14px">
+    <span class="actions"><label class="field-check"><input type="checkbox" name="me_owner" value="1" checked> <span>{% translate "Imposta me come referente" %}</span></label>
+      <label>{% translate "Avvisa" %} <input type="number" name="notice_days" value="60" min="0" style="width:80px"> {% translate "giorni prima" %}</label></span>
+    <span class="actions"><a class="btn" href="{% url 'contract_import' %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Importa selezionati" %}</button></span>
+  </div>
+  <p class="faint" style="font-size:.82rem">{% translate "Sono preselezionati gli appuntamenti dall'ultimo mese in poi. Gli elementi già presenti (stesso nome e stessa scadenza) vengono saltati." %}</p>
+</form>
+{% endif %}
+{% endblock %}

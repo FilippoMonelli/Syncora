@@ -1,0 +1,61 @@
+name: syncora
+
+# Avvio:  cp .env.example .env  (e modificalo)  →  docker compose up -d --build
+# Per provare le mail senza un server vero:  docker compose --profile test up -d
+#   e apri http://localhost:8025 (Mailpit), con EMAIL_HOST=mailpit EMAIL_PORT=1025 nel .env
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-syncora}
+      POSTGRES_USER: ${POSTGRES_USER:-syncora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?imposta POSTGRES_PASSWORD nel .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      retries: 5
+
+  web:
+    build: .
+    image: syncora:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-syncora}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-syncora}
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    volumes:
+      - media:/data/media
+      - ${BACKUP_PATH:-backups}:/data/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    image: syncora:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-syncora}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-syncora}
+      RUN_MIGRATIONS: "0"
+    command: ["python", "manage.py", "run_worker"]
+    volumes:
+      - media:/data/media
+      - ${BACKUP_PATH:-backups}:/data/backups
+    depends_on:
+      - web
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["test"]
+    ports:
+      - "8025:8025"
+
+volumes:
+  pgdata:
+  media:
+  backups:

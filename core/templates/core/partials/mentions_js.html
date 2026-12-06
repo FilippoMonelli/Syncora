@@ -1,0 +1,46 @@
+{{ mention_users|json_script:"mention-users" }}
+<script>
+(function () {
+  const users = JSON.parse(document.getElementById("mention-users").textContent);
+  document.querySelectorAll("textarea[data-mentions]").forEach(ta => {
+    const box = document.createElement("div");
+    box.className = "mention-box"; box.hidden = true;
+    ta.parentNode.style.position = "relative"; ta.parentNode.appendChild(box);
+    let start = -1, sel = 0, list = [];
+    const close = () => { box.hidden = true; start = -1; };
+    const pick = u => {
+      const before = ta.value.slice(0, start), after = ta.value.slice(ta.selectionStart);
+      ta.value = before + "@" + u.u + " " + after;
+      const pos = (before + "@" + u.u + " ").length; ta.setSelectionRange(pos, pos); ta.focus(); close();
+    };
+    const draw = () => {
+      box.innerHTML = "";
+      list.forEach((u, i) => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "mention-item" + (i === sel ? " on" : "");
+        b.innerHTML = "<strong></strong> <span></span>";
+        b.firstChild.textContent = u.n; b.lastChild.textContent = "@" + u.u;
+        b.addEventListener("mousedown", e => { e.preventDefault(); pick(u); });
+        box.appendChild(b);
+      });
+      box.hidden = !list.length;
+    };
+    ta.addEventListener("input", () => {
+      const upto = ta.value.slice(0, ta.selectionStart), m = upto.match(/(^|[^\w@])@([\w.\-]*)$/);
+      if (!m) return close();
+      start = ta.selectionStart - m[2].length - 1;
+      const q = m[2].toLowerCase();
+      list = users.filter(u => u.u.toLowerCase().includes(q) || u.n.toLowerCase().includes(q)).slice(0, 6);
+      sel = 0; draw();
+    });
+    ta.addEventListener("keydown", e => {
+      if (box.hidden) return;
+      if (e.key === "ArrowDown") { sel = (sel + 1) % list.length; draw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { sel = (sel - 1 + list.length) % list.length; draw(); e.preventDefault(); }
+      else if (e.key === "Enter" || e.key === "Tab") { pick(list[sel]); e.preventDefault(); }
+      else if (e.key === "Escape") close();
+    });
+    ta.addEventListener("blur", () => setTimeout(close, 150));
+  });
+})();
+</script>

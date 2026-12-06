@@ -1,0 +1,5 @@
+{% load i18n %}{% blocktranslate trimmed with first_name=user.first_name|default:user.username %}Ciao {{ first_name }},
+
+{{ text }}
+
+Apri: {{ site_url }}{{ url }}{% endblocktranslate %}

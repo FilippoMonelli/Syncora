@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'change_list' %}">{% translate "Registro delle modifiche" %}</a> / <a href="{% url 'change_list' %}?sistema={{ c.system|urlencode }}">{{ c.system }}</a></div><h1>{{ c.title }}</h1>
+    <div class="sub">{{ c.performed_at|date:"l j F Y, H:i"|capfirst }}</div></div>
+  <div class="actions"><a class="btn" href="{% url 'change_create' %}?sistema={{ c.system|urlencode }}">{% blocktranslate with system=c.system %}＋ Altra modifica su {{ system }}{% endblocktranslate %}</a><a class="btn" href="{% url 'change_edit' c.pk %}">{% translate "Modifica" %}</a></div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    {% if c.description %}<section class="card"><div class="card-head"><h2>{% translate "Dettagli" %}</h2></div><div class="card-body tl-text change-body">{{ c.description|urlize }}</div></section>{% endif %}
+    {% if c.reason %}<section class="card"><div class="card-head"><h2>{% translate "Perché" %}</h2></div><div class="card-body tl-text">{{ c.reason|urlize }}</div></section>{% endif %}
+    {% if c.rollback %}<section class="card"><div class="card-head"><h2>{% translate "Come tornare indietro" %}</h2></div><div class="card-body tl-text change-body">{{ c.rollback|urlize }}</div></section>{% endif %}
+    {% if same_system %}<section class="card"><div class="card-head"><h2>{% blocktranslate with system=c.system %}Altre modifiche su {{ system }}{% endblocktranslate %}</h2></div><ul class="list">{% for o in same_system %}
+      <li><div class="grow"><a class="title" href="{{ o.get_absolute_url }}">{{ o.title }}</a><div class="meta"><span>{{ o.performed_at|date:"d/m/Y" }}</span><span>{{ o.performed_by|display_name }}</span></div></div><span class="outcome outcome-{{ o.outcome }}">{{ o.get_outcome_display }}</span></li>{% endfor %}</ul></section>{% endif %}
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="facts">
+      <div class="fact"><span class="fact-label">{% translate "Esito" %}</span><span class="fact-value"><span class="outcome outcome-{{ c.outcome }}">{{ c.get_outcome_display }}</span></span></div>
+      <div class="fact"><span class="fact-label">{% translate "Tipo" %}</span><span class="fact-value">{{ c.get_kind_display }}</span></div>
+      <div class="fact"><span class="fact-label">{% translate "Impatto" %}</span><span class="fact-value"><span class="impact impact-{{ c.impact }}">{{ c.get_impact_display }}</span></span></div>
+      {% if c.downtime %}<div class="fact"><span class="fact-label">{% translate "Disservizio" %}</span><span class="fact-value">{{ c.downtime }}</span></div>{% endif %}
+{% with ents=c.entities.all %}{% if ents %}<div class="fact"><span class="fact-label">{% translate "Comuni" %}</span><span class="fact-value">{% include "core/partials/entities.html" with items=ents %}</span></div>{% endif %}{% endwith %}
+      {% if c.area %}<div class="fact"><span class="fact-label">{% translate "Area / Ente" %}</span><span class="fact-value">{{ c.area }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Eseguita da" %}</span><span class="fact-value who">{% avatar c.performed_by "sm" %}{{ c.performed_by|display_name }}</span></div>
+      {% if c.project %}<div class="fact"><span class="fact-label">{% translate "Progetto" %}</span><span class="fact-value"><a href="{{ c.project.get_absolute_url }}">{{ c.project.title }}</a></span></div>{% endif %}
+    </div></section>
+    <section class="card"><div class="card-head"><h2>{% translate "Storico" %}</h2></div>
+      <ul class="list">{% for e in history %}<li><div class="grow"><div style="font-size:.86rem">{{ e.message }}</div><div class="meta"><span>{{ e.user_label }} · {{ e.created_at|date:"d/m/Y H:i" }}</span></div></div></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}

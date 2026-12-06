@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if a.pk %}{% translate "Modifica" %}{% else %}{% translate "Nuova voce" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'kb_index' %}">{% translate "Base di conoscenza" %}</a>{% if a.pk %} / <a href="{{ a.get_absolute_url }}">{{ a.title }}</a>{% endif %}</div>
+  <h1>{% if a.pk %}{% translate "Modifica" %}{% else %}{% translate "Nuova voce" %}{% endif %}</h1></div></div>
+<form method="post" class="form">{% csrf_token %}
+<div class="grid grid-main">
+  <div class="card"><div class="card-body form">
+    {% include "core/_field.html" with f=form.title %}
+    {% include "core/_field.html" with f=form.url %}
+    <div class="field"><div class="md-tabs"><label for="id_body" style="margin:0">{% translate "Testo" %}</label><span class="seg"><a href="#" class="on" data-tab="write">{% translate "Scrivi" %}</a><a href="#" data-tab="preview">{% translate "Anteprima" %}</a></span></div>
+      {{ form.body }}<div class="md md-preview card-body" hidden></div>
+      <div class="help">{{ form.body.help_text }}</div></div>
+  </div></div>
+  <aside class="card"><div class="card-body form">
+    {% include "core/_field.html" with f=form.kind %}
+    {% include "core/_field.html" with f=form.parent %}
+    {% include "core/_field.html" with f=form.tags %}
+    {% include "core/_field.html" with f=form.area %}
+    {% include "core/_field.html" with f=form.projects %}
+    {% include "core/_field.html" with f=form.order %}
+    <datalist id="aree">{% for x in areas %}<option value="{{ x }}">{% endfor %}</datalist>
+  </div></aside>
+</div>
+<div class="form-foot"><a class="btn" href="{% if a.pk %}{{ a.get_absolute_url }}{% else %}{% url 'kb_index' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll(".md-tabs a").forEach(t => t.addEventListener("click", async e => {
+  e.preventDefault();
+  document.querySelectorAll(".md-tabs a").forEach(x => x.classList.toggle("on", x === t));
+  const ta = document.getElementById("id_body"), pv = document.querySelector(".md-preview");
+  if (t.dataset.tab === "preview") {
+    const body = new FormData(); body.append("text", ta.value);
+    const csrf = document.querySelector("[name=csrfmiddlewaretoken]").value;
+    const r = await fetch("{% url 'kb_preview' %}", {method: "POST", body, headers: {"X-CSRFToken": csrf}});
+    pv.innerHTML = await r.text(); pv.hidden = false; ta.hidden = true;
+  } else { pv.hidden = true; ta.hidden = false; ta.focus(); }
+}));
+</script>
+{% endblock %}

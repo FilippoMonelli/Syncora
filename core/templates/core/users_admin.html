@@ -1,0 +1,102 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Utenti e ruoli" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Impostazioni" %}</h1><div class="sub">{% translate "Visibili e modificabili solo dai super amministratori." %}</div></div></div>
+{% include "core/partials/settings_tabs.html" %}
+<div class="grid grid-main">
+  <form method="post" class="card table-wrap">{% csrf_token %}<input type="hidden" name="action" value="save">
+    <table class="table users-table">
+      <thead><tr><th>{% translate "Utente" %}</th><th>{% translate "Accesso" %}</th>{% for o in offices %}<th>{% if offices|length > 1 %}{{ o.name }}{% else %}{% translate "Ruolo" %}{% endif %}</th>{% endfor %}<th>{% translate "Attivo" %}</th><th>{% translate "Password" %}</th></tr></thead>
+      <tbody>{% for u in users %}
+        <tr class="{% if not u.is_active %}inactive{% endif %}">
+          <td><span class="who">{% avatar u "sm" %}<span><strong>{{ u|display_name }}</strong><br><span class="faint mono" style="font-size:.76rem">{{ u.username }}{% if u.email %} · {{ u.email }}{% endif %}</span></span></span></td>
+          <td>{% if u.is_ldap %}<span class="tag">{% translate "Active Directory" %}</span>{% else %}<span class="tag">{% translate "Locale" %}</span>{% if u.profile.totp_enabled %} <span class="tag" title="{% translate "Doppia autenticazione attiva" %}">2FA</span>{% endif %}{% endif %}{% if u.is_superuser %} <span class="tag" title="{% translate "Accesso alle impostazioni" %}">{% translate "Super admin" %}</span>{% endif %}</td>
+          {% for o, r in u.office_roles %}<td><input type="hidden" name="seen_{{ u.pk }}" value="1"><select name="role_{{ u.pk }}_{{ o.pk }}" {% if u.is_superuser %}disabled title="{% translate "Il super admin vede tutto" %}"{% endif %}><option value="">{% translate "— nessun accesso" %}</option>{% for v, l in roles %}<option value="{{ v }}" {% if v == r %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></td>{% endfor %}
+          <td><input type="checkbox" name="active_{{ u.pk }}" value="1" {% if u.is_active %}checked{% endif %} {% if u == request.user %}disabled checked{% endif %}></td>
+          <td>{% if u.is_ldap %}<span class="faint" style="font-size:.78rem">{% translate "Gestita dal dominio" %}</span>{% else %}<button type="button" class="btn btn-sm btn-key" data-pw-user="{{ u.pk }}" data-pw-name="{{ u|display_name }} ({{ u.username }})" title="{% blocktranslate with username=u.username %}Reimposta la password di {{ username }}{% endblocktranslate %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M14 9l2 2"/></svg>{% translate "Reimposta" %}</button>{% if u.profile.totp_enabled %} <button class="btn btn-sm btn-ghost" form="tfa-{{ u.pk }}" title="{% translate "Togli la doppia autenticazione (telefono e codici persi)" %}" onclick="return confirm('{% translate "Togliere la doppia autenticazione a questo utente? Al prossimo accesso basterà la password." as m %}{{ m|escapejs }}')">{% translate "2FA ✕" %}</button>{% endif %}{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+    </table>
+    <div class="card-body" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border)">
+      <span class="faint" style="font-size:.8rem">{% if cfg.ldap_enabled and cfg.ldap_group_base_dn %}{% translate "Per gli utenti di dominio il ruolo viene riaggiornato a ogni accesso, se hai associato i gruppi AD ai ruoli (scheda LDAP)." %}{% else %}{% translate "Gli utenti di dominio compaiono qui dopo il loro primo accesso." %}{% endif %}</span>
+      <button class="btn btn-primary">{% translate "Salva" %}</button></div>
+  </form>
+  {% for u in users %}{% if u.profile.totp_enabled %}<form id="tfa-{{ u.pk }}" method="post" action="{% url 'user_2fa_reset' u.pk %}" hidden>{% csrf_token %}</form>{% endif %}{% endfor %}
+  <aside class="grid">
+    {% if local_users %}
+    <section class="card"><div class="card-head"><h2>{% translate "Reimposta la password" %}</h2></div>
+      <div class="card-body form">
+        <div class="help" style="margin:0">{% translate "Per gli" %} <strong>{% translate "utenti locali" %}</strong> {% translate "che hanno dimenticato la password. Gli utenti di Active Directory la cambiano sul dominio." %}</div>
+        <div class="field"><label for="pw-pick">{% translate "Utente" %}</label>
+          <select id="pw-pick"><option value="">{% translate "— scegli un utente locale —" %}</option>{% for u in local_users %}<option value="{{ u.pk }}" data-name="{{ u|display_name }} ({{ u.username }})">{{ u|display_name }} · {{ u.username }}{% if not u.is_active %} {% translate "(disattivato)" %}{% endif %}</option>{% endfor %}</select></div>
+        <button type="button" class="btn btn-primary" id="pw-pick-btn" disabled>{% translate "Reimposta password…" %}</button>
+      </div></section>
+    {% endif %}
+    <section class="card"><div class="card-head"><h2>{% translate "Nuovo utente locale" %}</h2></div>
+      <form method="post" class="card-body form">{% csrf_token %}<input type="hidden" name="action" value="create">
+        {% include "core/_field.html" with f=form.username %}
+        <div class="form-row">{% include "core/_field.html" with f=form.first_name %}{% include "core/_field.html" with f=form.last_name %}</div>
+        {% include "core/_field.html" with f=form.email %}
+        {% include "core/_field.html" with f=form.role %}
+        {% if offices|length > 1 %}<div class="help">{% blocktranslate with name=request.office.name %}Viene aggiunto all'ufficio in cui stai lavorando ({{ name }}); per gli altri uffici usa la tabella.{% endblocktranslate %}</div>{% endif %}
+        {% include "core/_field.html" with f=form.password %}
+        <button class="btn btn-primary">{% translate "Crea utente" %}</button>
+      </form></section>
+    <section class="card card-body" style="font-size:.84rem">
+      <strong>{% translate "Cosa vede ogni ruolo" %}</strong>
+      <ul style="padding-left:18px;margin:8px 0 0;color:var(--muted)">
+        <li><strong>{% translate "Responsabile" %}</strong>{% translate ": tutto, comprese ore di tutti, report e carico di lavoro." %}</li>
+        <li><strong>{% translate "Tecnico" %}</strong>{% translate ": progetti (modifica solo i suoi), attività, calendario, riunioni, base di conoscenza, registro modifiche; fornitori e contratti in sola lettura." %}</li>
+        <li><strong>{% translate "Amministrativo" %}</strong>{% translate ": solo licenze e contratti, fornitori e report." %}</li>
+      </ul></section>
+  </aside>
+</div>
+<dialog class="modal" id="pw-dialog" aria-labelledby="pw-title">
+  <form method="post" id="pw-form" class="form">{% csrf_token %}
+    <div class="card-head"><h2 id="pw-title">{% translate "Reimposta password" %}</h2><button type="button" class="btn btn-ghost btn-sm" data-close aria-label="{% translate "Chiudi" %}">✕</button></div>
+    <div class="card-body form">
+      <p style="margin:0">{% translate "Nuova password per" %} <strong id="pw-who"></strong>.</p>
+      <div class="field"><label for="pw-val">{% translate "Nuova password" %}</label>
+        <div class="pw-input"><input type="password" name="password" id="pw-val" required minlength="8" autocomplete="new-password">
+          <button type="button" class="btn btn-sm" id="pw-show">{% translate "Mostra" %}</button><button type="button" class="btn btn-sm" id="pw-gen">{% translate "Genera" %}</button></div>
+        <div class="help">{% translate "Almeno 8 caratteri, non solo numeri e non troppo simile al nome utente." %}</div></div>
+      <div class="field"><label for="pw-val2">{% translate "Ripeti la password" %}</label><input type="password" name="password2" id="pw-val2" required autocomplete="new-password">
+        <div class="help" id="pw-mismatch" style="color:var(--late)" hidden>{% translate "Le due password non coincidono." %}</div></div>
+      <div class="help">{% translate "La vecchia password smette subito di funzionare. Comunica la nuova all'utente: potrà cambiarla da «Profilo» → «Cambia password»." %}</div>
+    </div>
+    <div class="card-body form-foot" style="border-top:1px solid var(--border);justify-content:flex-end">
+      <button type="button" class="btn" data-close>{% translate "Annulla" %}</button><button class="btn btn-primary" type="submit">{% translate "Reimposta password" %}</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const dlg = document.getElementById("pw-dialog"), f = document.getElementById("pw-form");
+  const p1 = document.getElementById("pw-val"), p2 = document.getElementById("pw-val2"), mm = document.getElementById("pw-mismatch");
+  const base = "{% url 'user_set_password' 0 %}";
+  function open(id, name) {
+    f.reset(); mm.hidden = true; p1.type = p2.type = "password"; document.getElementById("pw-show").textContent = "Mostra";
+    f.action = base.replace("/0/", "/" + id + "/");
+    document.getElementById("pw-who").textContent = name;
+    dlg.showModal(); p1.focus();
+  }
+  document.querySelectorAll("[data-pw-user]").forEach(b => b.addEventListener("click", () => open(b.dataset.pwUser, b.dataset.pwName)));
+  const pick = document.getElementById("pw-pick"), pickBtn = document.getElementById("pw-pick-btn");
+  if (pick) {
+    pick.addEventListener("change", () => { pickBtn.disabled = !pick.value; });
+    pickBtn.addEventListener("click", () => { const o = pick.selectedOptions[0]; if (pick.value) open(pick.value, o.dataset.name); });
+  }
+  dlg.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
+  document.getElementById("pw-show").addEventListener("click", function () {
+    const t = p1.type === "password" ? "text" : "password"; p1.type = p2.type = t; this.textContent = t === "text" ? "Nascondi" : "Mostra";
+  });
+  document.getElementById("pw-gen").addEventListener("click", () => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", a = new Uint32Array(12);
+    crypto.getRandomValues(a);
+    let s = ""; a.forEach((n, i) => { s += chars[n % chars.length]; if (i === 3 || i === 7) s += "-"; });
+    p1.value = p2.value = s; p1.type = p2.type = "text"; document.getElementById("pw-show").textContent = "Nascondi"; mm.hidden = true;
+  });
+  f.addEventListener("submit", e => { if (p1.value !== p2.value) { e.preventDefault(); mm.hidden = false; p2.focus(); } });
+})();
+</script>
+{% endblock %}

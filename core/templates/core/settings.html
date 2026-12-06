@@ -1,0 +1,87 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Impostazioni" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Impostazioni" %}</h1><div class="sub">{% translate "Visibili e modificabili solo dai super amministratori." %}</div></div></div>
+{% include "core/partials/settings_tabs.html" %}
+
+{% if section == "generale" %}{% with form=forms.generale %}
+<div class="card" style="max-width:760px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}<input type="hidden" name="section" value="generale">
+    {% include "core/_field.html" with f=form.site_name %}
+    {% include "core/_field.html" with f=form.org_name %}
+    {% include "core/_field.html" with f=form.site_url %}
+    <div class="form-foot"><button class="btn btn-primary" name="action" value="save">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+{% endwith %}
+
+{% elif section == "posta" %}{% with form=forms.posta %}
+<div class="card" style="max-width:760px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}<input type="hidden" name="section" value="posta">
+    {% include "core/_field.html" with f=form.email_enabled %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.email_host %}{% include "core/_field.html" with f=form.email_port %}{% include "core/_field.html" with f=form.email_security %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.email_user %}<div>{% include "core/_field.html" with f=form.email_password %}{% if cfg.email_password_enc %}<div class="help">{% translate "Una password è già salvata (cifrata)." %}</div>{% include "core/_field.html" with f=form.clear_email_password %}{% endif %}</div></div>
+    {% include "core/_field.html" with f=form.email_from %}
+    <div class="form-row">{% include "core/_field.html" with f=form.reminder_hour %}{% include "core/_field.html" with f=form.reminder_days %}</div>
+    <h3>{% translate "Report mensile" %}</h3>
+    {% include "core/_field.html" with f=form.report_enabled %}
+    {% include "core/_field.html" with f=form.report_recipients %}
+    <p class="muted" style="font-size:.82rem;margin:0">{% translate "Funziona con qualsiasi server SMTP: Zimbra, Exchange, Microsoft 365, Gmail o un relay interno. Lascia utente e password vuoti se il server accetta l'invio senza autenticazione dalla rete interna." %}</p>
+    <div class="test-box">
+      <div class="field"><label for="test_to">{% translate "Manda una prova a" %}</label><input type="email" id="test_to" name="test_to" placeholder="{{ request.user.email|default:'indirizzo@ente.it' }}"></div>
+      <button class="btn" name="action" value="test_mail">{% translate "Invia mail di prova" %}</button>
+    </div>
+    <div class="form-foot"><button class="btn btn-primary" name="action" value="save">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+{% endwith %}
+
+{% else %}{% with form=forms.ldap %}
+{% if not ldap_lib %}<ul class="messages"><li class="error">{% translate "La libreria python-ldap non è installata in questo ambiente: l'accesso LDAP non funzionerà finché non viene aggiunta." %}</li></ul>{% endif %}
+<div class="grid grid-main">
+<div class="card"><div class="card-body">
+  <form method="post" class="form" autocomplete="off">{% csrf_token %}<input type="hidden" name="section" value="ldap">
+    {% include "core/_field.html" with f=form.ldap_enabled %}
+    <p class="muted" style="font-size:.82rem;margin:0">{% translate "Con LDAP attivo si entra con le credenziali di dominio. Gli utenti locali (come l'amministratore creato all'installazione) continuano a funzionare comunque, così non si resta mai chiusi fuori." %}</p>
+    <h3>{% translate "Server" %}</h3>
+    {% include "core/_field.html" with f=form.ldap_server_uri %}
+    <div class="form-row">{% include "core/_field.html" with f=form.ldap_start_tls %}{% include "core/_field.html" with f=form.ldap_ignore_cert %}</div>
+    {% include "core/_field.html" with f=form.ldap_bind_dn %}
+    <div>{% include "core/_field.html" with f=form.ldap_bind_password %}{% if cfg.ldap_bind_password_enc %}<div class="help">{% translate "Una password è già salvata (cifrata)." %}</div>{% include "core/_field.html" with f=form.clear_ldap_bind_password %}{% endif %}</div>
+    <h3>{% translate "Utenti" %}</h3>
+    {% include "core/_field.html" with f=form.ldap_user_base_dn %}
+    {% include "core/_field.html" with f=form.ldap_user_filter %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.ldap_attr_first_name %}{% include "core/_field.html" with f=form.ldap_attr_last_name %}{% include "core/_field.html" with f=form.ldap_attr_email %}</div>
+    <h3>{% translate "Gruppi (facoltativo)" %}</h3>
+    <div class="form-row">{% include "core/_field.html" with f=form.ldap_group_base_dn %}{% include "core/_field.html" with f=form.ldap_group_type %}</div>
+    {% include "core/_field.html" with f=form.ldap_require_group %}
+    {% include "core/_field.html" with f=form.ldap_admin_group %}
+    <h3>{% translate "Ruoli dai gruppi (facoltativo)" %}</h3>
+    <p class="muted" style="font-size:.82rem;margin:0">{% translate "A ogni accesso il ruolo dell'utente viene impostato in base al gruppo AD di cui fa parte. Se non è in nessuno di questi gruppi, il ruolo resta quello assegnato a mano in «Utenti e ruoli»." %}</p>
+    {% include "core/_field.html" with f=form.ldap_group_manager %}
+    {% include "core/_field.html" with f=form.ldap_group_technician %}
+    {% include "core/_field.html" with f=form.ldap_group_admin_staff %}
+    <div class="test-box">
+      <div class="field"><label for="test_user">{% translate "Utente di prova (facoltativo)" %}</label><input type="text" id="test_user" name="test_user" placeholder="{% translate "mario.rossi" %}" autocomplete="off"></div>
+      <div class="field"><label for="test_password">{% translate "Sua password (facoltativa)" %}</label><input type="password" id="test_password" name="test_password" autocomplete="new-password"></div>
+      <button class="btn" name="action" value="test_ldap">{% translate "Prova connessione" %}</button>
+    </div>
+    <div class="form-foot"><button class="btn btn-primary" name="action" value="save">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+<aside>
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Prova connessione" %}</h2></div>
+    {% if ldap_result %}
+    <ul class="list checks">
+      {% for ok, msg in ldap_result %}<li><span class="chk {% if ok %}ok{% else %}bad{% endif %}">{% if ok %}✓{% else %}✕{% endif %}</span><div class="grow">{{ msg }}</div></li>{% endfor %}
+    </ul>
+    <div class="card-body faint" style="font-size:.8rem;border-top:1px solid var(--border)">{% translate "La prova usa i valori del modulo, anche se non sono ancora salvati." %}</div>
+    {% else %}
+    <div class="card-body muted" style="font-size:.86rem">{% translate "Compila i campi e premi «Prova connessione»: viene verificato il collegamento al server, l'utente di servizio, le OU e, se indichi un utente, che venga trovato e che la sua password funzioni. Nulla viene salvato finché non premi «Salva»." %}</div>
+    {% endif %}
+  </section>
+</aside>
+</div>
+{% endwith %}{% endif %}
+{% endblock %}

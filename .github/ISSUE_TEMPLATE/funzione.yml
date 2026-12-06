@@ -1,0 +1,21 @@
+name: 💡 Proponi una funzione / Suggest a feature
+description: Un'idea per migliorare Syncora / An idea to improve Syncora
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Quale problema risolve / What problem does it solve
+      description: Racconta la situazione di lavoro, non solo la soluzione / Describe the work situation, not only the solution
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Come te lo immagini / How do you picture it
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Come fai oggi / How you do it today

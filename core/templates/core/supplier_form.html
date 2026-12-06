@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if s.pk %}{% translate "Modifica fornitore" %}{% else %}{% translate "Nuovo fornitore" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'supplier_list' %}">{% translate "Fornitori" %}</a></div><h1>{% if s.pk %}{{ s.name }}{% else %}{% translate "Nuovo fornitore" %}{% endif %}</h1></div></div>
+<form method="post" class="form" style="max-width:900px">{% csrf_token %}
+  <div class="card"><div class="card-body form">
+    <div class="form-row">{% include "core/_field.html" with f=form.name %}{% include "core/_field.html" with f=form.category %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.vat %}{% include "core/_field.html" with f=form.customer_code %}</div>
+    <h3>{% translate "Assistenza" %}</h3>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.support_phone %}{% include "core/_field.html" with f=form.support_email %}{% include "core/_field.html" with f=form.support_portal %}</div>
+    <h3>{% translate "Recapiti" %}</h3>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.phone %}{% include "core/_field.html" with f=form.email %}{% include "core/_field.html" with f=form.website %}</div>
+    {% include "core/_field.html" with f=form.address %}
+    {% include "core/_field.html" with f=form.notes %}
+    {% include "core/_field.html" with f=form.active %}
+    <datalist id="categorie">{% for c in cats %}<option value="{{ c }}">{% endfor %}<option value="Software"><option value="Hardware"><option value="Connettività"><option value="Telefonia"><option value="Assistenza"></datalist>
+  </div></div>
+  <div class="card"><div class="card-head"><h2>{% translate "Referenti" %}</h2></div>
+    {{ formset.management_form }}
+    {% for f in formset %}<div class="contact-row">{{ f.id }}{{ f.name }}{{ f.role }}{{ f.email }}{{ f.phone }}{{ f.notes }}{% if f.instance.pk %}<label class="tt-del" title="{% translate "Elimina" %}">{{ f.DELETE }}✕</label>{% else %}<span></span>{% endif %}
+      {% if f.errors %}<div class="errors" style="grid-column:1/-1">{% for e in f.errors.values %}{{ e|join:" " }} {% endfor %}</div>{% endif %}</div>{% endfor %}
+    <div class="card-body faint" style="font-size:.8rem">{% translate "Salva per avere altre righe libere." %}</div>
+  </div>
+  <div class="form-foot"><a class="btn" href="{% if s.pk %}{{ s.get_absolute_url }}{% else %}{% url 'supplier_list' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+</form>
+{% endblock %}

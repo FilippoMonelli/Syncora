@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Modelli di progetto" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Modelli di progetto" %}</h1><div class="sub">{% translate "Liste di attività pronte per i lavori che si ripetono: nuova postazione, migrazione server, rinnovo certificati…" %}</div></div>
+  <a class="btn btn-primary" href="{% url 'template_create' %}">{% translate "＋ Nuovo modello" %}</a>
+</div>
+{% if templates %}
+<div class="card"><ul class="list">
+  {% for t in templates %}
+  <li><div class="grow"><a class="title" href="{% url 'template_edit' t.pk %}">{{ t.name }}</a>
+    <div class="meta"><span>{% blocktranslate with n=t.n %}{{ n }} attività{% endblocktranslate %}</span>{% if t.area %}<span>{{ t.area }}</span>{% endif %}{% if t.duration_days %}<span>{% blocktranslate with duration_days=t.duration_days %}{{ duration_days }} giorni{% endblocktranslate %}</span>{% endif %}{% if t.recurrence %}<span>↻ {{ t.get_recurrence_display }}</span>{% endif %}</div></div>
+    <a class="btn btn-sm btn-primary" href="{% url 'template_use' t.pk %}">{% translate "Usa" %}</a>
+    <a class="btn btn-sm" href="{% url 'template_edit' t.pk %}">{% translate "Modifica" %}</a></li>
+  {% endfor %}
+</ul></div>
+{% else %}
+<div class="card empty-state"><h2>{% translate "Nessun modello" %}</h2><p>{% translate "Crea un modello da zero, oppure apri un progetto ben riuscito e usa «Salva come modello»." %}</p>
+  <a class="btn btn-primary" href="{% url 'template_create' %}">{% translate "＋ Nuovo modello" %}</a></div>
+{% endif %}
+{% endblock %}

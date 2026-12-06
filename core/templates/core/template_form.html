@@ -1,0 +1,49 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if tpl.pk %}{% translate "Modifica modello" %}{% else %}{% translate "Nuovo modello" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'template_list' %}">{% translate "Modelli" %}</a></div><h1>{% if tpl.pk %}{{ tpl.name }}{% else %}{% translate "Nuovo modello" %}{% endif %}</h1></div>
+  {% if tpl.pk %}<a class="btn btn-primary" href="{% url 'template_use' tpl.pk %}">{% translate "Usa questo modello" %}</a>{% endif %}</div>
+<form method="post" class="form">{% csrf_token %}
+  <div class="card"><div class="card-body form">
+    {% include "core/_field.html" with f=form.name %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.area %}{% include "core/_field.html" with f=form.priority %}{% include "core/_field.html" with f=form.duration_days %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.recurrence %}<div></div></div>
+    {% include "core/_field.html" with f=form.description %}
+    <datalist id="aree">{% for a in areas %}<option value="{{ a }}">{% endfor %}</datalist>
+  </div></div>
+
+  <div class="card">
+    <div class="card-head"><h2>{% translate "Attività del modello" %}</h2><button type="button" class="btn btn-sm" id="add-row">{% translate "＋ Aggiungi riga" %}</button></div>
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}<ul class="messages"><li class="error">{{ formset.non_form_errors|join:" " }}</li></ul>{% endif %}
+    <div class="tt-head"><span>{% translate "Attività" %}</span><span>{% translate "Scade dopo (gg)" %}</span><span>{% translate "Assegnata a" %}</span><span>{% translate "Stima ore" %}</span><span title="{% translate "Inizia dopo l'attività precedente" %}">{% translate "Dopo la prec." %}</span><span></span></div>
+    <div id="tt-rows">
+      {% for f in formset %}
+      <div class="tt-row">{{ f.id }}{{ f.title }}{{ f.offset_days }}{{ f.assignee }}{{ f.estimated_hours }}<label class="tt-chk">{{ f.after_previous }}</label><label class="tt-del" title="{% translate "Elimina riga" %}">{{ f.DELETE }}✕</label>
+        {% if f.errors %}<div class="errors" style="grid-column:1/-1">{% for e in f.errors.values %}{{ e|join:" " }} {% endfor %}</div>{% endif %}</div>
+      {% endfor %}
+    </div>
+    <template id="tt-empty"><div class="tt-row">{{ formset.empty_form.id }}{{ formset.empty_form.title }}{{ formset.empty_form.offset_days }}{{ formset.empty_form.assignee }}{{ formset.empty_form.estimated_hours }}<label class="tt-chk">{{ formset.empty_form.after_previous }}</label><label class="tt-del">{{ formset.empty_form.DELETE }}✕</label></div></template>
+    <div class="card-body faint" style="font-size:.82rem;border-top:1px solid var(--border)">{% translate "«Scade dopo» è contato dalla data di inizio del progetto. «Dopo la prec.» fa partire l'attività solo quando è completata quella della riga sopra. Le righe vuote vengono ignorate." %}</div>
+  </div>
+  <div class="form-foot" style="justify-content:space-between">
+    {% if tpl.pk %}<button class="btn btn-ghost btn-danger" type="submit" form="del-tpl">{% translate "Elimina modello" %}</button>{% else %}<span></span>{% endif %}
+    <span class="actions"><a class="btn" href="{% url 'template_list' %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva modello" %}</button></span>
+  </div>
+</form>
+{% if tpl.pk %}<form id="del-tpl" method="post" action="{% url 'template_delete' tpl.pk %}" onsubmit="return confirm('{% translate "Eliminare il modello? I progetti già creati restano." as msg %}{{ msg|escapejs }}')">{% csrf_token %}</form>{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById("add-row").addEventListener("click", () => {
+  const total = document.getElementById("id_t-TOTAL_FORMS"), n = +total.value;
+  const html = document.getElementById("tt-empty").innerHTML.replace(/__prefix__/g, n);
+  document.getElementById("tt-rows").insertAdjacentHTML("beforeend", html);
+  total.value = n + 1;
+  document.querySelector(`#id_t-${n}-title`).focus();
+});
+document.getElementById("tt-rows").addEventListener("change", e => {
+  if (e.target.name && e.target.name.endsWith("-DELETE")) e.target.closest(".tt-row").classList.toggle("deleted", e.target.checked);
+});
+</script>
+{% endblock %}

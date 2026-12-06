@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Modifica attività" %}{% endblock %}
+{% block scripts %}{% include "core/partials/dep_picker.html" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <div class="crumbs"><a href="{% url 'project_list' %}">{% translate "Progetti" %}</a> / <a href="{{ project.get_absolute_url }}">{{ project.title }}</a></div>
+  <h1>{% translate "Modifica attività" %}</h1>
+</div></div>
+<div class="card" style="max-width:720px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}
+    {% include "core/_field.html" with f=form.title %}
+    <div class="form-row">{% include "core/_field.html" with f=form.assignee %}{% include "core/_field.html" with f=form.due_date %}</div>
+    {% if blockers %}<ul class="messages"><li class="warning">{% translate "In attesa di:" %} {% for b in blockers %}{{ b }}{% if not forloop.last %}, {% endif %}{% endfor %}</li></ul>{% endif %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.status %}{% include "core/_field.html" with f=form.priority %}{% include "core/_field.html" with f=form.recurrence %}</div>
+    {% include "core/_field.html" with f=form.depends_on %}
+    <div class="form-row">{% include "core/_field.html" with f=form.estimated_hours %}<div></div></div>
+    {% include "core/_field.html" with f=form.description %}
+    <div class="form-foot" style="justify-content:space-between">
+      <button class="btn btn-ghost btn-danger" type="submit" form="del" >{% translate "Elimina attività" %}</button>
+      <span class="actions"><a class="btn" href="{{ task.get_absolute_url }}">{% translate "Annulla" %}</a><button class="btn btn-primary" type="submit">{% translate "Salva" %}</button></span>
+    </div>
+  </form>
+  <form id="del" method="post" action="{% url 'task_delete' task.pk %}" onsubmit="return confirm('{% translate "Eliminare l'attività?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}</form>
+</div></div>
+{% endblock %}

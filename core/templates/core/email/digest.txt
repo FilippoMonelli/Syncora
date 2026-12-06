@@ -1,0 +1,23 @@
+{% load i18n %}{% blocktranslate with first_name=user.first_name|default:user.username today=today|date:"l j F" %}Ciao {{ first_name }}, ecco le scadenze di oggi, {{ today }}.{% endblocktranslate %}
+{% if overdue_tasks or overdue_projects %}
+{% blocktranslate %}IN RITARDO{% endblocktranslate %}
+{% for p in overdue_projects %}{% blocktranslate with title=p.title due_date=p.due_date|date:"d/m/Y" get_absolute_url=p.get_absolute_url %}- [progetto] {{ title }} (scadenza {{ due_date }}) {{ site_url }}{{ get_absolute_url }}{% endblocktranslate %}
+{% endfor %}{% for t in overdue_tasks %}{% blocktranslate with title=t.title title2=t.project.title due_date=t.due_date|date:"d/m/Y" get_absolute_url=t.get_absolute_url %}- {{ title }} – {{ title2 }} (scadenza {{ due_date }}) {{ site_url }}{{ get_absolute_url }}{% endblocktranslate %}
+{% endfor %}{% endif %}{% if upcoming_tasks or upcoming_projects %}
+{% blocktranslate %}IN SCADENZA{% endblocktranslate %}
+{% for p in upcoming_projects %}{% blocktranslate with title=p.title due_date=p.due_date|date:"d/m/Y" get_absolute_url=p.get_absolute_url %}- [progetto] {{ title }} ({{ due_date }}) {{ site_url }}{{ get_absolute_url }}{% endblocktranslate %}
+{% endfor %}{% for t in upcoming_tasks %}- {{ t.title }} – {{ t.project.title }} ({{ t.due_date|date:"d/m/Y" }}) {{ site_url }}{{ t.get_absolute_url }}
+{% endfor %}{% endif %}{% if contracts %}
+{% blocktranslate %}LICENZE E CONTRATTI{% endblocktranslate %}
+{% for c in contracts %}- {{ c.name }}: {% if c.state == 'expired' %}{% blocktranslate %}scaduto il{% endblocktranslate %}{% else %}{% blocktranslate %}scade il{% endblocktranslate %}{% endif %} {{ c.end_date|date:"d/m/Y" }} {{ site_url }}{{ c.get_absolute_url }}
+{% endfor %}{% endif %}{% if maintenances %}
+{% blocktranslate %}MANUTENZIONI{% endblocktranslate %}
+{% for m in maintenances %}- {{ m.name }}: {{ m.next_due|date:"d/m/Y" }} {{ site_url }}{{ m.get_absolute_url }}
+{% endfor %}{% endif %}{% if warranties %}
+{% blocktranslate %}GARANZIE DEGLI APPARATI{% endblocktranslate %}
+{% for a in warranties %}- {{ a.name }}: {% if a.warranty_state == 'expired' %}{% blocktranslate %}scaduta il{% endblocktranslate %}{% else %}{% blocktranslate %}scade il{% endblocktranslate %}{% endif %} {{ a.warranty_end|date:"d/m/Y" }} {{ site_url }}{{ a.get_absolute_url }}
+{% endfor %}{% endif %}{% if starting_projects %}
+{% blocktranslate %}INIZIANO OGGI{% endblocktranslate %}
+{% for p in starting_projects %}- {{ p.title }} {{ site_url }}{{ p.get_absolute_url }}
+{% endfor %}{% endif %}
+{% blocktranslate %}Le mie attività: {{ site_url }}/attivita/{% endblocktranslate %}

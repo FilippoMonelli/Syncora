@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if c.pk %}{% translate "Modifica registrazione" %}{% else %}{% translate "Registra modifica" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'change_list' %}">{% translate "Registro delle modifiche" %}</a></div><h1>{% if c.pk %}{% translate "Modifica registrazione" %}{% else %}{% translate "Registra una modifica" %}{% endif %}</h1></div></div>
+<div class="card" style="max-width:860px"><div class="card-body">
+  <form method="post" class="form">{% csrf_token %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.performed_at %}{% include "core/_field.html" with f=form.system %}{% include "core/_field.html" with f=form.area %}</div>
+    {% include "core/_field.html" with f=form.title %}
+    {% if form.entities %}{% include "core/_field.html" with f=form.entities %}{% endif %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.kind %}{% include "core/_field.html" with f=form.impact %}{% include "core/_field.html" with f=form.downtime %}</div>
+    {% include "core/_field.html" with f=form.description %}
+    {% include "core/_field.html" with f=form.reason %}
+    {% include "core/_field.html" with f=form.rollback %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.outcome %}{% include "core/_field.html" with f=form.performed_by %}{% include "core/_field.html" with f=form.project %}</div>
+    <datalist id="sistemi">{% for s in systems %}<option value="{{ s }}">{% endfor %}</datalist>
+    <datalist id="aree">{% for a in areas %}<option value="{{ a }}">{% endfor %}</datalist>
+    <div class="form-foot"><a class="btn" href="{% if c.pk %}{{ c.get_absolute_url }}{% else %}{% url 'change_list' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

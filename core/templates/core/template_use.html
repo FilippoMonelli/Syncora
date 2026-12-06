@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Nuovo progetto da modello" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'template_list' %}">{% translate "Modelli" %}</a> / {{ tpl.name }}</div><h1>{% translate "Nuovo progetto da modello" %}</h1></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" class="form">{% csrf_token %}
+      {% include "core/_field.html" with f=form.title %}
+      <div class="form-row">{% include "core/_field.html" with f=form.code %}{% include "core/_field.html" with f=form.area %}</div>
+      <div class="form-row">{% include "core/_field.html" with f=form.start_date %}{% include "core/_field.html" with f=form.owner %}</div>
+      <div class="form-foot"><a class="btn" href="{% url 'template_list' %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Crea progetto" %}</button></div>
+    </form>
+  </div></div>
+  <aside class="card">
+    <div class="card-head"><h2>{% translate "Attività che verranno create" %} <span class="badge-count">{{ preview|length }}</span></h2></div>
+    {% if preview %}<ul class="list">{% for p in preview %}
+      <li><div class="grow"><span class="title" style="font-weight:600">{% if p.t.after_previous %}<span class="faint">↳ </span>{% endif %}{{ p.t.title }}</span>
+        <div class="meta">{% if p.t.offset_days is not None %}<span>{% blocktranslate with offset_days=p.t.offset_days %}dopo {{ offset_days }} gg{% endblocktranslate %}</span>{% endif %}{% if p.t.assignee %}<span>{{ p.t.assignee|display_name }}</span>{% endif %}{% if p.t.estimated_hours %}<span>{{ p.t.estimated_hours }} h</span>{% endif %}</div></div></li>{% endfor %}</ul>
+    {% else %}<div class="card-empty">{% translate "Il modello non ha attività." %}</div>{% endif %}
+  </aside>
+</div>
+{% endblock %}

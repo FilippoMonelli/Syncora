@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% if c.pk %}{% translate "Modifica" %}{% else %}{% translate "Nuova licenza o contratto" %}{% endif %}<script>
+(function () {
+  const kind = document.getElementById("id_kind"), row = document.getElementById("check-row");
+  function sync() { row.hidden = !["certificate", "domain"].includes(kind.value) && !row.querySelector("input").value; }
+  kind.addEventListener("change", sync); sync();
+})();
+</script>
+{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'contract_list' %}">{% translate "Licenze e contratti" %}</a>{% if c.pk %} / <a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% endif %}</div>
+  <h1>{% if c.pk %}{% translate "Modifica" %}{% else %}{% translate "Nuova licenza o contratto" %}{% endif %}</h1></div></div>
+<div class="card" style="max-width:860px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    {% include "core/_field.html" with f=form.name %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.kind %}{% include "core/_field.html" with f=form.supplier %}{% include "core/_field.html" with f=form.reference %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.product %}{% include "core/_field.html" with f=form.license_type %}</div>
+    <div class="form-row">{% include "core/_field.html" with f=form.area %}{% include "core/_field.html" with f=form.owner %}</div>
+    {% if form.entities %}{% include "core/_field.html" with f=form.entities %}{% endif %}
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.start_date %}{% include "core/_field.html" with f=form.end_date %}{% include "core/_field.html" with f=form.notice_days %}</div>
+    <div class="form-row form-row-3">{% include "core/_field.html" with f=form.cost %}{% include "core/_field.html" with f=form.quantity %}{% include "core/_field.html" with f=form.auto_renew %}</div>
+    <div class="help muted" style="font-size:.82rem;margin-top:-6px">{% translate "Per le licenze software: «Quantità / postazioni» è il numero di copie acquistate. Product key e installazioni si aggiungono dalla scheda, dopo aver salvato." %}</div>
+    <div id="check-row">{% include "core/_field.html" with f=form.check_host %}</div>
+    {% include "core/_field.html" with f=form.notes %}
+    {% include "core/_field.html" with f=form.document %}
+    <datalist id="aree">{% for a in areas %}<option value="{{ a }}">{% endfor %}</datalist>
+    <div class="form-foot"><a class="btn" href="{% if c.pk %}{{ c.get_absolute_url }}{% else %}{% url 'contract_list' %}{% endif %}">{% translate "Annulla" %}</a><button class="btn btn-primary">{% translate "Salva" %}</button></div>
+  </form>
+</div></div>
+<script>
+(function () {
+  const kind = document.getElementById("id_kind"), row = document.getElementById("check-row");
+  function sync() { row.hidden = !["certificate", "domain"].includes(kind.value) && !row.querySelector("input").value; }
+  kind.addEventListener("change", sync); sync();
+})();
+</script>
+{% endblock %}

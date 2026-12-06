@@ -1,0 +1,8 @@
+{% load syncora i18n %}{% blocktranslate with first_name=user.first_name|default:user.username %}Ciao {{ first_name }},{% endblocktranslate %}
+
+{% if by_user %}{% blocktranslate with by_user=by_user|display_name %}{{ by_user }} ti ha indicato{% endblocktranslate %}{% else %}{% blocktranslate %}Sei stato indicato{% endblocktranslate %}{% endif %} {% blocktranslate trimmed with title=project.title %}come responsabile del progetto:
+
+  {{ title }}{% endblocktranslate %}{% if project.due_date %}
+  {% blocktranslate with due_date=project.due_date|date:"d/m/Y" %}Scadenza: {{ due_date }}{% endblocktranslate %}{% endif %}
+
+{% blocktranslate with get_absolute_url=project.get_absolute_url %}Apri: {{ site_url }}{{ get_absolute_url }}{% endblocktranslate %}

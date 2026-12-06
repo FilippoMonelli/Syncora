@@ -1,0 +1,8 @@
+{% load i18n %}<div class="tabs">
+  <a href="{% url 'site_settings' %}?sezione=generale" class="{% if section == 'generale' %}on{% endif %}">{% translate "Generale" %}</a>
+  <a href="{% url 'site_settings' %}?sezione=posta" class="{% if section == 'posta' %}on{% endif %}">{% translate "Posta, promemoria e report" %} {% if cfg.email_enabled %}<span class="dot on"></span>{% else %}<span class="dot"></span>{% endif %}</a>
+  <a href="{% url 'site_settings' %}?sezione=ldap" class="{% if section == 'ldap' %}on{% endif %}">{% translate "LDAP / Active Directory" %} {% if cfg.ldap_enabled %}<span class="dot on"></span>{% else %}<span class="dot"></span>{% endif %}</a>
+  <a href="{% url 'users_admin' %}" class="{% if section == 'utenti' %}on{% endif %}">{% translate "Utenti e ruoli" %}</a>
+  <a href="{% url 'offices_admin' %}" class="{% if section == 'uffici' %}on{% endif %}">{% translate "Uffici e Comuni" %}</a>
+  <a href="{% url 'backup_admin' %}" class="{% if section == 'backup' %}on{% endif %}">{% translate "Backup" %}</a>
+</div>

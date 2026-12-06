@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Le mie attività" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Le mie attività" %}</h1><div class="sub">{% translate "Tutto ciò che è assegnato a te, ordinato per scadenza." %}</div></div>
+  <div class="seg"><a href="?" class="{% if not show_done %}on{% endif %}">{% translate "Aperte" %}</a><a href="?fatte=1" class="{% if show_done %}on{% endif %}">{% translate "Anche completate" %}</a></div>
+</div>
+{% for label, key, items in groups %}
+  {% if items %}
+  <div class="group-title {{ key }}">{{ label }} <span class="badge-count">{{ items|length }}</span></div>
+  <div class="card">
+    <ul class="list tasks">
+      {% for t in items %}
+      <li class="{{ t.status }}">
+        <form method="post" action="{% url 'task_toggle' t.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button class="check" title="{% if t.status == 'done' %}{% translate "Riapri" %}{% else %}{% translate "Segna come fatta" %}{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button></form>
+        <div class="grow">
+          <a class="title" href="{% url 'task_detail' t.pk %}">{{ t.title }}{% include "core/partials/flags.html" with o=t %}</a>
+          <div class="meta"><a href="{{ t.project.get_absolute_url }}" class="muted">{{ t.project.title }}</a>{% if t.project.area %}<span>{{ t.project.area }}</span>{% endif %}</div>
+        </div>
+        {% if t.priority == 3 %}<span class="prio prio-3">{% translate "Alta" %}</span>{% endif %}
+        {% due t.due_date t.status %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+{% empty %}{% endfor %}
+{% if not groups.0.2 and not groups.1.2 and not groups.2.2 and not groups.3.2 and not show_done %}
+<div class="card empty-state"><h2>{% translate "Niente da fare" %}</h2><p>{% translate "Non hai attività aperte assegnate." %}</p></div>
+{% endif %}
+{% endblock %}

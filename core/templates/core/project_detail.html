@@ -1,0 +1,187 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block scripts %}{% include "core/partials/mentions_js.html" %}{% endblock %}
+{% block content %}
+<div class="project-head">
+  <div class="crumbs"><a href="{% url 'project_list' %}">{% translate "Progetti" %}</a>{% if project.area %} / {{ project.area }}{% endif %}{% if not can_edit %} · <span class="tag">{% translate "sola lettura" %}</span>{% endif %}</div>
+  <div class="page-head" style="margin:0">
+    <div>
+      {% if project.code %}<div class="code">{{ project.code }}</div>{% endif %}
+      <h1>{{ project.title }}</h1>
+    </div>
+    <div class="actions">
+      {% if can_edit %}<form method="post" action="{% url 'project_set_status' project.pk %}" style="display:flex;gap:6px">{% csrf_token %}
+        <select name="status" onchange="this.form.submit()" aria-label="{% translate "Stato" %}">
+          {% for v, l in statuses %}<option value="{{ v }}" {% if project.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+      </form>{% endif %}
+      <a class="btn" href="{% url 'project_timeline' project.pk %}">{% translate "Timeline" %}</a>
+      <a class="btn" href="{% url 'project_export' project.pk %}" title="{% translate "Scarica il registro certificato in PDF" %}">{% translate "Esporta PDF" %}</a>
+      {% if can_edit %}<a class="btn" href="{% url 'project_edit' project.pk %}">{% translate "Modifica" %}</a>{% endif %}
+    </div>
+  </div>
+  {% if project.description %}<div class="project-desc">{{ project.description }}</div>{% endif %}
+  {% if blockers %}
+  <div class="notice notice-wait">⏳ <span>{% translate "In attesa di:" %}
+    {% for b in blockers %}<a href="{{ b.get_absolute_url }}">{{ b }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.
+    {% if project.waiting_dependencies %}{% translate "Passerà a «Da avviare» da solo quando saranno completati." %}{% endif %}</span></div>
+  {% endif %}
+</div>
+
+<div class="grid grid-main">
+  <div class="grid">
+    <!-- Attività -->
+    <section class="card" id="attivita">
+      <div class="card-head">
+        <h2>{% translate "Attività" %} <span class="badge-count">{% blocktranslate with tasks_open=tasks_open|length %}{{ tasks_open }} aperte{% endblocktranslate %}</span></h2>
+        {% with pc=project.progress %}<div class="progress-row" style="width:180px"><div class="progress {% if pc == 100 %}is-done{% endif %}"><span style="width:{{ pc }}%"></span></div>{{ pc }}%</div>{% endwith %}
+      </div>
+      {% if can_edit %}<form class="inline-form" method="post" action="{% url 'task_add' project.pk %}">{% csrf_token %}
+        {{ task_form.title }}
+        {{ task_form.assignee }}
+        {{ task_form.due_date }}
+        <button class="btn btn-primary" type="submit">{% translate "Aggiungi" %}</button>
+      </form>{% endif %}
+      {% if tasks_open %}
+      <ul class="list tasks">
+        {% for t in tasks_open %}
+        <li id="task-{{ t.pk }}" class="{{ t.status }}">
+          <form method="post" action="{% url 'task_toggle' t.pk %}">{% csrf_token %}
+            <button class="check" title="{% translate "Segna come fatta" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button></form>
+          <div class="grow">
+            <a class="title" href="{% url 'task_detail' t.pk %}">{{ t.title }}{% include "core/partials/flags.html" with o=t %}</a>
+            {% if t.open_blockers %}<div class="meta"><span class="wait-note">{% translate "⏳ dopo:" %} {% for b in t.open_blockers %}{{ b.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>
+            {% elif t.description %}<div class="meta"><span>{{ t.description|truncatechars:120 }}</span></div>{% endif %}
+          </div>
+          {% if t.stats.c %}<span class="tstat" title="{% translate "Commenti" %}">💬 {{ t.stats.c }}</span>{% endif %}
+          {% if t.stats.h %}<span class="tstat" title="{% translate "Ore registrate" %}">⏱ {{ t.stats.h }}</span>{% endif %}
+          {% if t.priority == 3 %}<span class="prio prio-3">{% translate "Alta" %}</span>{% endif %}
+          <span class="who" style="font-size:.84rem">{% avatar t.assignee "sm" %}<span class="muted">{{ t.assignee|display_name }}</span></span>
+          <span style="min-width:96px;text-align:right">{% due t.due_date %}</span>
+          <a class="btn btn-ghost btn-sm row-actions" href="{% url 'task_edit' t.pk %}">{% translate "Modifica" %}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="card-empty">{% translate "Nessuna attività aperta. Aggiungi la prima qui sopra." %}</div>{% endif %}
+      {% if tasks_done %}
+      <details class="done-list">
+        <summary>{% blocktranslate count n=tasks_done|length %}{{ n }} completata{% plural %}{{ n }} completate{% endblocktranslate %}</summary>
+        <ul class="list tasks">
+          {% for t in tasks_done %}
+          <li id="task-{{ t.pk }}" class="done">
+            <form method="post" action="{% url 'task_toggle' t.pk %}">{% csrf_token %}
+              <button class="check" title="{% translate "Riapri" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></button></form>
+            <div class="grow"><a class="title" href="{% url 'task_detail' t.pk %}">{{ t.title }}</a></div>
+            <span class="who" style="font-size:.84rem">{% avatar t.assignee "sm" %}</span>
+            <span class="due due-done">{{ t.completed_at|date:"d/m/Y" }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+    </section>
+
+    <!-- Diario di bordo -->
+    <section class="card" id="diario">
+      <div class="card-head">
+        <h2>{% translate "Diario di bordo" %}</h2>
+        <a class="btn btn-ghost btn-sm" href="{% url 'project_timeline' project.pk %}">{% blocktranslate %}Timeline completa ({{ n_events }} eventi) →{% endblocktranslate %}</a>
+      </div>
+      <form class="log-form" method="post" action="{% url 'log_add' project.pk %}">{% csrf_token %}
+        {{ log_form.text }}
+        <div class="row">{{ log_form.kind }}<button class="btn btn-primary btn-sm" type="submit">{% translate "Aggiungi al diario" %}</button></div>
+      </form>
+      {% if log %}
+      <ul class="timeline">
+        {% for e in log %}
+        <li class="tl-item">
+          {% avatar e.author "md" %}
+          <div>
+            <div class="tl-head"><strong>{{ e.author|display_name }}</strong><span class="kind kind-{{ e.kind }}">{{ e.get_kind_display }}</span>
+              <span title="{{ e.created_at|date:'d/m/Y H:i' }}">{{ e.created_at|date:"j M Y, H:i" }}</span>
+              {% if e.author == request.user or request.user.is_staff %}
+              <form method="post" action="{% url 'log_delete' e.pk %}" style="margin-left:auto" onsubmit="return confirm('{% translate "Eliminare questa voce?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% translate "Elimina" %}</button></form>
+              {% endif %}
+            </div>
+            <div class="tl-text">{{ e.text|urlize }}</div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="card-empty">{% translate "Il diario è vuoto. Annota qui aggiornamenti, decisioni e problemi man mano che il progetto avanza." %}</div>{% endif %}
+    </section>
+  </div>
+
+  <aside class="grid">
+    <section class="card">
+      <div class="facts">
+        <div class="fact"><span class="fact-label">{% translate "Stato" %}</span><span class="fact-value">{% include "core/partials/status.html" with p=project %}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Responsabile" %}</span><span class="fact-value who">{% avatar project.owner "sm" %}{{ project.owner|display_name }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Priorità" %}</span><span class="fact-value prio prio-{{ project.priority }}">{{ project.get_priority_display }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Inizio" %}</span><span class="fact-value">{{ project.start_date|date:"d/m/Y"|default:"—" }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Scadenza" %}</span><span class="fact-value">{% if project.due_date %}{{ project.due_date|date:"d/m/Y" }}{% if project.is_open and project.days_left <= 7 %} · {% due project.due_date project.status %}{% endif %}{% else %}—{% endif %}</span></div>
+{% with ents=project.entities.all %}{% if ents %}<div class="fact"><span class="fact-label">{% translate "Comuni" %}</span><span class="fact-value">{% include "core/partials/entities.html" with items=ents %}</span></div>{% endif %}{% endwith %}
+        {% if hours_total %}<div class="fact"><span class="fact-label">{% translate "Ore lavorate" %}</span><span class="fact-value" title="{% for p in hours_by_person %}{{ p.name }}: {{ p.h }}&#10;{% endfor %}">{{ hours_total|hours }}</span></div>{% endif %}
+        {% if project.recurrence %}<div class="fact"><span class="fact-label">{% translate "Si ripete" %}</span><span class="fact-value">↻ {{ project.get_recurrence_display }}</span></div>{% endif %}
+        {% if project.completed_at %}<div class="fact"><span class="fact-label">{% translate "Completato" %}</span><span class="fact-value">{{ project.completed_at|date:"d/m/Y" }}</span></div>{% endif %}
+        {% with ms=project.members.all %}{% if ms %}
+        <div class="fact"><span class="fact-label">{% translate "Coinvolti" %}</span><span class="fact-value avatars">{% for m in ms %}{% avatar m "sm" %}{% endfor %}</span></div>
+        {% endif %}{% endwith %}
+      </div>
+    </section>
+
+    {% if dependencies or dependents %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Collegamenti" %}</h2></div>
+      <ul class="list deps">
+        {% for d in dependencies %}
+        <li><span class="dep-dir">{% translate "Dopo" %}</span><div class="grow"><a class="title" href="{{ d.get_absolute_url }}">{% if d.project %}{{ d.title }}{% else %}{{ d }}{% endif %}</a>{% if d.project %}<div class="meta"><span>{% blocktranslate with title=d.project.title %}attività di {{ title }}{% endblocktranslate %}</span></div>{% endif %}</div>
+          {% if d.is_done %}<span class="pill pill-done">{% translate "Fatto" %}</span>{% else %}<span class="pill pill-on_hold">{% translate "Aperto" %}</span>{% endif %}</li>
+        {% endfor %}
+        {% for d in dependents %}
+        <li><span class="dep-dir dep-next">{% translate "Prima di" %}</span><div class="grow"><a class="title" href="{{ d.get_absolute_url }}">{% if d.project %}{{ d.title }}{% else %}{{ d }}{% endif %}</a>{% if d.project %}<div class="meta"><span>{% blocktranslate with title=d.project.title %}attività di {{ title }}{% endblocktranslate %}</span></div>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Modifiche registrate" %}</h2><a class="btn btn-ghost btn-sm" href="{% url 'change_create' %}?progetto={{ project.pk }}">{% translate "＋ Registra" %}</a></div>
+      {% with ch=project.changes.all %}{% if ch %}<ul class="list">{% for c in ch|slice:":8" %}
+        <li><div class="grow"><a class="title" href="{{ c.get_absolute_url }}">{{ c.system }}: {{ c.title }}</a><div class="meta"><span>{{ c.performed_at|date:"d/m/Y" }}</span></div></div><span class="outcome outcome-{{ c.outcome }}">{{ c.get_outcome_display }}</span></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty" style="padding:14px">{% translate "Nessuna modifica collegata." %}</div>{% endif %}{% endwith %}
+    </section>
+
+    <section class="card" id="documenti">
+      <div class="card-head"><h2>{% translate "Documenti" %} <span class="badge-count">{{ attachments|length }}</span></h2></div>
+      {% if attachments %}
+      <ul class="list files">
+        {% for a in attachments %}
+        <li>
+          <span class="ficon">{{ a.extension|file_icon }}</span>
+          <div class="grow">
+            <a class="title" href="{% url 'attachment_download' a.pk %}" title="{{ a.filename }}">{{ a.filename }}</a>
+            <div class="meta"><span>{{ a.description|default:"" }}</span><span>{{ a.uploaded_by|display_name }} · {{ a.uploaded_at|date:"d/m/Y" }}</span></div>
+          </div>
+          <form method="post" action="{% url 'attachment_delete' a.pk %}" onsubmit="return confirm('{% translate "Eliminare il documento?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm" title="{% translate "Elimina" %}">✕</button></form>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="card-empty">{% translate "Nessun documento." %}</div>{% endif %}
+      {% if can_edit %}<form class="upload" method="post" enctype="multipart/form-data" action="{% url 'attachment_add' project.pk %}">{% csrf_token %}
+        {{ attachment_form.file }}
+        {{ attachment_form.description }}
+        <button class="btn btn-sm" type="submit">{% translate "Carica documento" %}</button>
+      </form>{% endif %}
+    </section>
+
+    <form method="post" action="{% url 'template_from_project' project.pk %}">{% csrf_token %}
+      <button class="btn btn-ghost btn-sm" type="submit">{% translate "Salva come modello" %}</button></form>
+    {% if can_manage %}
+    <form method="post" action="{% url 'project_delete' project.pk %}" onsubmit="return confirm('{% translate "Eliminare definitivamente il progetto con attività, diario e documenti?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}
+      <button class="btn btn-ghost btn-sm btn-danger" type="submit">{% translate "Elimina progetto" %}</button>
+    </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

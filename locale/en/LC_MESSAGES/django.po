@@ -1,0 +1,5416 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 20:24+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Syncora – amministrazione"
+msgstr "Syncora – administration"
+
+msgid "Gestione progetti"
+msgstr "Project management"
+
+msgid "Modificato: "
+msgstr "Changed: "
+
+#, python-brace-format
+msgid "pg_dump non riuscito: {strip}"
+msgstr "pg_dump failed: {strip}"
+
+#, python-brace-format
+msgid "Motore di database non supportato: {engine}"
+msgstr "Unsupported database engine: {engine}"
+
+#, python-brace-format
+msgid "{engine}, {n_files} allegati"
+msgstr "{engine}, {n_files} attachments"
+
+#, python-brace-format
+msgid "[{site_name}] Backup NON riuscito"
+msgstr "[{site_name}] Backup FAILED"
+
+msgid ""
+"Il backup del {localtime:%d/%m/%Y %H:%M} non è riuscito:\n"
+"\n"
+"{message}\n"
+"\n"
+"Controlla in {public_url}/impostazioni/backup/"
+msgstr ""
+"The backup of {localtime:%d/%m/%Y %H:%M} failed:\n"
+"\n"
+"{message}\n"
+"\n"
+"Check {public_url}/impostazioni/backup/"
+
+#, python-brace-format
+msgid "Il backup è di un database {manifest}, quello attuale è {engine}."
+msgstr ""
+"The backup is from a {manifest} database, the current one is {engine}."
+
+msgid "Creo un backup di sicurezza dello stato attuale…"
+msgstr "Creating a safety backup of the current state…"
+
+#, python-brace-format
+msgid "Backup di sicurezza non riuscito, ripristino annullato: {message}"
+msgstr "Safety backup failed, restore cancelled: {message}"
+
+#, python-brace-format
+msgid "Voce non valida nell'archivio: {name}"
+msgstr "Invalid entry in the archive: {name}"
+
+msgid "Il file del database nell'archivio è danneggiato (impronta diversa)."
+msgstr "The database file in the archive is damaged (checksum mismatch)."
+
+msgid "Ripristino il database PostgreSQL…"
+msgstr "Restoring the PostgreSQL database…"
+
+#, python-brace-format
+msgid "psql non riuscito: {strip}"
+msgstr "psql failed: {strip}"
+
+msgid "Ripristino il database SQLite…"
+msgstr "Restoring the SQLite database…"
+
+msgid "Ripristino gli allegati…"
+msgstr "Restoring attachments…"
+
+msgid "inizio progetto"
+msgstr "project start"
+
+msgid "scadenza progetto"
+msgstr "project due date"
+
+#, python-brace-format
+msgid "prossima occorrenza prevista ({every})"
+msgstr "next planned occurrence ({every})"
+
+#, python-brace-format
+msgid "{project} · ricorrenza prevista"
+msgstr "{project} · planned recurrence"
+
+#, python-brace-format
+msgid "scadenza {kind}"
+msgstr "{kind} due date"
+
+msgid "manutenzione"
+msgstr "maintenance"
+
+msgid "riunione"
+msgstr "meeting"
+
+msgid "Dati non validi"
+msgstr "Invalid data"
+
+msgid "Campo non valido"
+msgstr "Invalid field"
+
+msgid "Puoi spostare solo le date dei progetti in cui sei coinvolto."
+msgstr "You can only move dates of projects you are involved in."
+
+msgid "La scadenza non può essere prima dell'inizio."
+msgstr "The due date cannot be before the start."
+
+msgid "Scadenza"
+msgstr "Due date"
+
+msgid "Inizio"
+msgstr "Start"
+
+msgid "del progetto"
+msgstr "of the project"
+
+#, python-brace-format
+msgid "dell'attività «{title}»"
+msgstr "of the task «{title}»"
+
+msgid "{label} {what} spostata dal calendario: {old_s} → {new_date:%d/%m/%Y}"
+msgstr "{label} {what} moved from the calendar: {old_s} → {new_date:%d/%m/%Y}"
+
+msgid ""
+"Nuovo link creato: quello vecchio non funziona più. Aggiornalo nel tuo "
+"calendario."
+msgstr ""
+"New link created: the old one no longer works. Update it in your calendar."
+
+msgid "Inizio: "
+msgstr "Start: "
+
+msgid "Scadenza progetto: "
+msgstr "Project due date: "
+
+msgid "Scadenza: "
+msgstr "Due date: "
+
+msgid "Manutenzione: "
+msgstr "Maintenance: "
+
+msgid "<div class=\"chart-empty\">Nessun dato nel periodo.</div>"
+msgstr "<div class=\"chart-empty\">No data in this period.</div>"
+
+#, python-brace-format
+msgid "Tempistica indicata nel cronoprogramma: {when}"
+msgstr "Timing stated in the schedule: {when}"
+
+#, python-brace-format
+msgid "Referente indicato nel cronoprogramma: {names}"
+msgstr "Contact stated in the schedule: {names}"
+
+#, python-brace-format
+msgid "Cronoprogramma «{sheet}»:"
+msgstr "Schedule «{sheet}»:"
+
+#, python-brace-format
+msgid "Progetto importato dal cronoprogramma (foglio «{sheet}»)"
+msgstr "Project imported from the schedule (sheet «{sheet}»)"
+
+#, python-brace-format
+msgid "Aggiornato dal cronoprogramma (foglio «{sheet}»)"
+msgstr "Updated from the schedule (sheet «{sheet}»)"
+
+#, python-brace-format
+msgid ", ricostruiti {n} aggiornamenti nel diario"
+msgstr ", rebuilt {n} updates in the log"
+
+msgid "; non più presente nel cronoprogramma, segnato come concluso"
+msgstr "; no longer in the schedule, marked as completed"
+
+msgid "Indirizzo da controllare mancante."
+msgstr "Address to check is missing."
+
+#, python-brace-format
+msgid "Collegamento a {host}:{port} non riuscito: {e}"
+msgstr "Connection to {host}:{port} failed: {e}"
+
+msgid "Il server non ha presentato un certificato."
+msgstr "The server did not present a certificate."
+
+#, python-brace-format
+msgid "«{d}» non sembra un dominio."
+msgstr "«{d}» does not look like a domain."
+
+#, python-brace-format
+msgid "Scadenza del dominio {d} non trovata ({why})."
+msgstr "Expiry of domain {d} not found ({why})."
+
+msgid "il registro non la pubblica"
+msgstr "the registry does not publish it"
+
+msgid ""
+"Rinnovo rilevato dal controllo automatico: scadenza dal {old:%d/%m/%Y} al "
+"{new:%d/%m/%Y}"
+msgstr ""
+"Renewal detected by the automatic check: due date from {old:%d/%m/%Y} to "
+"{new:%d/%m/%Y}"
+
+msgid ""
+"Scadenza cambiata dal controllo automatico: dal {old:%d/%m/%Y} al "
+"{new:%d/%m/%Y}"
+msgstr ""
+"Due date changed by the automatic check: from {old:%d/%m/%Y} to "
+"{new:%d/%m/%Y}"
+
+msgid "Scadenza letta dal controllo automatico: {new:%d/%m/%Y}"
+msgstr "Due date read by the automatic check: {new:%d/%m/%Y}"
+
+msgid ""
+"Scadenza {new:%d/%m/%Y}. Attenzione: il certificato non è considerato "
+"attendibile ({why})."
+msgstr "Due {new:%d/%m/%Y}. Warning: the certificate is not trusted ({why})."
+
+msgid "Scadenza {new:%d/%m/%Y}."
+msgstr "Due {new:%d/%m/%Y}."
+
+#, python-brace-format
+msgid "{site_name} · Export n. {pk} · {pr} · impronta {content_hash}…"
+msgstr "{site_name} · Export no. {pk} · {pr} · fingerprint {content_hash}…"
+
+#, python-brace-format
+msgid "Registro – {pr}"
+msgstr "Record – {pr}"
+
+#, python-brace-format
+msgid "Export n. {pk}"
+msgstr "Export no. {pk}"
+
+#, python-brace-format
+msgid "{site_name} · Registro di progetto"
+msgstr "{site_name} · Project record"
+
+msgid "Stato"
+msgstr "Status"
+
+msgid "Responsabile"
+msgstr "Owner"
+
+msgid "Priorità"
+msgstr "Priority"
+
+msgid "Completato"
+msgstr "Completed"
+
+msgid "Ripetizione"
+msgstr "Repeats"
+
+msgid "Inizia dopo"
+msgstr "Starts after"
+
+msgid "Persone coinvolte"
+msgstr "People involved"
+
+msgid "Creato il"
+msgstr "Created on"
+
+msgid "Attività"
+msgstr "Tasks"
+
+msgid "Nessuna attività."
+msgstr "No tasks."
+
+msgid "Assegnata a"
+msgstr "Assigned to"
+
+msgid "Completata"
+msgstr "Completed"
+
+msgid "Diario di bordo"
+msgstr "Logbook"
+
+msgid "Nessuna voce."
+msgstr "No entries."
+
+msgid "Data"
+msgstr "Date"
+
+msgid "Autore"
+msgstr "Author"
+
+msgid "Tipo"
+msgstr "Type"
+
+msgid "Testo"
+msgstr "Text"
+
+msgid "Documenti allegati"
+msgstr "Attached documents"
+
+msgid "file non leggibile"
+msgstr "unreadable file"
+
+msgid "Nessun documento."
+msgstr "No documents."
+
+msgid "Documento"
+msgstr "Document"
+
+msgid "Caricato da"
+msgstr "Uploaded by"
+
+msgid " (registro precedente)"
+msgstr " (previous record)"
+
+msgid "Timeline completa"
+msgstr "Full timeline"
+
+msgid "Nessun evento."
+msgstr "No events."
+
+msgid "Data e ora"
+msgstr "Date and time"
+
+msgid "Utente"
+msgstr "User"
+
+msgid "Evento"
+msgstr "Event"
+
+msgid "Integrità del documento"
+msgstr "Document integrity"
+
+#, python-brace-format
+msgid "Export n. {pk}, generato il {d} da {display_name}. "
+msgstr "Export no. {pk}, generated on {d} by {display_name}. "
+
+msgid ""
+"La timeline è integra: tutti gli eventi sono concatenati e nessuno risulta "
+"modificato."
+msgstr ""
+"The timeline is intact: all events are chained and none has been modified."
+
+#, python-brace-format
+msgid ""
+"ATTENZIONE: la catena della timeline risulta alterata a partire dall'evento "
+"{c}."
+msgstr ""
+"WARNING: the timeline chain appears to be altered starting from event {c}."
+
+msgid "IMPRONTA DEL CONTENUTO (SHA-256)"
+msgstr "CONTENT FINGERPRINT (SHA-256)"
+
+msgid "ULTIMO ANELLO DELLA TIMELINE"
+msgstr "LAST LINK OF THE TIMELINE"
+
+#, python-brace-format
+msgid ""
+"Per verificare che questo PDF non sia stato modificato, caricalo nella "
+"pagina «Verifica documento» di {site_name} ({public_url}/verifica/): il file"
+" viene confrontato con l'impronta registrata al momento dell'esportazione."
+msgstr ""
+"To check that this PDF has not been modified, upload it on the «Verify "
+"document» page of {site_name} ({public_url}/verifica/): the file is compared"
+" with the fingerprint recorded at export time."
+
+#, python-brace-format
+msgid "Esportato il registro in PDF (export n. {pk})"
+msgstr "Exported the record as PDF (export no. {pk})"
+
+msgid ""
+"Progetti o attività che devono essere completati prima. Clicca per "
+"aggiungere o togliere."
+msgstr ""
+"Projects or tasks that must be completed first. Click to add or remove."
+
+msgid "Non si può: si creerebbe un giro chiuso di dipendenze."
+msgstr "Not allowed: it would create a dependency loop."
+
+msgid "Nessuno (da assegnare)"
+msgstr "Nobody (to be assigned)"
+
+msgid ""
+"Quando lo completi, viene creata in automatico la prossima occorrenza con le"
+" date spostate."
+msgstr ""
+"When you complete it, the next occurrence is created automatically with "
+"shifted dates."
+
+msgid "La scadenza è prima della data di inizio."
+msgstr "The due date is before the start date."
+
+msgid "Assegnato a"
+msgstr "Assigned to"
+
+msgid "Quando la segni come fatta, viene ricreata con la scadenza successiva."
+msgstr "When you mark it as done, it is recreated with the next due date."
+
+msgid "Nessuno"
+msgstr "Nobody"
+
+msgid "Nuova attività…"
+msgstr "New task…"
+
+msgid ""
+"Cosa è successo? Aggiornamenti, decisioni, problemi… usa @ per avvisare un "
+"collega"
+msgstr ""
+"What happened? Updates, decisions, problems… use @ to notify a colleague"
+
+msgid "Descrizione (facoltativa)"
+msgstr "Description (optional)"
+
+msgid "Nome"
+msgstr "First name"
+
+msgid "Cognome"
+msgstr "Last name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "File Excel o CSV"
+msgstr "Excel or CSV file"
+
+msgid ""
+"Formati .xlsx, .xls o .csv. Un cronoprogramma con un foglio per periodo "
+"viene riconosciuto da solo."
+msgstr ""
+".xlsx, .xls or .csv formats. A schedule with one sheet per period is "
+"recognised automatically."
+
+msgid "Carica un file .xlsx, .xls o .csv"
+msgstr "Upload an .xlsx, .xls or .csv file"
+
+msgid "PDF esportato da verificare"
+msgstr "Exported PDF to verify"
+
+msgid "Lascia vuoto per non cambiarla"
+msgstr "Leave empty to keep it unchanged"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Cancella la password salvata"
+msgstr "Clear the saved password"
+
+msgid "responsabile@ente.it, segreteria@ente.it"
+msgstr "manager@example.org, office@example.org"
+
+msgid "Un'ora tra 0 e 23."
+msgstr "An hour between 0 and 23."
+
+msgid "Indica il server di posta."
+msgstr "Enter the mail server."
+
+msgid "Password dell'utente di servizio"
+msgstr "Service account password"
+
+msgid "Necessario se LDAP è attivo."
+msgstr "Required if LDAP is enabled."
+
+#, python-format
+msgid "Il filtro deve contenere %(user)s"
+msgstr "The filter must contain %(user)s"
+
+msgid "— ignora —"
+msgstr "— ignore —"
+
+msgid "Codice"
+msgstr "Code"
+
+msgid "Titolo del progetto"
+msgstr "Project title"
+
+msgid "Descrizione"
+msgstr "Description"
+
+msgid "Area / Ente"
+msgstr "Area / Organisation"
+
+msgid "Responsabile / Assegnato a"
+msgstr "Owner / Assigned to"
+
+msgid "Data inizio"
+msgstr "Start date"
+
+msgid "Ultimi aggiornamenti / Note"
+msgstr "Latest updates / Notes"
+
+msgid "Progetto importato da Excel"
+msgstr "Project imported from Excel"
+
+#, python-brace-format
+msgid ". Responsabile indicato nel file: {owner_name} (utente non trovato)"
+msgstr ". Owner stated in the file: {owner_name} (user not found)"
+
+msgid "Aggiornato da importazione Excel"
+msgstr "Updated by Excel import"
+
+#, python-brace-format
+msgid "Diario (aggiornamento): {upd}"
+msgstr "Log (update): {upd}"
+
+#, python-brace-format
+msgid "Voce dell'indice non trovata nel testo: «{title}»"
+msgstr "Table of contents entry not found in the text: «{title}»"
+
+msgid "La libreria python-ldap non è installata in questo container."
+msgstr "The python-ldap library is not installed in this container."
+
+msgid "Indica l'indirizzo del server."
+msgstr "Enter the server address."
+
+#, python-brace-format
+msgid "Accesso con l'utente di servizio riuscito ({ldap_bind_dn})"
+msgstr "Signed in with the service account ({ldap_bind_dn})"
+
+msgid "Connessione anonima riuscita"
+msgstr "Anonymous connection succeeded"
+
+#, python-brace-format
+msgid "Server non raggiungibile: {err}"
+msgstr "Server unreachable: {err}"
+
+msgid "Credenziali dell'utente di servizio non valide"
+msgstr "Invalid service account credentials"
+
+#, python-brace-format
+msgid "Errore di connessione: {err}"
+msgstr "Connection error: {err}"
+
+#, python-brace-format
+msgid "Base DN utenti trovata: {ldap_user_base_dn}"
+msgstr "User base DN found: {ldap_user_base_dn}"
+
+msgid "Manca la base DN degli utenti"
+msgstr "The user base DN is missing"
+
+#, python-brace-format
+msgid "Base DN gruppi trovata: {ldap_group_base_dn}"
+msgstr "Group base DN found: {ldap_group_base_dn}"
+
+msgid "Una delle base DN non esiste: controlla OU e DC"
+msgstr "One of the base DNs does not exist: check OU and DC"
+
+#, python-brace-format
+msgid "Errore nella ricerca: {err}"
+msgstr "Search error: {err}"
+
+#, python-brace-format
+msgid "Utente «{username}» non trovato con il filtro {ldap_user_filter}"
+msgstr "User «{username}» not found with filter {ldap_user_filter}"
+
+#, python-brace-format
+msgid "Utente trovato: {dn}"
+msgstr "User found: {dn}"
+
+msgid " (senza email)"
+msgstr " (no email)"
+
+msgid "L'utente non risulta nel gruppo richiesto per accedere"
+msgstr "The user is not in the group required to sign in"
+
+msgid "L'utente è nel gruppo richiesto"
+msgstr "The user is in the required group"
+
+msgid "Password dell'utente verificata: il login funzionerà"
+msgstr "User password verified: sign-in will work"
+
+msgid "Password dell'utente non corretta"
+msgstr "Incorrect user password"
+
+#, python-brace-format
+msgid "Errore nella ricerca dell'utente: {err}"
+msgstr "Error searching for the user: {err}"
+
+msgid "Qualcuno"
+msgstr "Someone"
+
+#, python-brace-format
+msgid "{name} ti ha menzionato in {where}"
+msgstr "{name} mentioned you in {where}"
+
+#, python-brace-format
+msgid ""
+"{name} ha scritto in {where}:\n"
+"\n"
+"{excerpt}"
+msgstr ""
+"{name} wrote in {where}:\n"
+"\n"
+"{excerpt}"
+
+msgid "Non si ripete"
+msgstr "Does not repeat"
+
+msgid "Ogni settimana"
+msgstr "Every week"
+
+msgid "Ogni mese"
+msgstr "Every month"
+
+msgid "Ogni 3 mesi"
+msgstr "Every 3 months"
+
+msgid "Ogni 6 mesi"
+msgstr "Every 6 months"
+
+msgid "Ogni anno"
+msgstr "Every year"
+
+msgid "Attivo"
+msgstr "Active"
+
+msgid "Ordine"
+msgstr "Order"
+
+msgid "Destinatari del report mensile"
+msgstr "Monthly report recipients"
+
+msgid ""
+"Indirizzi separati da virgola. Se vuoto si usano quelli delle impostazioni "
+"generali."
+msgstr ""
+"Comma-separated addresses. If empty, those in the general settings are used."
+
+msgid "Ufficio"
+msgstr "Office"
+
+msgid "Uffici"
+msgstr "Offices"
+
+msgid "Tecnico"
+msgstr "Technician"
+
+msgid "Amministrativo"
+msgstr "Administrative"
+
+msgid "Ruolo"
+msgstr "Role"
+
+msgid "Sigla"
+msgstr "Short name"
+
+msgid "Ente"
+msgstr "Organisation"
+
+msgid "Enti"
+msgstr "Organisations"
+
+msgid "Ripeti"
+msgstr "Repeat"
+
+msgid "Da avviare"
+msgstr "To start"
+
+msgid "In corso"
+msgstr "In progress"
+
+msgid "In attesa"
+msgstr "On hold"
+
+msgid "Annullato"
+msgstr "Cancelled"
+
+msgid "Bassa"
+msgstr "Low"
+
+msgid "Media"
+msgstr "Medium"
+
+msgid "Alta"
+msgstr "High"
+
+msgid "Facoltativo, es. IT-2026-014"
+msgstr "Optional, e.g. IT-2026-014"
+
+msgid "Titolo"
+msgstr "Title"
+
+msgid "Area"
+msgstr "Area"
+
+msgid "Es. Rete, Server, Telefonia"
+msgstr "E.g. Network, Servers, Telephony"
+
+msgid "Comuni / enti"
+msgstr "Municipalities / organisations"
+
+msgid "Completato il"
+msgstr "Completed on"
+
+msgid "Inizia dopo i progetti"
+msgstr "Starts after projects"
+
+msgid "Inizia dopo le attività"
+msgstr "Starts after tasks"
+
+msgid "Progetto"
+msgstr "Project"
+
+msgid "Progetti"
+msgstr "Projects"
+
+msgid "Da fare"
+msgstr "To do"
+
+msgid "In lavorazione"
+msgstr "In progress"
+
+msgid "Fatto"
+msgstr "Done"
+
+msgid "Note"
+msgstr "Notes"
+
+msgid "Stima ore"
+msgstr "Estimated hours"
+
+msgid "Aggiornamento"
+msgstr "Update"
+
+msgid "Decisione"
+msgstr "Decision"
+
+msgid "Problema"
+msgstr "Problem"
+
+msgid "Nota"
+msgstr "Note"
+
+msgid "Automatico"
+msgstr "Automatic"
+
+msgid "Voce di diario"
+msgstr "Log entry"
+
+msgid "File"
+msgstr "File"
+
+msgid "Documenti"
+msgstr "Documents"
+
+msgid "Automatico (come il sistema)"
+msgstr "Automatic (follow the system)"
+
+msgid "Chiaro"
+msgstr "Light"
+
+msgid "Scuro"
+msgstr "Dark"
+
+msgid "Ricevi notifiche via mail"
+msgstr "Receive email notifications"
+
+msgid "Riepilogo giornaliero delle scadenze"
+msgstr "Daily summary of due dates"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Lingua"
+msgstr "Language"
+
+msgid "Come l'installazione"
+msgstr "Same as the installation"
+
+msgid "Evento della timeline"
+msgstr "Timeline event"
+
+msgid "Timeline (eventi)"
+msgstr "Timeline (events)"
+
+msgid "Gli eventi della timeline non si possono modificare."
+msgstr "Timeline events cannot be modified."
+
+msgid "Gli eventi della timeline non si possono cancellare."
+msgstr "Timeline events cannot be deleted."
+
+msgid "Export certificato"
+msgstr "Certified export"
+
+msgid "Export certificati"
+msgstr "Certified exports"
+
+#, python-brace-format
+msgid "Export #{pk} – {project_label}"
+msgstr "Export #{pk} – {project_label}"
+
+msgid "Nome dell'applicazione"
+msgstr "Application name"
+
+msgid "Ente / ufficio"
+msgstr "Organisation / office"
+
+msgid "Compare nell'intestazione dei PDF esportati"
+msgstr "Shown in the header of exported PDFs"
+
+msgid "Indirizzo pubblico"
+msgstr "Public address"
+
+msgid "Usato nei link delle mail, es. https://syncora.ente.it"
+msgstr "Used in email links, e.g. https://syncora.example.org"
+
+msgid "Invio mail attivo"
+msgstr "Email sending enabled"
+
+msgid "Server SMTP"
+msgstr "SMTP server"
+
+msgid "Porta"
+msgstr "Port"
+
+msgid "Sicurezza"
+msgstr "Security"
+
+msgid "Nessuna"
+msgstr "None"
+
+msgid "STARTTLS (di solito porta 587)"
+msgstr "STARTTLS (usually port 587)"
+
+msgid "SSL/TLS (di solito porta 465)"
+msgstr "SSL/TLS (usually port 465)"
+
+msgid "Mittente"
+msgstr "Sender"
+
+msgid "Es. Syncora <syncora@ente.it>"
+msgstr "E.g. Syncora <syncora@example.org>"
+
+msgid "Ora del riepilogo giornaliero"
+msgstr "Time of the daily summary"
+
+msgid "Giorni di preavviso nel riepilogo"
+msgstr "Days of notice in the summary"
+
+msgid "Invia il report mensile in PDF"
+msgstr "Send the monthly PDF report"
+
+msgid "Destinatari del report"
+msgstr "Report recipients"
+
+msgid ""
+"Indirizzi separati da virgola. Il report parte il primo giorno di ogni mese,"
+" all'ora del riepilogo."
+msgstr ""
+"Comma-separated addresses. The report is sent on the first day of every "
+"month, at the summary time."
+
+msgid "Accesso con LDAP / Active Directory"
+msgstr "Sign in with LDAP / Active Directory"
+
+msgid "Server"
+msgstr "Server"
+
+msgid ""
+"ldap://dc01.dominio.local o ldaps://dc01.dominio.local:636 (più server "
+"separati da spazio)"
+msgstr ""
+"ldap://dc01.domain.local or ldaps://dc01.domain.local:636 (several servers "
+"separated by spaces)"
+
+msgid "Usa STARTTLS"
+msgstr "Use STARTTLS"
+
+msgid "Non verificare il certificato"
+msgstr "Do not verify the certificate"
+
+msgid "Solo per prove o con certificati interni non distribuiti"
+msgstr ""
+"Only for testing or with internal certificates that are not distributed"
+
+msgid "Utente di servizio (DN o UPN)"
+msgstr "Service account (DN or UPN)"
+
+msgid ""
+"Es. CN=svc-syncora,OU=Servizi,DC=dominio,DC=local oppure svc-syncora@dominio.local"
+msgstr ""
+"E.g. CN=svc-syncora,OU=Services,DC=domain,DC=local or svc-syncora@domain.local"
+
+msgid "Dove cercare gli utenti (base DN)"
+msgstr "Where to look for users (base DN)"
+
+msgid "Filtro utente"
+msgstr "User filter"
+
+msgid "Attributo nome"
+msgstr "First name attribute"
+
+msgid "Attributo cognome"
+msgstr "Last name attribute"
+
+msgid "Attributo email"
+msgstr "Email attribute"
+
+msgid "Dove cercare i gruppi (base DN)"
+msgstr "Where to look for groups (base DN)"
+
+msgid "Tipo di gruppi"
+msgstr "Group type"
+
+msgid "Active Directory"
+msgstr "Active Directory"
+
+msgid "Gruppo richiesto per accedere (DN)"
+msgstr "Group required to sign in (DN)"
+
+msgid "Gruppo amministratori (DN)"
+msgstr "Administrators group (DN)"
+
+msgid "Backup automatico ogni notte"
+msgstr "Automatic nightly backup"
+
+msgid "Ora del backup"
+msgstr "Backup time"
+
+msgid "Backup da conservare"
+msgstr "Backups to keep"
+
+msgid "I più vecchi vengono cancellati in automatico"
+msgstr "Older ones are deleted automatically"
+
+msgid "Gruppo → ruolo Responsabile (DN)"
+msgstr "Group → Manager role (DN)"
+
+msgid "Gruppo → ruolo Tecnico (DN)"
+msgstr "Group → Technician role (DN)"
+
+msgid "Gruppo → ruolo Amministrativo (DN)"
+msgstr "Group → Administrative role (DN)"
+
+msgid "Impostazioni"
+msgstr "Settings"
+
+msgid "Commento"
+msgstr "Comment"
+
+msgid "Commenti"
+msgstr "Comments"
+
+msgid "Persona"
+msgstr "Person"
+
+msgid "Giorno"
+msgstr "Day"
+
+msgid "Ore"
+msgstr "Hours"
+
+msgid "Cosa hai fatto"
+msgstr "What you did"
+
+msgid "Ore lavorate"
+msgstr "Hours worked"
+
+msgid "Registro ore"
+msgstr "Timesheet"
+
+msgid "Nome del modello"
+msgstr "Template name"
+
+msgid "Area predefinita"
+msgstr "Default area"
+
+msgid "Durata (giorni)"
+msgstr "Duration (days)"
+
+msgid "Se indicata, la scadenza del progetto è l'inizio più questi giorni"
+msgstr "If set, the project due date is the start date plus these days"
+
+msgid "Modello di progetto"
+msgstr "Project template"
+
+msgid "Modelli di progetto"
+msgstr "Project templates"
+
+msgid "Scade dopo (giorni dall'inizio)"
+msgstr "Due after (days from start)"
+
+msgid "Inizia dopo la precedente"
+msgstr "Starts after the previous one"
+
+msgid "Contratto"
+msgstr "Contract"
+
+msgid "Licenza software"
+msgstr "Software licence"
+
+msgid "Abbonamento / canone"
+msgstr "Subscription / fee"
+
+msgid "Contratto / assistenza"
+msgstr "Contract / support"
+
+msgid "Certificato"
+msgstr "Certificate"
+
+msgid "Dominio"
+msgstr "Domain"
+
+msgid "Garanzia hardware"
+msgstr "Hardware warranty"
+
+msgid "Altro"
+msgstr "Other"
+
+msgid "Rinnovato"
+msgstr "Renewed"
+
+msgid "Dismesso"
+msgstr "Retired"
+
+msgid "Fornitore (testo)"
+msgstr "Supplier (text)"
+
+msgid "Fornitore"
+msgstr "Supplier"
+
+msgid "Riferimento"
+msgstr "Reference"
+
+msgid "N. contratto, ordine, CIG, chiave…"
+msgstr "Contract no., order, tender code, key…"
+
+msgid "Referente"
+msgstr "Contact"
+
+msgid "Decorrenza"
+msgstr "Start date"
+
+msgid "Vuota per le licenze perpetue, che non scadono"
+msgstr "Leave empty for perpetual licences, which do not expire"
+
+msgid "Avvisa con giorni di anticipo"
+msgstr "Warn this many days in advance"
+
+msgid "Rinnovo automatico"
+msgstr "Automatic renewal"
+
+msgid "Importo (€)"
+msgstr "Amount (€)"
+
+msgid "Quantità / postazioni"
+msgstr "Quantity / seats"
+
+msgid "Prodotto"
+msgstr "Product"
+
+msgid "Es. Microsoft Office LTSC Standard 2021, Veeam Backup & Replication"
+msgstr "E.g. Microsoft Office LTSC Standard 2021, Veeam Backup & Replication"
+
+msgid "Tipo di licenza"
+msgstr "Licence type"
+
+msgid "Perpetua"
+msgstr "Perpetual"
+
+msgid "Abbonamento"
+msgstr "Subscription"
+
+msgid "Volume (MAK / KMS)"
+msgstr "Volume (MAK / KMS)"
+
+msgid "OEM (legata al PC)"
+msgstr "OEM (tied to the PC)"
+
+msgid "Per utente"
+msgstr "Per user"
+
+msgid "Per dispositivo"
+msgstr "Per device"
+
+msgid "Controllo automatico della scadenza"
+msgstr "Automatic expiry check"
+
+msgid ""
+"Certificati: host o host:porta (es. posta.ente.it, 10.0.0.5:5001). Domini: "
+"il dominio (es. ente.it). Syncora legge la scadenza ogni giorno."
+msgstr ""
+"Certificates: host or host:port (e.g. mail.example.org, 10.0.0.5:5001). "
+"Domains: the domain (e.g. example.org). Syncora reads the expiry every day."
+
+msgid "Rinnovato con"
+msgstr "Renewed with"
+
+msgid "Progetto di rinnovo"
+msgstr "Renewal project"
+
+msgid "Licenza / contratto"
+msgstr "Licence / contract"
+
+msgid "Licenze e contratti"
+msgstr "Licences and contracts"
+
+msgid "Scaduto"
+msgstr "Expired"
+
+msgid "In scadenza"
+msgstr "Expiring"
+
+msgid "Valido"
+msgstr "Valid"
+
+msgid "Ragione sociale"
+msgstr "Company name"
+
+msgid "Categoria"
+msgstr "Category"
+
+msgid "Es. Software, Hardware, Connettività, Assistenza"
+msgstr "E.g. Software, Hardware, Connectivity, Support"
+
+msgid "P. IVA / C.F."
+msgstr "VAT no. / tax code"
+
+msgid "Nostro codice cliente"
+msgstr "Our customer code"
+
+msgid "Sito web"
+msgstr "Website"
+
+msgid "Telefono"
+msgstr "Phone"
+
+msgid "Telefono assistenza"
+msgstr "Support phone"
+
+msgid "Email assistenza"
+msgstr "Support email"
+
+msgid "Portale assistenza / ticket"
+msgstr "Support portal / tickets"
+
+msgid "Indirizzo"
+msgstr "Address"
+
+msgid "Orari, SLA, come aprire una richiesta…"
+msgstr "Hours, SLA, how to open a request…"
+
+msgid "Fornitori"
+msgstr "Suppliers"
+
+msgid "Es. commerciale, tecnico, amministrazione"
+msgstr "E.g. sales, technical, administration"
+
+msgctxt "registro modifiche"
+msgid "Modifica"
+msgstr "Change"
+
+msgid "Configurazione"
+msgstr "Configuration"
+
+msgid "Aggiornamento / patch"
+msgstr "Update / patch"
+
+msgid "Installazione"
+msgstr "Installation"
+
+msgid "Dismissione"
+msgstr "Decommissioning"
+
+msgid "Migrazione"
+msgstr "Migration"
+
+msgid "Intervento urgente"
+msgstr "Emergency intervention"
+
+msgid "Nessun disservizio"
+msgstr "No downtime"
+
+msgid "Basso"
+msgstr "Low"
+
+msgid "Medio"
+msgstr "Medium"
+
+msgid "Alto"
+msgstr "High"
+
+msgid "Pianificata"
+msgstr "Planned"
+
+msgid "Completata con problemi"
+msgstr "Completed with issues"
+
+msgid "Annullata / ripristinata"
+msgstr "Rolled back / restored"
+
+msgid "Quando"
+msgstr "When"
+
+msgid "Sistema / servizio"
+msgstr "System / service"
+
+msgid "Es. firewall OPNsense, Zimbra, DC01, switch piano 2"
+msgstr "E.g. OPNsense firewall, Zimbra, DC01, 2nd floor switch"
+
+msgid "Cosa è stato modificato"
+msgstr "What was changed"
+
+msgid "Dettagli"
+msgstr "Details"
+
+msgid "Comandi, impostazioni, versioni prima/dopo…"
+msgstr "Commands, settings, versions before/after…"
+
+msgid "Perché"
+msgstr "Why"
+
+msgid "Impatto"
+msgstr "Impact"
+
+msgid "Disservizio"
+msgstr "Downtime"
+
+msgid "Es. 10 minuti, solo VPN"
+msgstr "E.g. 10 minutes, VPN only"
+
+msgid "Come tornare indietro"
+msgstr "How to roll back"
+
+msgid "Esito"
+msgstr "Outcome"
+
+msgid "Eseguita da"
+msgstr "Performed by"
+
+msgid "Progetto collegato"
+msgstr "Related project"
+
+msgid "Registro delle modifiche"
+msgstr "Change log"
+
+msgid "Conoscenza"
+msgstr "Knowledge"
+
+msgid "Procedura"
+msgstr "Procedure"
+
+msgid "Nota tecnica"
+msgstr "Technical note"
+
+msgid "Collegamento"
+msgstr "Link"
+
+msgid "Sezione"
+msgstr "Section"
+
+msgid "Si trova sotto"
+msgstr "Located under"
+
+msgid "Etichette"
+msgstr "Tags"
+
+msgid "Separate da virgola, es. zimbra, backup, vpn"
+msgstr "Comma-separated, e.g. zimbra, backup, vpn"
+
+msgid "Progetti collegati"
+msgstr "Related projects"
+
+msgid "Voce della base di conoscenza"
+msgstr "Knowledge base entry"
+
+msgid "Base di conoscenza"
+msgstr "Knowledge base"
+
+msgid "In programma"
+msgstr "Scheduled"
+
+msgid "Svolta"
+msgstr "Held"
+
+msgid "Riunione dell'ufficio"
+msgstr "Office meeting"
+
+msgid "Luogo / collegamento"
+msgstr "Place / link"
+
+msgid "Partecipanti"
+msgstr "Participants"
+
+msgid "Note generali del verbale"
+msgstr "General notes of the minutes"
+
+msgid "Riunione"
+msgstr "Meeting"
+
+msgid "Riunioni"
+msgstr "Meetings"
+
+msgid "{title} del {localtime:%d/%m/%Y}"
+msgstr "{title} of {localtime:%d/%m/%Y}"
+
+msgid "In ritardo"
+msgstr "Overdue"
+
+msgid "Punto"
+msgstr "Item"
+
+msgid "Discussione / decisione"
+msgstr "Discussion / decision"
+
+msgid "prima del ripristino"
+msgstr "before restore"
+
+msgid "Manutenzione"
+msgstr "Maintenance"
+
+msgid "Es. Prova di ripristino dei backup"
+msgstr "E.g. Backup restore test"
+
+msgid "Ogni quanto"
+msgstr "How often"
+
+msgid "Prossima scadenza"
+msgstr "Next due date"
+
+msgid "Controlli da fare"
+msgstr "Checks to do"
+
+msgid "Uno per riga: diventano caselle da spuntare a ogni esecuzione"
+msgstr "One per line: they become checkboxes to tick at every run"
+
+msgid "Procedura nella base di conoscenza"
+msgstr "Procedure in the knowledge base"
+
+msgid "Attiva"
+msgstr "Active"
+
+msgid "Manutenzione programmata"
+msgstr "Scheduled maintenance"
+
+msgid "Manutenzioni programmate"
+msgstr "Scheduled maintenance tasks"
+
+msgid "Tutto regolare"
+msgstr "All good"
+
+msgid "Con anomalie"
+msgstr "With issues"
+
+msgid "Non riuscita"
+msgstr "Failed"
+
+msgid "Eseguita il"
+msgstr "Performed on"
+
+msgid "Da"
+msgstr "By"
+
+msgid "Durata (minuti)"
+msgstr "Duration (minutes)"
+
+msgid "Apparato"
+msgstr "Device"
+
+msgid "Macchina virtuale"
+msgstr "Virtual machine"
+
+msgid "NAS / storage"
+msgstr "NAS / storage"
+
+msgid "Switch"
+msgstr "Switch"
+
+msgid "Firewall / router"
+msgstr "Firewall / router"
+
+msgid "Access point"
+msgstr "Access point"
+
+msgid "UPS"
+msgstr "UPS"
+
+msgid "Centralino / telefonia"
+msgstr "PBX / telephony"
+
+msgid "Stampante / multifunzione"
+msgstr "Printer / multifunction"
+
+msgid "PC / portatile"
+msgstr "PC / laptop"
+
+msgid "In servizio"
+msgstr "In service"
+
+msgid "Di scorta"
+msgstr "Spare"
+
+msgid "In riparazione"
+msgstr "Under repair"
+
+msgid "Es. SW-PIANO2, NAS01, FW-UNIONE"
+msgstr "E.g. SW-FLOOR2, NAS01, FW-MAIN"
+
+msgid "Marca"
+msgstr "Manufacturer"
+
+msgid "Modello"
+msgstr "Model"
+
+msgid "Numero di serie"
+msgstr "Serial number"
+
+msgid "N. inventario"
+msgstr "Asset tag"
+
+msgid "Sede / locale"
+msgstr "Site / room"
+
+msgid "Es. Municipio Borgonuovo, CED piano terra, armadio A"
+msgstr "E.g. Town hall, ground-floor server room, rack A"
+
+msgid "Nome host"
+msgstr "Hostname"
+
+msgid "Indirizzo IP"
+msgstr "IP address"
+
+msgid "Uno o più, separati da virgola"
+msgstr "One or more, comma-separated"
+
+msgid "MAC"
+msgstr "MAC"
+
+msgid "Pagina di gestione"
+msgstr "Management page"
+
+msgid "Sistema / firmware"
+msgstr "OS / firmware"
+
+msgid "Data di acquisto"
+msgstr "Purchase date"
+
+msgid "Fine garanzia"
+msgstr "Warranty end"
+
+msgid "Contratti, licenze e garanzie"
+msgstr "Contracts, licences and warranties"
+
+msgid "Procedure nella base di conoscenza"
+msgstr "Procedures in the knowledge base"
+
+msgid "Inventario"
+msgstr "Inventory"
+
+msgid "Es. chiave volume MAK, PC ragioneria 3"
+msgstr "E.g. MAK volume key, accounting PC 3"
+
+msgid "Installazioni coperte"
+msgstr "Installations covered"
+
+msgid "Product key"
+msgstr "Product key"
+
+msgid "Altro (PC, postazione…)"
+msgstr "Other (PC, workstation…)"
+
+msgid "Dal"
+msgstr "Since"
+
+msgid "Installazione della licenza"
+msgstr "Licence installation"
+
+msgid "Installazioni della licenza"
+msgstr "Licence installations"
+
+#, python-brace-format
+msgid "Nuova attività: {title}"
+msgstr "New task: {title}"
+
+#, python-brace-format
+msgid "Sei responsabile del progetto: {title}"
+msgstr "You are the owner of the project: {title}"
+
+#, python-brace-format
+msgid "Scadenze: {n} in ritardo"
+msgstr "Due dates: {n} overdue"
+
+msgid "Scadenze dei prossimi giorni"
+msgstr "Upcoming due dates"
+
+msgid "Ufficio IT"
+msgstr "IT Office"
+
+msgid "Senza Comune"
+msgstr "No municipality"
+
+#, python-brace-format
+msgid "{site_name} · Report {d}"
+msgstr "{site_name} · Report {d}"
+
+msgid "Nessuno."
+msgstr "None."
+
+#, python-brace-format
+msgid "Report mensile · {d}"
+msgstr "Monthly report · {d}"
+
+msgid "Generato il {localtime:%d/%m/%Y %H:%M}"
+msgstr "Generated on {localtime:%d/%m/%Y %H:%M}"
+
+#, python-brace-format
+msgid " da {display_name}"
+msgstr " by {display_name}"
+
+msgid "progetti completati"
+msgstr "projects completed"
+
+msgid "progetti nuovi"
+msgstr "new projects"
+
+msgid "attività completate"
+msgstr "tasks completed"
+
+msgid "progetti in ritardo"
+msgstr "projects overdue"
+
+msgid "ore registrate"
+msgstr "hours recorded"
+
+msgid "modifiche ai sistemi"
+msgstr "changes to systems"
+
+msgid "Progetti completati"
+msgstr "Projects completed"
+
+msgid "Rispetto alla scadenza"
+msgstr "Against the due date"
+
+#, python-brace-format
+msgid "{late_days} gg di ritardo"
+msgstr "{late_days} days late"
+
+msgid "Progetti nuovi"
+msgstr "New projects"
+
+msgid "Progetti in ritardo a fine periodo"
+msgstr "Projects overdue at the end of the period"
+
+msgid "Avanzamento"
+msgstr "Progress"
+
+msgid "Nessun progetto in ritardo."
+msgstr "No overdue projects."
+
+msgid "Attività completate per persona"
+msgstr "Tasks completed per person"
+
+msgid "Non assegnate"
+msgstr "Unassigned"
+
+msgid "Ore per persona"
+msgstr "Hours per person"
+
+msgid "Ore per progetto"
+msgstr "Hours per project"
+
+msgid "Ore per Comune"
+msgstr "Hours per municipality"
+
+msgid "Comune / ente"
+msgstr "Municipality / organisation"
+
+msgid "Modifiche ai sistemi"
+msgstr "Changes to systems"
+
+msgid "Sistema"
+msgstr "System"
+
+msgid "Nessuna modifica registrata."
+msgstr "No changes recorded."
+
+msgid "Licenze e contratti: scadenze nei prossimi 60 giorni"
+msgstr "Licences and contracts: due in the next 60 days"
+
+msgid "Nessuna scadenza vicina."
+msgstr "No upcoming due dates."
+
+msgid "Rinnovati nel mese"
+msgstr "Renewed this month"
+
+msgid "Nuova scadenza"
+msgstr "New due date"
+
+msgid "Manutenzioni eseguite"
+msgstr "Maintenance performed"
+
+msgid "Punti"
+msgstr "Items"
+
+#, python-brace-format
+msgid ""
+"In allegato il report di {d}: {done} progetti completati, {d2} attività chiuse, {overdue} progetti in ritardo.\n"
+"\n"
+"{public_url}/report/"
+msgstr ""
+"Attached is the report for {d}: {done} projects completed, {d2} tasks closed, {overdue} projects overdue.\n"
+"\n"
+"{public_url}/report/"
+
+msgid "Non hai i permessi per modificare questo elemento."
+msgstr "You do not have permission to edit this item."
+
+msgid "attività"
+msgstr "task"
+
+#, python-brace-format
+msgid "Dipendenze di «{obj}»: "
+msgstr "Dependencies of «{obj}»: "
+
+#, python-brace-format
+msgid "In attesa: dipende da {join}"
+msgstr "Waiting: depends on {join}"
+
+#, python-brace-format
+msgid "«{dep}» può partire: completato «{done_obj}»"
+msgstr "«{dep}» can start: «{done_obj}» completed"
+
+msgid " (stato → Da avviare)"
+msgstr " (status → To start)"
+
+#, python-brace-format
+msgid "Può partire: {d}"
+msgstr "Can start: {d}"
+
+#, python-brace-format
+msgid ""
+"È stato completato «{done_obj}», da cui dipendeva {kind} «{d}». Ora si può "
+"iniziare."
+msgstr ""
+"«{done_obj}» has been completed, which {kind} «{d}» depended on. It can "
+"start now."
+
+#, python-brace-format
+msgid "Progetto creato come nuova occorrenza di «{obj}» ({Recurrence})"
+msgstr "Project created as a new occurrence of «{obj}» ({Recurrence})"
+
+msgid "senza scadenza"
+msgstr "no due date"
+
+#, python-brace-format
+msgid "Creata la prossima occorrenza di «{obj}» (scadenza {when})"
+msgstr "Created the next occurrence of «{obj}» (due {when})"
+
+#, python-brace-format
+msgid "Nuova scadenza: {new}"
+msgstr "New due date: {new}"
+
+#, python-brace-format
+msgid ""
+"È stata creata la nuova occorrenza di {kind} «{new}», con scadenza {when}."
+msgstr "The new occurrence of {kind} «{new}» has been created, due {when}."
+
+msgid "Gestione ↗"
+msgstr "Manage ↗"
+
+msgid "Nuovo apparato con gli stessi dati di base"
+msgstr "New device with the same basic data"
+
+msgid "Duplica"
+msgstr "Duplicate"
+
+msgid "Modifica"
+msgstr "Edit"
+
+msgid "Nessun contratto collegato."
+msgstr "No linked contracts."
+
+msgid "Licenze installate"
+msgstr "Installed licences"
+
+#, python-format
+msgid "dal %(d)s"
+msgstr "since %(d)s"
+
+msgid "disattivata"
+msgstr "disabled"
+
+msgid "Nessuna manutenzione collegata."
+msgstr "No linked maintenance."
+
+msgid "Modifiche registrate"
+msgstr "Recorded changes"
+
+msgid "＋ Registra"
+msgstr "＋ Record"
+
+msgid "Nessuna modifica registrata con questo nome come sistema."
+msgstr "No changes recorded with this name as system."
+
+msgid "Storico"
+msgstr "History"
+
+msgid "Comuni"
+msgstr "Municipalities"
+
+msgid "Rete"
+msgstr "Network"
+
+msgid "Acquisto e garanzia"
+msgstr "Purchase and warranty"
+
+msgid "Scaduta"
+msgstr "Expired"
+
+msgid "Procedure"
+msgstr "Procedures"
+
+msgid "Nessuna procedura collegata."
+msgstr "No linked procedures."
+
+msgid "Modifica apparato"
+msgstr "Edit device"
+
+msgid "Nuovo apparato"
+msgstr "New device"
+
+msgid "Collegamenti"
+msgstr "Links"
+
+msgid "Tieni premuto Ctrl (o Cmd sul Mac) per sceglierne più di uno."
+msgstr "Hold Ctrl (or Cmd on a Mac) to choose more than one."
+
+msgid "Annulla"
+msgstr "Cancel"
+
+msgid "Salva"
+msgstr "Save"
+
+msgid ""
+"Server, rete, storage e gli altri apparati dell'ufficio, con sede, "
+"indirizzi, garanzia e contratti collegati."
+msgstr ""
+"Servers, network, storage and the other devices of the office, with site, "
+"addresses, warranty and linked contracts."
+
+msgid "Esporta CSV"
+msgstr "Export CSV"
+
+msgid "＋ Nuovo apparato"
+msgstr "＋ New device"
+
+msgid "In servizio o di scorta"
+msgstr "In service or spare"
+
+msgid "Garanzia scaduta o in scadenza"
+msgstr "Warranty expired or expiring"
+
+msgid "entro 60 giorni"
+msgstr "within 60 days"
+
+msgid "Cerca per nome, IP, host, seriale, sede…"
+msgstr "Search by name, IP, host, serial, site…"
+
+msgid "Tutti i tipi"
+msgstr "All types"
+
+msgid "In servizio e di scorta"
+msgstr "In service and spare"
+
+msgid "Garanzia da guardare"
+msgstr "Warranty to check"
+
+msgid "Tutti"
+msgstr "All"
+
+msgid "Tutti i Comuni"
+msgstr "All municipalities"
+
+msgid "Garanzia"
+msgstr "Warranty"
+
+msgid "Nessun apparato trovato"
+msgstr "No devices found"
+
+msgid "L'inventario è vuoto"
+msgstr "The inventory is empty"
+
+msgid ""
+"Aggiungi server, switch, firewall, NAS e access point: per ognuno sede, IP, "
+"numero di serie e fine garanzia. Poi collega garanzie e contratti, "
+"manutenzioni e procedure."
+msgstr ""
+"Add servers, switches, firewalls, NAS and access points: for each one site, "
+"IP, serial number and warranty end. Then link warranties and contracts, "
+"maintenance and procedures."
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Visibili e modificabili solo dai super amministratori."
+msgstr "Visible and editable by super administrators only."
+
+#, python-format
+msgid "L'ultimo backup (%(created_at)s) non è riuscito: %(message)s"
+msgstr "The last backup (%(created_at)s) failed: %(message)s"
+
+msgid "Backup disponibili"
+msgstr "Available backups"
+
+msgid "Esegui backup ora"
+msgstr "Back up now"
+
+msgid "TGZ"
+msgstr "TGZ"
+
+msgid "prima di un ripristino"
+msgstr "before a restore"
+
+msgid "manuale"
+msgstr "manual"
+
+msgid "Scarica"
+msgstr "Download"
+
+msgid "Ancora nessun backup."
+msgstr "No backups yet."
+
+msgid "Cartella:"
+msgstr "Folder:"
+
+#, python-format
+msgid "· spazio occupato %(total)s"
+msgstr "· space used %(total)s"
+
+msgid "Come si ripristina"
+msgstr "How to restore"
+
+msgid ""
+"Il ripristino sostituisce tutti i dati, quindi si fa dal server e non da "
+"qui. Prima del ripristino viene salvato in automatico un backup dello stato "
+"attuale."
+msgstr ""
+"Restoring replaces all data, so it is done from the server and not from "
+"here. Before restoring, a backup of the current state is saved "
+"automatically."
+
+msgid ""
+"L'archivio contiene il dump del database e tutti gli allegati: si può "
+"ripristinare anche su un altro server, o su Kubernetes, con la stessa "
+"versione di Syncora o una più recente."
+msgstr ""
+"The archive contains the database dump and all attachments: it can also be "
+"restored on another server, or on Kubernetes, with the same version of Syncora "
+"or a newer one."
+
+msgid "Backup automatico"
+msgstr "Automatic backup"
+
+msgid "Se un backup non riesce, i super amministratori ricevono una mail."
+msgstr "If a backup fails, super administrators receive an email."
+
+#, python-format
+msgid "Ultimo riuscito: %(created_at)s."
+msgstr "Last successful: %(created_at)s."
+
+msgid "Ultime esecuzioni"
+msgstr "Recent runs"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Cerca ovunque…"
+msgstr "Search everywhere…"
+
+msgid "Cerca"
+msgstr "Search"
+
+msgid "Panoramica"
+msgstr "Overview"
+
+msgid "Le mie attività"
+msgstr "My tasks"
+
+msgid "Calendario"
+msgstr "Calendar"
+
+msgid "Manutenzioni"
+msgstr "Maintenance"
+
+msgid "Registro modifiche"
+msgstr "Change log"
+
+msgid "Carico di lavoro"
+msgstr "Workload"
+
+msgid "Amministrazione"
+msgstr "Administration"
+
+msgid "Statistiche"
+msgstr "Statistics"
+
+msgid "Report mensile"
+msgstr "Monthly report"
+
+msgid "Strumenti"
+msgstr "Tools"
+
+msgid "Nuovo progetto"
+msgstr "New project"
+
+msgid "Importa da Excel"
+msgstr "Import from Excel"
+
+msgid "Verifica documento"
+msgstr "Verify document"
+
+msgid "Tema dell'interfaccia"
+msgstr "Interface theme"
+
+msgid "Tema chiaro"
+msgstr "Light theme"
+
+msgid "Tema scuro"
+msgstr "Dark theme"
+
+msgid "Come il sistema operativo"
+msgstr "Follow the operating system"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Profilo, tema e notifiche"
+msgstr "Profile, theme and notifications"
+
+msgid "Esci"
+msgstr "Sign out"
+
+#, python-format
+msgid "%(n)s evento nel mese"
+msgid_plural "%(n)s eventi nel mese"
+msgstr[0] "%(n)s event this month"
+msgstr[1] "%(n)s events this month"
+
+#, python-format
+msgid "%(n_late)s in ritardo"
+msgstr "%(n_late)s overdue"
+
+msgid "Mese precedente"
+msgstr "Previous month"
+
+msgid "Oggi"
+msgstr "Today"
+
+msgid "Mese successivo"
+msgstr "Next month"
+
+msgid "Le mie cose"
+msgstr "My things"
+
+msgid "Tutto l'ufficio"
+msgstr "The whole office"
+
+msgid "Progetti e attività"
+msgstr "Projects and tasks"
+
+msgid "Solo progetti"
+msgstr "Projects only"
+
+msgid "Solo attività"
+msgstr "Tasks only"
+
+msgid "Solo licenze e contratti"
+msgstr "Licences and contracts only"
+
+msgid "Mostra completati"
+msgstr "Show completed"
+
+msgid "Scadenza progetto"
+msgstr "Project due date"
+
+msgid "Ricorrenza prevista"
+msgstr "Planned recurrence"
+
+#, python-format
+msgid "+%(events)s altri"
+msgstr "+%(events)s more"
+
+msgid ""
+"Trascina un evento su un altro giorno per spostarne la data: il cambiamento "
+"finisce nella timeline del progetto. Le ricorrenze previste (tratteggiate) "
+"diventano vere quando si completa l'occorrenza in corso."
+msgstr ""
+"Drag an event to another day to move its date: the change goes into the "
+"project timeline. Planned recurrences (dashed) become real when the current "
+"occurrence is completed."
+
+msgid "Agenda del mese"
+msgstr "Month agenda"
+
+msgid "Niente in calendario questo mese."
+msgstr "Nothing in the calendar this month."
+
+msgid "Aggiungi al tuo calendario"
+msgstr "Add to your calendar"
+
+msgid ""
+"Iscriviti a questo indirizzo da Zimbra, Outlook, Thunderbird o dal telefono:"
+" le scadenze compaiono nella tua agenda e si aggiornano da sole. Il link è "
+"personale, non condividerlo."
+msgstr ""
+"Subscribe to this address from Zimbra, Outlook, Thunderbird or your phone: "
+"due dates appear in your agenda and update by themselves. The link is "
+"personal, do not share it."
+
+msgid "Copia"
+msgstr "Copy"
+
+msgid ""
+"Solo le tue cose: attività assegnate a te e progetti di cui sei responsabile"
+" o in cui sei coinvolto."
+msgstr ""
+"Only your things: tasks assigned to you and projects you own or are involved"
+" in."
+
+msgid "Tutto l'ufficio."
+msgstr "The whole office."
+
+msgid "Come si aggiunge"
+msgstr "How to add it"
+
+msgid "Zimbra"
+msgstr "Zimbra"
+
+msgid ""
+": Calendario → tasto destro su «Calendari» → Aggiungi calendario esterno → "
+"«Aggiungi un calendario esterno (altro)» → iCal, e incolla il link."
+msgstr ""
+": Calendar → right-click on «Calendars» → Add external calendar → «Add an "
+"external calendar (other)» → iCal, and paste the link."
+
+msgid "Outlook"
+msgstr "Outlook"
+
+msgid ""
+": Aggiungi calendario → Sottoscrivi dal Web (o «Da Internet»), e incolla il "
+"link."
+msgstr ""
+": Add calendar → Subscribe from web (or «From Internet»), and paste the "
+"link."
+
+msgid "Thunderbird"
+msgstr "Thunderbird"
+
+msgid ": Nuovo calendario → In rete → incolla il link."
+msgstr ": New calendar → On the network → paste the link."
+
+msgid ""
+"Il server di posta o il client deve poter raggiungere l'indirizzo dell'app: "
+"imposta l'indirizzo pubblico giusto in Impostazioni → Generale."
+msgstr ""
+"The mail server or client must be able to reach the app address: set the "
+"correct public address in Settings → General."
+
+msgid "Il vecchio link smetterà di funzionare. Continuare?"
+msgstr "The old link will stop working. Continue?"
+
+msgid "Crea un nuovo link (invalida quello attuale)"
+msgstr "Create a new link (invalidates the current one)"
+
+msgid "Non è stato possibile spostare la data."
+msgstr "The date could not be moved."
+
+#, python-format
+msgid "＋ Altra modifica su %(system)s"
+msgstr "＋ Another change on %(system)s"
+
+#, python-format
+msgid "Altre modifiche su %(system)s"
+msgstr "Other changes on %(system)s"
+
+msgid "Modifica registrazione"
+msgstr "Edit record"
+
+msgid "Registra modifica"
+msgstr "Record change"
+
+msgid "Registra una modifica"
+msgstr "Record a change"
+
+msgid ""
+"Cosa è stato cambiato su server, rete e servizi: quando, da chi, perché e "
+"come tornare indietro."
+msgstr ""
+"What was changed on servers, network and services: when, by whom, why and "
+"how to roll back."
+
+msgid "＋ Registra modifica"
+msgstr "＋ Record change"
+
+msgid "Cerca nelle modifiche…"
+msgstr "Search changes…"
+
+msgid "Tutti i sistemi"
+msgstr "All systems"
+
+msgid "Filtra"
+msgstr "Filter"
+
+msgid "Nessuna modifica registrata"
+msgstr "No changes recorded"
+
+msgid ""
+"Annota qui ogni cambiamento a configurazioni, aggiornamenti e installazioni:"
+" quando qualcosa smette di funzionare, sai subito cosa è cambiato."
+msgstr ""
+"Note every change to configurations, updates and installations here: when "
+"something stops working, you immediately know what changed."
+
+#, python-format
+msgid "Scaduto il %(end_date)s (%(days_left)s giorni fa)."
+msgstr "Expired on %(end_date)s (%(days_left)s days ago)."
+
+#, python-format
+msgid "Scade il %(end_date)s, tra %(days_left)s giorni."
+msgstr "Expires on %(end_date)s, in %(days_left)s days."
+
+msgid "Rinnovato: vedi"
+msgstr "Renewed: see"
+
+#, python-format
+msgid "la nuova scadenza (%(end_date)s)"
+msgstr "the new due date (%(end_date)s)"
+
+msgid "Controllo automatico"
+msgstr "Automatic check"
+
+msgid "Controlla ora"
+msgstr "Check now"
+
+msgid "Ultimo controllo"
+msgstr "Last check"
+
+msgid "mai"
+msgstr "never"
+
+msgid "Rilasciato a"
+msgstr "Issued to"
+
+msgid "Emesso da"
+msgstr "Issued by"
+
+msgid "Nomi coperti"
+msgstr "Names covered"
+
+msgid "Fonte"
+msgstr "Source"
+
+#, python-format
+msgid "Un browser non si fiderebbe di questo certificato: %(why)s"
+msgstr "A browser would not trust this certificate: %(why)s"
+
+msgid ""
+"Syncora rilegge la scadenza ogni giorno: quando il certificato o il dominio "
+"viene rinnovato, la data si aggiorna da sola e lo trovi nello storico."
+msgstr ""
+"Syncora rereads the expiry every day: when the certificate or domain is "
+"renewed, the date updates by itself and you find it in the history."
+
+msgid "Rinnovo"
+msgstr "Renewal"
+
+msgid "Nuovo riferimento"
+msgstr "New reference"
+
+msgid "Segna come rinnovato"
+msgstr "Mark as renewed"
+
+msgid ""
+"Il rinnovo crea una nuova voce con la nuova scadenza; questa resta nello "
+"storico come «Rinnovato»."
+msgstr ""
+"Renewing creates a new entry with the new due date; this one stays in the "
+"history as «Renewed»."
+
+msgid "Progetto di rinnovo:"
+msgstr "Renewal project:"
+
+msgid "Progetto vuoto"
+msgstr "Empty project"
+
+#, python-format
+msgid "Dal modello: %(name)s"
+msgstr "From template: %(name)s"
+
+msgid "Crea progetto di rinnovo"
+msgstr "Create renewal project"
+
+msgid "Nessuna (perpetua)"
+msgstr "None (perpetual)"
+
+msgid "Avviso da"
+msgstr "Reminder from"
+
+#, python-format
+msgid "%(alert_date)s (%(notice_days)s gg prima)"
+msgstr "%(alert_date)s (%(notice_days)s days before)"
+
+msgid "Importo"
+msgstr "Amount"
+
+msgid "Quantità"
+msgstr "Quantity"
+
+msgid "Sì"
+msgstr "Yes"
+
+msgid "No"
+msgstr "No"
+
+msgid "Periodo precedente"
+msgstr "Previous period"
+
+#, python-format
+msgid "fino al %(end_date)s"
+msgstr "until %(end_date)s"
+
+msgid "Segnare come dismesso? Non riceverai più avvisi."
+msgstr "Mark as retired? You will no longer receive reminders."
+
+msgid "Riattivare?"
+msgstr "Reactivate?"
+
+msgid "Dismetti (non va rinnovato)"
+msgstr "Retire (not to be renewed)"
+
+msgid "Riattiva"
+msgstr "Reactivate"
+
+msgid "Apparati"
+msgstr "Devices"
+
+msgid "Nuova licenza o contratto"
+msgstr "New licence or contract"
+
+msgid ""
+"Per le licenze software: «Quantità / postazioni» è il numero di copie "
+"acquistate. Product key e installazioni si aggiungono dalla scheda, dopo "
+"aver salvato."
+msgstr ""
+"For software licences: «Quantity / seats» is the number of copies purchased."
+" Product keys and installations are added from the record, after saving."
+
+msgid "Importa dal calendario"
+msgstr "Import from calendar"
+
+msgid ""
+"Carica il calendario di Zimbra (o Outlook, Google) in cui tenete le "
+"scadenze: ogni appuntamento diventa una licenza o un contratto."
+msgstr ""
+"Upload the Zimbra (or Outlook, Google) calendar where you keep due dates: "
+"each appointment becomes a licence or contract."
+
+msgid "File del calendario (.ics)"
+msgstr "Calendar file (.ics)"
+
+msgid "Come esporto il calendario da Zimbra?"
+msgstr "How do I export the calendar from Zimbra?"
+
+msgid "In Zimbra apri"
+msgstr "In Zimbra open"
+
+msgid "Preferenze → Importa/Esporta"
+msgstr "Preferences → Import/Export"
+
+msgid "In «Esporta» scegli"
+msgstr "Under «Export» choose"
+
+msgid ", seleziona l'agenda delle scadenze e premi"
+msgstr ", select the due-date calendar and press"
+
+msgid "Esporta"
+msgstr "Export"
+
+msgid ": scarichi un file .ics."
+msgstr ": you download an .ics file."
+
+msgid ""
+"In alternativa, tasto destro sul calendario → «Condividi» o «Esporta», a "
+"seconda della versione."
+msgstr ""
+"Alternatively, right-click on the calendar → «Share» or «Export», depending "
+"on the version."
+
+msgid "Continua"
+msgstr "Continue"
+
+msgid "Appuntamento ricorrente: presa la prossima occorrenza"
+msgstr "Recurring appointment: the next occurrence was taken"
+
+msgid "Imposta me come referente"
+msgstr "Set me as contact"
+
+msgid "Avvisa"
+msgstr "Remind"
+
+msgid "giorni prima"
+msgstr "days before"
+
+msgid "Importa selezionati"
+msgstr "Import selected"
+
+msgid ""
+"Sono preselezionati gli appuntamenti dall'ultimo mese in poi. Gli elementi "
+"già presenti (stesso nome e stessa scadenza) vengono saltati."
+msgstr ""
+"Appointments from the last month onwards are preselected. Items already "
+"present (same name and same due date) are skipped."
+
+msgid "Scadenzario di licenze, contratti, certificati, domini e garanzie."
+msgstr ""
+"Due-date tracker for licences, contracts, certificates, domains and "
+"warranties."
+
+msgid "＋ Nuovo"
+msgstr "＋ New"
+
+msgid "Scaduti"
+msgstr "Expired"
+
+msgid "ancora attivi"
+msgstr "still active"
+
+msgid "nel periodo di preavviso"
+msgstr "in the notice period"
+
+msgid "Attivi"
+msgstr "Active"
+
+#, python-format
+msgid "%(next90)s scadono entro 90 giorni"
+msgstr "%(next90)s expire within 90 days"
+
+msgid "Rinnovi nei prossimi 12 mesi"
+msgstr "Renewals in the next 12 months"
+
+msgid "somma degli importi indicati"
+msgstr "sum of the amounts entered"
+
+msgid "Cerca per nome, fornitore, riferimento…"
+msgstr "Search by name, supplier, reference…"
+
+msgid "Da guardare (scaduti e in scadenza)"
+msgstr "To check (expired and expiring)"
+
+msgid "Tutti gli attivi"
+msgstr "All active"
+
+msgid "Rinnovati e dismessi"
+msgstr "Renewed and retired"
+
+msgid "Scadenza controllata in automatico"
+msgstr "Expiry checked automatically"
+
+#, python-format
+msgid "%(used)s/%(total)s in uso"
+msgstr "%(used)s/%(total)s in use"
+
+msgid "Niente in scadenza"
+msgstr "Nothing expiring"
+
+msgid "Nessun elemento"
+msgstr "No items"
+
+msgid "Nessuna licenza o contratto è scaduto o nel periodo di preavviso."
+msgstr "No licence or contract is expired or in its notice period."
+
+msgid "Aggiungi licenze e contratti a mano o importali dall'agenda di Zimbra."
+msgstr ""
+"Add licences and contracts by hand or import them from the Zimbra calendar."
+
+#, python-format
+msgid "Ciao %(first_name)s"
+msgstr "Hello %(first_name)s"
+
+msgid "＋ Nuovo progetto"
+msgstr "＋ New project"
+
+msgid "Progetti aperti"
+msgstr "Open projects"
+
+#, python-format
+msgid "%(active)s in corso"
+msgstr "%(active)s in progress"
+
+msgid "scadenza superata"
+msgstr "past due date"
+
+msgid "Scadono entro 7 giorni"
+msgstr "Due within 7 days"
+
+msgid "progetti"
+msgstr "projects"
+
+#, python-format
+msgid "%(my_overdue)s in ritardo"
+msgstr "%(my_overdue)s overdue"
+
+msgid "nessuna in ritardo"
+msgstr "none overdue"
+
+msgid "Tutte →"
+msgstr "All →"
+
+msgid "Segna come fatta"
+msgstr "Mark as done"
+
+msgid "Nessuna attività aperta assegnata a te."
+msgstr "No open tasks assigned to you."
+
+msgid "Prossime scadenze"
+msgstr "Upcoming due dates"
+
+msgid "Progetti →"
+msgstr "Projects →"
+
+msgid "Nessuna scadenza nelle prossime tre settimane."
+msgstr "No due dates in the next three weeks."
+
+msgid "Ultimi aggiornamenti"
+msgstr "Latest updates"
+
+msgid "su"
+msgstr "on"
+
+#, python-format
+msgid "· %(created_at)s fa"
+msgstr "· %(created_at)s ago"
+
+msgid "Ancora nessun aggiornamento nel diario di bordo."
+msgstr "No updates in the logbook yet."
+
+msgid "Puoi disattivare queste mail dal tuo"
+msgstr "You can turn off these emails from your"
+
+msgid "profilo"
+msgstr "profile"
+
+#, python-format
+msgid "Ciao %(first_name)s, ecco le scadenze di oggi, %(today)s."
+msgstr "Hello %(first_name)s, here are today's due dates, %(today)s."
+
+msgid "Progetto di cui sei responsabile"
+msgstr "Project you own"
+
+msgid "scaduto il"
+msgstr "expired on"
+
+msgid "scade il"
+msgstr "expires on"
+
+msgid "Garanzie degli apparati"
+msgstr "Device warranties"
+
+msgid "scaduta il"
+msgstr "expired on"
+
+msgid "Iniziano oggi"
+msgstr "Starting today"
+
+#, python-format
+msgid "scadenza %(due_date)s"
+msgstr "due %(due_date)s"
+
+msgid "IN RITARDO"
+msgstr "OVERDUE"
+
+#, python-format
+msgid ""
+"- [progetto] %(title)s (scadenza %(due_date)s) "
+"%(site_url)s%(get_absolute_url)s"
+msgstr ""
+"- [project] %(title)s (due %(due_date)s) %(site_url)s%(get_absolute_url)s"
+
+#, python-format
+msgid ""
+"- %(title)s – %(title2)s (scadenza %(due_date)s) "
+"%(site_url)s%(get_absolute_url)s"
+msgstr ""
+"- %(title)s – %(title2)s (due %(due_date)s) %(site_url)s%(get_absolute_url)s"
+
+msgid "IN SCADENZA"
+msgstr "DUE SOON"
+
+#, python-format
+msgid "- [progetto] %(title)s (%(due_date)s) %(site_url)s%(get_absolute_url)s"
+msgstr "- [project] %(title)s (%(due_date)s) %(site_url)s%(get_absolute_url)s"
+
+msgid "LICENZE E CONTRATTI"
+msgstr "LICENCES AND CONTRACTS"
+
+msgid "MANUTENZIONI"
+msgstr "MAINTENANCE"
+
+msgid "GARANZIE DEGLI APPARATI"
+msgstr "DEVICE WARRANTIES"
+
+msgid "INIZIANO OGGI"
+msgstr "STARTING TODAY"
+
+#, python-format
+msgid "Le mie attività: %(site_url)s/attivita/"
+msgstr "My tasks: %(site_url)s/attivita/"
+
+#, python-format
+msgid "Ciao %(first_name)s,"
+msgstr "Hello %(first_name)s,"
+
+msgid "Apri"
+msgstr "Open"
+
+#, python-format
+msgid "Ciao %(first_name)s, %(text)s Apri: %(site_url)s%(url)s"
+msgstr "Hello %(first_name)s, %(text)s Open: %(site_url)s%(url)s"
+
+#, python-format
+msgid "%(by_user)s ti ha indicato"
+msgstr "%(by_user)s has named you"
+
+msgid "Sei stato indicato"
+msgstr "You have been named"
+
+msgid "come responsabile del progetto:"
+msgstr "owner of the project:"
+
+#, python-format
+msgid "dal %(start_date)s"
+msgstr "from %(start_date)s"
+
+msgid "· scadenza"
+msgstr "· due"
+
+msgid "Apri il progetto"
+msgstr "Open the project"
+
+#, python-format
+msgid "come responsabile del progetto: %(title)s"
+msgstr "owner of the project: %(title)s"
+
+#, python-format
+msgid "Scadenza: %(due_date)s"
+msgstr "Due date: %(due_date)s"
+
+#, python-format
+msgid "Apri: %(site_url)s%(get_absolute_url)s"
+msgstr "Open: %(site_url)s%(get_absolute_url)s"
+
+#, python-format
+msgid "%(by_user)s ti ha assegnato"
+msgstr "%(by_user)s has assigned you"
+
+msgid "Ti è stata assegnata"
+msgstr "You have been assigned"
+
+msgid "una nuova attività:"
+msgstr "a new task:"
+
+#, python-format
+msgid "Progetto: %(title)s"
+msgstr "Project: %(title)s"
+
+msgid "· Scadenza:"
+msgstr "· Due date:"
+
+#, python-format
+msgid "una nuova attività: %(title)s Progetto: %(title2)s"
+msgstr "a new task: %(title)s Project: %(title2)s"
+
+#, python-format
+msgid ""
+"questa è una mail di prova: se la stai leggendo, l'invio da %(site_name)s "
+"funziona."
+msgstr ""
+"this is a test email: if you are reading it, sending from %(site_name)s "
+"works."
+
+#, python-format
+msgid ""
+"Ciao %(first_name)s, questa è una mail di prova: se la stai leggendo, "
+"l'invio da %(site_name)s funziona."
+msgstr ""
+"Hello %(first_name)s, this is a test email: if you are reading it, sending "
+"from %(site_name)s works."
+
+msgid "Accesso non consentito"
+msgstr "Access not allowed"
+
+msgid ""
+"Questa sezione non è prevista per il tuo ruolo. Se pensi di doverci "
+"accedere, chiedi al responsabile."
+msgstr ""
+"This section is not available for your role. If you think you should have "
+"access, ask your manager."
+
+msgid "Torna indietro"
+msgstr "Go back"
+
+#, python-format
+msgid "Registro ore · %(month_label)s"
+msgstr "Timesheet · %(month_label)s"
+
+msgid "Totale:"
+msgstr "Total:"
+
+msgid "Mese corrente"
+msgstr "Current month"
+
+msgid "Scarica per Excel"
+msgstr "Download for Excel"
+
+msgid "Le mie ore"
+msgstr "My hours"
+
+msgid "Giorno per giorno"
+msgstr "Day by day"
+
+msgid ""
+"Nessuna ora registrata in questo mese. Le ore si registrano dalla pagina di "
+"ogni attività."
+msgstr ""
+"No hours recorded this month. Hours are recorded from each task's page."
+
+msgid "Per progetto"
+msgstr "By project"
+
+msgid "Per Comune"
+msgstr "By municipality"
+
+msgid "Le ore di un progetto con più Comuni sono divise in parti uguali."
+msgstr "Hours of a project with several municipalities are split equally."
+
+msgid "Per persona"
+msgstr "By person"
+
+msgid "Carica il vostro foglio dei progetti: una riga per progetto."
+msgstr "Upload your projects sheet: one row per project."
+
+msgid "1. Carica il file"
+msgstr "1. Upload the file"
+
+msgid "2. Abbina le colonne"
+msgstr "2. Match the columns"
+
+msgid "3. Fatto"
+msgstr "3. Done"
+
+msgid ""
+"Le colonne vengono riconosciute in automatico (Progetto, Responsabile, "
+"Scadenza, Stato, Ultimi aggiornamenti…) e potrai correggere l'abbinamento "
+"prima di importare. I responsabili vengono collegati agli utenti per nome e "
+"cognome, username o email."
+msgstr ""
+"Columns are recognised automatically (Project, Owner, Due date, Status, "
+"Latest updates…) and you can correct the matching before importing. Owners "
+"are linked to users by first and last name, username or email."
+
+#, python-format
+msgid "%(n_rows)s righe"
+msgstr "%(n_rows)s rows"
+
+msgid ""
+"Aggiorna i progetti già presenti (stesso codice o stesso titolo) invece di "
+"duplicarli"
+msgstr ""
+"Update existing projects (same code or same title) instead of duplicating "
+"them"
+
+#, python-format
+msgid "Importa %(n_rows)s righe"
+msgstr "Import %(n_rows)s rows"
+
+msgid "Importazione completata"
+msgstr "Import completed"
+
+msgid "Creati"
+msgstr "Created"
+
+msgid "progetti, aggiornati"
+msgstr "projects, updated"
+
+#, python-format
+msgid ", saltate %(skipped)s righe senza titolo"
+msgstr ", skipped %(skipped)s rows without a title"
+
+msgid ""
+"Questi nomi non corrispondono a nessun utente, quindi i relativi progetti "
+"sono rimasti senza responsabile (è annotato nel diario):"
+msgstr ""
+"These names do not match any user, so their projects were left without an "
+"owner (noted in the log):"
+
+msgid ""
+"Crea gli utenti (o falli accedere una volta via LDAP) e ripeti "
+"l'importazione: i progetti esistenti verranno aggiornati."
+msgstr ""
+"Create the users (or have them sign in once via LDAP) and repeat the import:"
+" existing projects will be updated."
+
+msgid "Importa un altro file"
+msgstr "Import another file"
+
+msgid "Vai ai progetti"
+msgstr "Go to projects"
+
+msgid "Importa cronoprogramma"
+msgstr "Import schedule"
+
+msgid "Importa il cronoprogramma"
+msgstr "Import the schedule"
+
+#, python-format
+msgid ""
+"%(filename)s: %(sheets)s fogli, uno per periodo. I progetti vengono presi "
+"dal foglio scelto; le note dei fogli precedenti diventano il diario di "
+"bordo, con la data del periodo."
+msgstr ""
+"%(filename)s: %(sheets)s sheets, one per period. Projects are taken from the"
+" chosen sheet; notes from earlier sheets become the logbook, dated by "
+"period."
+
+msgid "Progetti dal foglio"
+msgstr "Projects from sheet"
+
+#, python-format
+msgid "%(name)s (%(period)s, %(items)s righe)"
+msgstr "%(name)s (%(period)s, %(items)s rows)"
+
+msgid "Usa anche i fogli precedenti (diario ricostruito, data di inizio)"
+msgstr "Also use earlier sheets (rebuilt log, start date)"
+
+#, python-format
+msgid ""
+"Importa anche i %(closed_count)s progetti usciti dal cronoprogramma, come"
+msgstr ""
+"Also import the %(closed_count)s projects no longer in the schedule, as"
+
+msgid "conclusi"
+msgstr "completed"
+
+#, python-format
+msgid ""
+"Viene importato solo il foglio «%(name)s»: le sue note diventano l'ultimo "
+"aggiornamento nel diario di ogni progetto."
+msgstr ""
+"Only the sheet «%(name)s» is imported: its notes become the latest update in"
+" each project's log."
+
+#, python-format
+msgid ""
+"Fogli ignorati perché non indicano un periodo o non hanno la stessa "
+"struttura: %(skipped)s."
+msgstr ""
+"Sheets ignored because they do not indicate a period or do not have the same"
+" structure: %(skipped)s."
+
+#, python-format
+msgid "%(projects)s progetti"
+msgstr "%(projects)s projects"
+
+#, python-format
+msgid "+ %(closed)s conclusi"
+msgstr "+ %(closed)s completed"
+
+#, python-format
+msgid "%(n_log)s aggiornamenti nel diario"
+msgstr "%(n_log)s updates in the log"
+
+msgid "Area / Comune"
+msgstr "Area / Municipality"
+
+msgid "Diario"
+msgstr "Log"
+
+msgid "Referenti"
+msgstr "Contacts"
+
+msgid "Collegati agli utenti per nome; correggi se serve."
+msgstr "Linked to users by name; correct if needed."
+
+msgid "— nessun utente —"
+msgstr "— no user —"
+
+msgid "Nessun referente indicato."
+msgstr "No contact given."
+
+msgid "Aree e Comuni"
+msgstr "Areas and municipalities"
+
+msgid ""
+"Le voci della prima colonna che sono Comuni vengono collegate all'ente; le "
+"altre restano come area del progetto."
+msgstr ""
+"Entries in the first column that are municipalities are linked to the "
+"organisation; the others stay as the project area."
+
+msgid "Area del progetto"
+msgstr "Project area"
+
+#, python-format
+msgid "Comune: %(name)s"
+msgstr "Municipality: %(name)s"
+
+msgid "Nuovo Comune…"
+msgstr "New municipality…"
+
+msgid ""
+"Aggiorna i progetti già presenti con lo stesso titolo invece di duplicarli"
+msgstr ""
+"Update existing projects with the same title instead of duplicating them"
+
+msgid "Importa"
+msgstr "Import"
+
+#, python-format
+msgid "%(get_kind_display)s · aggiornata il %(updated_at)s"
+msgstr "%(get_kind_display)s · updated on %(updated_at)s"
+
+#, python-format
+msgid "da %(updated_by)s"
+msgstr "by %(updated_by)s"
+
+#, python-format
+msgid "%(n_revisions)s versioni precedenti"
+msgstr "%(n_revisions)s previous versions"
+
+msgid "Apri il collegamento ↗"
+msgstr "Open the link ↗"
+
+msgid "PDF consultabile offline"
+msgstr "PDF for offline reading"
+
+msgid ", con le voci contenute"
+msgstr ", with the contained entries"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Questa voce è vuota."
+msgstr "This entry is empty."
+
+msgid "Scrivi il contenuto"
+msgstr "Write the content"
+
+msgid "Contenuto"
+msgstr "Content"
+
+msgid "＋ Aggiungi qui"
+msgstr "＋ Add here"
+
+msgid "Vuota."
+msgstr "Empty."
+
+msgid "Creata"
+msgstr "Created"
+
+msgid "Elimina…"
+msgstr "Delete…"
+
+#, python-format
+msgid ""
+"Eliminare solo questa voce? Le %(n_descendants)s voci contenute saliranno di"
+" un livello."
+msgstr ""
+"Delete only this entry? The %(n_descendants)s contained entries will move up"
+" one level."
+
+msgid "Solo questa voce"
+msgstr "Only this entry"
+
+msgid "Le voci contenute salgono di un livello."
+msgstr "Contained entries move up one level."
+
+#, python-format
+msgid ""
+"Eliminare «%(title)s» e TUTTE le %(n_descendants)s voci contenute (figlie, "
+"nipoti…)? Restano registrate nella cronologia ma non si possono ripristinare"
+" da qui."
+msgstr ""
+"Delete «%(title)s» and ALL %(n_descendants)s contained entries (children, "
+"grandchildren…)? They stay recorded in the history but cannot be restored "
+"from here."
+
+#, python-format
+msgid "Questa voce e tutte le %(n_descendants)s contenute"
+msgstr "This entry and all %(n_descendants)s contained"
+
+msgid "Figlie, nipoti e così via, con le loro immagini."
+msgstr "Children, grandchildren and so on, with their images."
+
+msgid "Eliminare questa voce?"
+msgstr "Delete this entry?"
+
+msgid "Elimina voce"
+msgstr "Delete entry"
+
+msgid "Nuova voce"
+msgstr "New entry"
+
+msgid "Scrivi"
+msgstr "Write"
+
+msgid "Anteprima"
+msgstr "Preview"
+
+#, python-format
+msgid "Versioni · %(title)s"
+msgstr "Versions · %(title)s"
+
+msgid "Versioni precedenti"
+msgstr "Previous versions"
+
+#, python-format
+msgid "Versione del %(edited_at)s"
+msgstr "Version of %(edited_at)s"
+
+msgid ""
+"Ripristinare questa versione? Quella attuale resta tra le versioni "
+"precedenti."
+msgstr ""
+"Restore this version? The current one stays among the previous versions."
+
+msgid "Ripristina"
+msgstr "Restore"
+
+msgid "Scegli una versione a destra per vederla."
+msgstr "Choose a version on the right to view it."
+
+msgid "Versioni"
+msgstr "Versions"
+
+msgid "Nessuna."
+msgstr "None."
+
+msgid "Importa nella base di conoscenza"
+msgstr "Import into the knowledge base"
+
+msgid "Importa un documento"
+msgstr "Import a document"
+
+msgid ""
+"Se il documento inizia con un indice di collegamenti, ogni voce dell'indice "
+"diventa una procedura con il suo testo; altrimenti i titoli diventano "
+"sezioni e procedure. Elenchi, immagini e collegamenti vengono mantenuti."
+msgstr ""
+"If the document starts with a table of contents of links, each entry becomes"
+" a procedure with its text; otherwise headings become sections and "
+"procedures. Lists, images and links are kept."
+
+msgid "Documento Word (.docx)"
+msgstr "Word document (.docx)"
+
+msgid "Come lo scarico da Google Drive?"
+msgstr "How do I download it from Google Drive?"
+
+msgid "Apri il documento in Google Documenti."
+msgstr "Open the document in Google Docs."
+
+msgid "File → Scarica → Microsoft Word (.docx)"
+msgstr "File → Download → Microsoft Word (.docx)"
+
+msgid "Carica qui il file scaricato."
+msgstr "Upload the downloaded file here."
+
+msgid ""
+"Se il documento ha dei «sottodocumenti» separati, scarica e importa anche "
+"quelli: puoi metterli sotto la stessa sezione."
+msgstr ""
+"If the document has separate «sub-documents», download and import those too:"
+" you can put them under the same section."
+
+#, python-format
+msgid "Anteprima: %(n)s voci"
+msgstr "Preview: %(n)s entries"
+
+#, python-format
+msgid "%(n_images)s immagini"
+msgstr "%(n_images)s images"
+
+msgid "Trovato un indice con"
+msgstr "Found a table of contents with"
+
+msgid "collegamenti:"
+msgstr "links:"
+
+msgid "abbinati alla loro procedura."
+msgstr "matched to their procedure."
+
+msgid "Come dividere il documento"
+msgstr "How to split the document"
+
+msgid "Ogni procedura inizia da un titolo di livello"
+msgstr "Each procedure starts from a heading of level"
+
+#, python-format
+msgid "Titolo %(l)s"
+msgstr "Heading %(l)s"
+
+msgid ""
+"I titoli di livello superiore diventano sezioni; quelli inferiori restano "
+"dentro il testo."
+msgstr ""
+"Higher-level headings become sections; lower ones stay inside the text."
+
+msgid ""
+"I paragrafi che contengono solo un collegamento diventano voci "
+"«Collegamento»"
+msgstr "Paragraphs containing only a link become «Link» entries"
+
+msgid "Nome della sezione che conterrà tutto"
+msgstr "Name of the section that will contain everything"
+
+msgid "Mettila sotto"
+msgstr "Put it under"
+
+msgid "— in cima —"
+msgstr "— at the top —"
+
+#, python-format
+msgid ""
+"Procedure standard, note tecniche e collegamenti utili dell'ufficio · "
+"%(v_count)s voci"
+msgstr ""
+"Standard procedures, technical notes and useful links of the office · "
+"%(v_count)s entries"
+
+msgid "Importa documento"
+msgstr "Import document"
+
+msgid "PDF completo"
+msgstr "Full PDF"
+
+msgid "＋ Nuova voce"
+msgstr "＋ New entry"
+
+msgid "Cerca in procedure, note e collegamenti…"
+msgstr "Search procedures, notes and links…"
+
+msgid "Tutte le etichette"
+msgstr "All tags"
+
+msgid "Azzera"
+msgstr "Reset"
+
+#, python-brace-format
+msgid ""
+"Eliminare {n} voci? Le voci contenute che non hai selezionato salgono di "
+"livello."
+msgstr ""
+"Delete {n} entries? Contained entries you did not select move up one level."
+
+msgid "Risultati"
+msgstr "Results"
+
+msgid "Seleziona tutti"
+msgstr "Select all"
+
+#, python-format
+msgid "Seleziona %(title)s"
+msgstr "Select %(title)s"
+
+#, python-format
+msgid "in %(title)s"
+msgstr "in %(title)s"
+
+msgid "Apri ↗"
+msgstr "Open ↗"
+
+msgid "Nessun risultato."
+msgstr "No results."
+
+msgid "Indice"
+msgstr "Contents"
+
+msgid "Seleziona tutte"
+msgstr "Select all"
+
+msgid ""
+"La base di conoscenza è vuota. Crea la prima procedura, oppure importa il "
+"vostro documento da Google Drive."
+msgstr ""
+"The knowledge base is empty. Create the first procedure, or import your "
+"document from Google Drive."
+
+msgid "Aggiornate di recente"
+msgstr "Recently updated"
+
+#, python-format
+msgid "%(get_recurrence_display)s · prossima il %(next_due)s"
+msgstr "%(get_recurrence_display)s · next on %(next_due)s"
+
+msgid "· disattivata"
+msgstr "· disabled"
+
+msgid "Registra un'esecuzione"
+msgstr "Record a run"
+
+msgid "Controlli"
+msgstr "Checks"
+
+msgid "Se ci sono anomalie, annotale anche nel registro delle modifiche"
+msgstr "If there are issues, also note them in the change log"
+
+msgid "Registra esecuzione"
+msgstr "Record run"
+
+#, python-format
+msgid "%(duration_minutes)s min"
+msgstr "%(duration_minutes)s min"
+
+msgid "Mai eseguita."
+msgstr "Never run."
+
+msgid "Frequenza"
+msgstr "Frequency"
+
+msgid "Avviso"
+msgstr "Reminder"
+
+#, python-format
+msgid "%(notice_days)s gg prima"
+msgstr "%(notice_days)s days before"
+
+msgid "Rimandare al periodo successivo senza eseguirla?"
+msgstr "Postpone to the next period without running it?"
+
+msgid "Saltare questa scadenza?"
+msgstr "Skip this due date?"
+
+msgid "Motivo (resta nello storico)"
+msgstr "Reason (kept in the history)"
+
+msgid "Rimanda al periodo successivo"
+msgstr "Postpone to the next period"
+
+msgid "Modifica manutenzione"
+msgstr "Edit maintenance"
+
+msgid "Nuova manutenzione"
+msgstr "New maintenance"
+
+msgid ""
+"Controlli periodici con checklist: ogni esecuzione viene registrata con il "
+"suo esito."
+msgstr ""
+"Periodic checks with a checklist: every run is recorded with its outcome."
+
+msgid "＋ Nuova manutenzione"
+msgstr "＋ New maintenance"
+
+msgid "Attive"
+msgstr "Active"
+
+msgid "Disattivate"
+msgstr "Disabled"
+
+msgid "Tutte"
+msgstr "All"
+
+msgid "Ultima esecuzione"
+msgstr "Last run"
+
+msgid "Prossima"
+msgstr "Next"
+
+msgid "Nessuna manutenzione"
+msgstr "No maintenance"
+
+msgid ""
+"Esempi: prova di ripristino dei backup ogni mese, aggiornamento firmware "
+"degli switch ogni 3 mesi, verifica UPS e temperatura del CED, revisione "
+"degli account inattivi."
+msgstr ""
+"Examples: monthly backup restore test, switch firmware update every 3 "
+"months, UPS and server room temperature check, review of inactive accounts."
+
+msgid "in programma"
+msgstr "scheduled"
+
+msgid "svolta"
+msgstr "held"
+
+msgid "Verbale PDF"
+msgstr "PDF minutes"
+
+msgid "Riapri"
+msgstr "Reopen"
+
+msgid "Cosa si è detto, cosa si è deciso…"
+msgstr "What was said, what was decided…"
+
+#, python-format
+msgid "· entro %(due_date)s"
+msgstr "· by %(due_date)s"
+
+msgid "Aggiungi un punto"
+msgstr "Add an item"
+
+msgid "Nuovo punto all'ordine del giorno"
+msgstr "New agenda item"
+
+msgid "Altre note del verbale"
+msgstr "Other notes of the minutes"
+
+msgid "Salva verbale"
+msgstr "Save minutes"
+
+msgid "Altre note"
+msgstr "Other notes"
+
+msgid "Nuova attività"
+msgstr "New task"
+
+msgid "Per il punto"
+msgstr "For item"
+
+msgid "Serve solo per i punti che non sono già un progetto."
+msgstr "Only needed for items that are not already a project."
+
+msgid "Crea attività"
+msgstr "Create task"
+
+msgid "Manda il verbale in PDF ai partecipanti"
+msgstr "Send the PDF minutes to the participants"
+
+msgid ""
+"Chiudere la riunione? Il verbale viene salvato e le note dei punti legati a "
+"un progetto finiscono nel suo diario come decisioni."
+msgstr ""
+"Close the meeting? The minutes are saved and notes on items linked to a "
+"project go into its log as decisions."
+
+msgid "Salva e chiudi la riunione"
+msgstr "Save and close the meeting"
+
+msgid "Eliminare la riunione? Le attività create restano."
+msgstr "Delete the meeting? The tasks created are kept."
+
+msgid "Elimina riunione"
+msgstr "Delete meeting"
+
+msgid "Nuova riunione"
+msgstr "New meeting"
+
+msgid "L'ordine del giorno è già proposto in base allo stato dei progetti"
+msgstr "The agenda is already proposed from the status of the projects"
+
+#, python-format
+msgid "e a cosa è cambiato dalla riunione del %(starts_at)s"
+msgstr "and what has changed since the meeting of %(starts_at)s"
+
+msgid ": togli quello che non serve."
+msgstr ": remove what is not needed."
+
+msgid "Ordine del giorno"
+msgstr "Agenda"
+
+msgid "Nessun progetto in ritardo, in scadenza o in attesa."
+msgstr "No projects overdue, due soon or on hold."
+
+msgid "Altri punti (uno per riga)"
+msgstr "Other items (one per line)"
+
+msgid "Es. ferie di dicembre&#10;Acquisti di fine anno"
+msgstr "E.g. December holidays&#10;Year-end purchases"
+
+msgid "Crea riunione"
+msgstr "Create meeting"
+
+msgid ""
+"Ordine del giorno preparato dai progetti, verbale e decisioni che finiscono "
+"nel diario."
+msgstr ""
+"Agenda prepared from the projects, minutes and decisions that go into the "
+"log."
+
+msgid "＋ Nuova riunione"
+msgstr "＋ New meeting"
+
+#, python-format
+msgid "%(v_count)s punti"
+msgstr "%(v_count)s items"
+
+msgid "Nessuna riunione in programma."
+msgstr "No meetings scheduled."
+
+msgid "Svolte"
+msgstr "Held"
+
+msgid "Tutto ciò che è assegnato a te, ordinato per scadenza."
+msgstr "Everything assigned to you, sorted by due date."
+
+msgid "Aperte"
+msgstr "Open"
+
+msgid "Anche completate"
+msgstr "Include completed"
+
+msgid "Niente da fare"
+msgstr "Nothing to do"
+
+msgid "Non hai attività aperte assegnate."
+msgstr "You have no open tasks assigned."
+
+msgid "Uffici e Comuni"
+msgstr "Offices and municipalities"
+
+msgid "attivo"
+msgstr "active"
+
+msgid "Destinatari del report mensile (facoltativo)"
+msgstr "Monthly report recipients (optional)"
+
+#, python-format
+msgid "%(n_users)s persone · %(n_projects)s progetti"
+msgstr "%(n_users)s people · %(n_projects)s projects"
+
+msgid "Nuovo ufficio"
+msgstr "New office"
+
+msgid "Es. Ufficio Tecnico, Segreteria generale"
+msgstr "E.g. Technical Office, General Secretariat"
+
+msgid "Aggiungi ufficio"
+msgstr "Add office"
+
+msgid ""
+"Ogni ufficio ha i suoi progetti, contratti, procedure, modifiche, riunioni, "
+"modelli e manutenzioni. Fornitori, Comuni e utenti sono condivisi. Chi "
+"lavora in più uffici li cambia dal menu a sinistra."
+msgstr ""
+"Each office has its own projects, contracts, procedures, changes, meetings, "
+"templates and maintenance. Suppliers, municipalities and users are shared. "
+"People working in several offices switch from the left menu."
+
+msgid "Comuni ed enti"
+msgstr "Municipalities and organisations"
+
+msgid "Aggiungi Comuni o enti (uno per riga)"
+msgstr "Add municipalities or organisations (one per line)"
+
+msgid "Unione&#10;Comune di …&#10;Comune di …"
+msgstr "Union&#10;Municipality of …&#10;Municipality of …"
+
+msgid "Aggiungi"
+msgstr "Add"
+
+msgid ""
+"Si possono assegnare a progetti, contratti, modifiche e manutenzioni, per "
+"filtrare e ripartire ore e attività per Comune."
+msgstr ""
+"They can be assigned to projects, contracts, changes and maintenance, to "
+"filter and split hours and tasks by municipality."
+
+msgctxt "voci"
+msgid "selezionate"
+msgstr "selected"
+
+msgid "selezionati"
+msgstr "selected"
+
+msgid "Deseleziona"
+msgstr "Deselect"
+
+msgid "Elimina selezionati"
+msgstr "Delete selected"
+
+msgid "Cerca progetto o attività…"
+msgstr "Search project or task…"
+
+msgid "Nessuna dipendenza: può partire subito."
+msgstr "No dependencies: it can start right away."
+
+msgid "In attesa di altri progetti o attività"
+msgstr "Waiting for other projects or tasks"
+
+#, python-format
+msgid "· %(body)s parole"
+msgstr "· %(body)s words"
+
+#, python-format
+msgid "· %(images)s immag."
+msgstr "· %(images)s img."
+
+#, python-format
+msgid "Seleziona %(title)s e il suo contenuto"
+msgstr "Select %(title)s and its content"
+
+msgid "Apri il collegamento"
+msgstr "Open the link"
+
+msgid "Licenza"
+msgstr "Licence"
+
+#, python-format
+msgid "%(used)s installazioni su %(total)s"
+msgstr "%(used)s of %(total)s installations"
+
+#, python-format
+msgid "%(n)s installazione"
+msgid_plural "%(n)s installazioni"
+msgstr[0] "%(n)s installation"
+msgstr[1] "%(n)s installations"
+
+#, python-format
+msgid "Ci sono %(over)s installazioni in più delle licenze acquistate."
+msgstr "There are %(over)s more installations than licences purchased."
+
+#, python-format
+msgid "%(n)s installazione coperta"
+msgid_plural "%(n)s installazioni coperte"
+msgstr[0] "%(n)s installation covered"
+msgstr[1] "%(n)s installations covered"
+
+#, python-format
+msgid "%(used)s in uso"
+msgstr "%(used)s in use"
+
+msgid "Mostra"
+msgstr "Show"
+
+msgid "Eliminare questa product key?"
+msgstr "Delete this product key?"
+
+msgid "Elimina"
+msgstr "Delete"
+
+msgid "Nessuna product key salvata."
+msgstr "No product keys saved."
+
+msgid "＋ Aggiungi una product key"
+msgstr "＋ Add a product key"
+
+msgid ""
+"La chiave viene salvata cifrata. Si vede solo con «Mostra», riservato a "
+"responsabili e super admin, e ogni visualizzazione resta nello storico."
+msgstr ""
+"The key is stored encrypted. It can only be seen with «Show», reserved to "
+"managers and super admins, and every view is kept in the history."
+
+msgid "Salva la chiave"
+msgstr "Save the key"
+
+msgid "Le chiavi complete sono visibili solo a responsabili e super admin."
+msgstr "Full keys are visible to managers and super admins only."
+
+msgid "Installazioni e assegnazioni"
+msgstr "Installations and assignments"
+
+msgid "Liberare questa installazione?"
+msgstr "Free this installation?"
+
+msgid "Libera"
+msgstr "Free"
+
+msgid "Nessuna installazione registrata."
+msgstr "No installations recorded."
+
+msgid "＋ Registra un'installazione"
+msgstr "＋ Record an installation"
+
+msgid ""
+"Basta una delle tre: la persona, l'apparato dell'inventario o una postazione"
+" scritta a mano."
+msgstr ""
+"One of the three is enough: the person, the inventory device or a "
+"workstation typed by hand."
+
+msgid "Registra"
+msgstr "Record"
+
+msgid "Generale"
+msgstr "General"
+
+msgid "Posta, promemoria e report"
+msgstr "Mail, reminders and reports"
+
+msgid "LDAP / Active Directory"
+msgstr "LDAP / Active Directory"
+
+msgid "Utenti e ruoli"
+msgstr "Users and roles"
+
+msgid "Profilo"
+msgstr "Profile"
+
+msgid "Profilo, aspetto e notifiche"
+msgstr "Profile, appearance and notifications"
+
+msgid "Aspetto"
+msgstr "Appearance"
+
+msgid ""
+"La scelta vale solo per te e resta salvata nel tuo profilo, su qualsiasi "
+"computer. Puoi cambiarla in ogni momento anche dai pulsanti"
+msgstr ""
+"The choice applies only to you and stays saved in your profile, on any "
+"computer. You can also change it at any time from the buttons"
+
+msgid "Chiaro / Scuro / Auto"
+msgstr "Light / Dark / Auto"
+
+msgid "in fondo al menu laterale."
+msgstr "at the bottom of the side menu."
+
+msgid "Dati personali"
+msgstr "Personal details"
+
+msgid "Notifiche via mail"
+msgstr "Email notifications"
+
+msgid ""
+"Ricevi una mail quando ti viene assegnata un'attività o un progetto, e ogni "
+"mattina un riepilogo di ciò che è in ritardo o scade a breve (solo se c'è "
+"qualcosa)."
+msgstr ""
+"Receive an email when a task or project is assigned to you, and every "
+"morning a summary of what is overdue or due soon (only if there is "
+"something)."
+
+msgid "Doppia autenticazione"
+msgstr "Two-factor authentication"
+
+msgid "non attiva"
+msgstr "not active"
+
+msgid "Gestisci"
+msgstr "Manage"
+
+msgctxt "verbo"
+msgid "Attiva"
+msgstr "Turn on"
+
+msgid "Cambia password"
+msgstr "Change password"
+
+msgid ""
+"Oltre alla password, all'accesso serve un codice di 6 cifre generato da "
+"un'app sul telefono."
+msgstr ""
+"Besides the password, signing in requires a 6-digit code generated by an app"
+" on your phone."
+
+msgid ""
+"Accedi con le credenziali di Active Directory: la doppia autenticazione, se "
+"c'è, la gestisce il dominio."
+msgstr ""
+"You sign in with Active Directory credentials: two-factor authentication, if"
+" any, is handled by the domain."
+
+msgid ""
+"Salva questi codici di recupero adesso: non li vedrai più. Ognuno vale una "
+"volta sola e serve se perdi o cambi il telefono."
+msgstr ""
+"Save these recovery codes now: you will not see them again. Each one works "
+"only once and is for when you lose or change your phone."
+
+msgid "Li ho salvati"
+msgstr "I have saved them"
+
+#, python-format
+msgid "Ti resta %(n)s codice di recupero."
+msgid_plural "Ti restano %(n)s codici di recupero."
+msgstr[0] "You have %(n)s recovery code left."
+msgstr[1] "You have %(n)s recovery codes left."
+
+msgid ""
+"Per disattivarla o rigenerare i codici di recupero servono la password e un "
+"codice dell'app (o di recupero)."
+msgstr ""
+"To turn it off or regenerate the recovery codes you need your password and a"
+" code from the app (or a recovery code)."
+
+msgid "Disattiva"
+msgstr "Turn off"
+
+msgid "Nuovi codici di recupero"
+msgstr "New recovery codes"
+
+msgid ""
+"Installa sul telefono un'app di autenticazione: Microsoft Authenticator, "
+"Google Authenticator, FreeOTP, Aegis o Bitwarden vanno tutte bene."
+msgstr ""
+"Install an authenticator app on your phone: Microsoft Authenticator, Google "
+"Authenticator, FreeOTP, Aegis or Bitwarden all work."
+
+msgid "Nell'app scegli «Aggiungi account» e inquadra questo codice QR:"
+msgstr "In the app choose «Add account» and scan this QR code:"
+
+msgid "Se non riesci a inquadrarlo, inserisci a mano questa chiave:"
+msgstr "If you cannot scan it, enter this key by hand:"
+
+msgid "Scrivi qui il codice di 6 cifre che compare nell'app:"
+msgstr "Type here the 6-digit code shown in the app:"
+
+msgid "Attiva la doppia autenticazione"
+msgstr "Turn on two-factor authentication"
+
+msgid "sola lettura"
+msgstr "read only"
+
+msgid "Timeline"
+msgstr "Timeline"
+
+msgid "Scarica il registro certificato in PDF"
+msgstr "Download the certified record as PDF"
+
+msgid "Esporta PDF"
+msgstr "Export PDF"
+
+msgid "In attesa di:"
+msgstr "Waiting for:"
+
+msgid "Passerà a «Da avviare» da solo quando saranno completati."
+msgstr "It will switch to «To start» by itself when they are completed."
+
+#, python-format
+msgid "%(tasks_open)s aperte"
+msgstr "%(tasks_open)s open"
+
+msgid "⏳ dopo:"
+msgstr "⏳ after:"
+
+msgid "Ore registrate"
+msgstr "Hours recorded"
+
+msgid "Nessuna attività aperta. Aggiungi la prima qui sopra."
+msgstr "No open tasks. Add the first one above."
+
+#, python-format
+msgid "%(n)s completata"
+msgid_plural "%(n)s completate"
+msgstr[0] "%(n)s completed"
+msgstr[1] "%(n)s completed"
+
+#, python-format
+msgid "Timeline completa (%(n_events)s eventi) →"
+msgstr "Full timeline (%(n_events)s events) →"
+
+msgid "Aggiungi al diario"
+msgstr "Add to log"
+
+msgid ""
+"Il diario è vuoto. Annota qui aggiornamenti, decisioni e problemi man mano "
+"che il progetto avanza."
+msgstr ""
+"The log is empty. Note updates, decisions and problems here as the project "
+"moves forward."
+
+msgid "Si ripete"
+msgstr "Repeats"
+
+msgid "Coinvolti"
+msgstr "Involved"
+
+msgid "Dopo"
+msgstr "After"
+
+#, python-format
+msgid "attività di %(title)s"
+msgstr "tasks of %(title)s"
+
+msgid "Aperto"
+msgstr "Open"
+
+msgid "Prima di"
+msgstr "Before"
+
+msgid "Nessuna modifica collegata."
+msgstr "No linked changes."
+
+msgid "Eliminare il documento?"
+msgstr "Delete the document?"
+
+msgid "Carica documento"
+msgstr "Upload document"
+
+msgid "Salva come modello"
+msgstr "Save as template"
+
+msgid ""
+"Eliminare definitivamente il progetto con attività, diario e documenti?"
+msgstr "Permanently delete the project with its tasks, log and documents?"
+
+msgid "Elimina progetto"
+msgstr "Delete project"
+
+msgid "Modifica progetto"
+msgstr "Edit project"
+
+msgid "oppure parti da un modello:"
+msgstr "or start from a template:"
+
+msgid "Scegli…"
+msgstr "Choose…"
+
+msgid ""
+"Responsabile e scadenza si possono lasciare vuoti per i progetti ancora da "
+"pianificare. Se il progetto dipende da altri non ancora completati, resta "
+"«In attesa» e passa a «Da avviare» da solo quando si sbloccano, con una mail"
+" al responsabile."
+msgstr ""
+"Owner and due date can be left empty for projects still to be planned. If "
+"the project depends on others not yet completed, it stays «On hold» and "
+"switches to «To start» by itself when they are unblocked, with an email to "
+"the owner."
+
+msgid "Salva modifiche"
+msgstr "Save changes"
+
+msgid "Crea progetto"
+msgstr "Create project"
+
+msgid "Elenco"
+msgstr "List"
+
+msgid "Bacheca"
+msgstr "Board"
+
+msgid "Cerca per titolo, codice, area…"
+msgstr "Search by title, code, area…"
+
+msgid "Aperti"
+msgstr "Open"
+
+msgid "Tutti i responsabili"
+msgstr "All owners"
+
+msgid "Che mi riguardano"
+msgstr "Involving me"
+
+msgid "Senza responsabile"
+msgstr "Without owner"
+
+msgid "Tutte le aree"
+msgstr "All areas"
+
+#, python-brace-format
+msgid ""
+"Eliminare {n} progetti con attività, diario, commenti, ore e allegati? La "
+"timeline resta registrata."
+msgstr ""
+"Delete {n} projects with tasks, log, comments, hours and attachments? The "
+"timeline stays recorded."
+
+msgid "Aggiornato"
+msgstr "Updated"
+
+msgid "Nessun progetto trovato"
+msgstr "No projects found"
+
+msgid ""
+"Prova a cambiare i filtri, oppure crea un progetto o importa il vostro file "
+"Excel."
+msgstr ""
+"Try changing the filters, or create a project or import your Excel file."
+
+msgid ""
+"Trascina una scheda in un'altra colonna per cambiarne lo stato. I completati"
+" restano visibili per 30 giorni."
+msgstr ""
+"Drag a card to another column to change its status. Completed ones stay "
+"visible for 30 days."
+
+msgid "Non è stato possibile cambiare lo stato."
+msgstr "The status could not be changed."
+
+#, python-format
+msgid "Report · %(label)s"
+msgstr "Report · %(label)s"
+
+msgid ""
+"Riepilogo di cosa è stato fatto nel mese, in PDF da archiviare o inviare."
+msgstr "Summary of what was done in the month, as a PDF to file or send."
+
+msgid "Scarica PDF"
+msgstr "Download PDF"
+
+msgid "Attività completate"
+msgstr "Tasks completed"
+
+msgid "Completati nel mese"
+msgstr "Completed this month"
+
+#, python-format
+msgid "%(late_days)s gg di ritardo"
+msgstr "%(late_days)s days late"
+
+msgid "in tempo"
+msgstr "on time"
+
+msgid "Invia il report"
+msgstr "Send the report"
+
+msgid "Destinatari"
+msgstr "Recipients"
+
+msgid "indirizzo@ente.it"
+msgstr "address@example.org"
+
+#, python-format
+msgid "Invia %(label)s"
+msgstr "Send %(label)s"
+
+msgid ""
+"Invio automatico attivo: il primo del mese parte il report del mese "
+"precedente."
+msgstr ""
+"Automatic sending is on: the report for the previous month goes out on the "
+"first of the month."
+
+msgid "L'invio automatico si attiva in Impostazioni → Posta e promemoria."
+msgstr "Automatic sending is enabled in Settings → Mail and reminders."
+
+msgid "Inviati in automatico"
+msgstr "Sent automatically"
+
+#, python-format
+msgid "%(n)s risultato per «%(q)s»"
+msgid_plural "%(n)s risultati per «%(q)s»"
+msgstr[0] "%(n)s result for «%(q)s»"
+msgstr[1] "%(n)s results for «%(q)s»"
+
+msgid "Cerca in progetti, attività, diario, procedure, contratti, fornitori…"
+msgstr "Search projects, tasks, log, procedures, contracts, suppliers…"
+
+msgid "Scrivi almeno due lettere."
+msgstr "Type at least two letters."
+
+msgid "Nessun risultato"
+msgstr "No results"
+
+msgid "Prova con meno parole o con una parola diversa."
+msgstr "Try fewer words or a different word."
+
+msgid "Una password è già salvata (cifrata)."
+msgstr "A password is already saved (encrypted)."
+
+msgid ""
+"Funziona con qualsiasi server SMTP: Zimbra, Exchange, Microsoft 365, Gmail o"
+" un relay interno. Lascia utente e password vuoti se il server accetta "
+"l'invio senza autenticazione dalla rete interna."
+msgstr ""
+"Works with any SMTP server: Zimbra, Exchange, Microsoft 365, Gmail or an "
+"internal relay. Leave user and password empty if the server accepts sending "
+"without authentication from the internal network."
+
+msgid "Manda una prova a"
+msgstr "Send a test to"
+
+msgid "Invia mail di prova"
+msgstr "Send test email"
+
+msgid ""
+"La libreria python-ldap non è installata in questo ambiente: l'accesso LDAP "
+"non funzionerà finché non viene aggiunta."
+msgstr ""
+"The python-ldap library is not installed in this environment: LDAP sign-in "
+"will not work until it is added."
+
+msgid ""
+"Con LDAP attivo si entra con le credenziali di dominio. Gli utenti locali "
+"(come l'amministratore creato all'installazione) continuano a funzionare "
+"comunque, così non si resta mai chiusi fuori."
+msgstr ""
+"With LDAP on, people sign in with their domain credentials. Local users "
+"(such as the administrator created at installation) keep working anyway, so "
+"you are never locked out."
+
+msgid "Utenti"
+msgstr "Users"
+
+msgid "Gruppi (facoltativo)"
+msgstr "Groups (optional)"
+
+msgid "Ruoli dai gruppi (facoltativo)"
+msgstr "Roles from groups (optional)"
+
+msgid ""
+"A ogni accesso il ruolo dell'utente viene impostato in base al gruppo AD di "
+"cui fa parte. Se non è in nessuno di questi gruppi, il ruolo resta quello "
+"assegnato a mano in «Utenti e ruoli»."
+msgstr ""
+"At every sign-in the user's role is set from the AD group they belong to. If"
+" they are in none of these groups, the role stays the one assigned by hand "
+"in «Users and roles»."
+
+msgid "Utente di prova (facoltativo)"
+msgstr "Test user (optional)"
+
+msgid "mario.rossi"
+msgstr "john.smith"
+
+msgid "Sua password (facoltativa)"
+msgstr "Their password (optional)"
+
+msgid "Prova connessione"
+msgstr "Test connection"
+
+msgid "La prova usa i valori del modulo, anche se non sono ancora salvati."
+msgstr "The test uses the values in the form, even if they are not saved yet."
+
+msgid ""
+"Compila i campi e premi «Prova connessione»: viene verificato il "
+"collegamento al server, l'utente di servizio, le OU e, se indichi un utente,"
+" che venga trovato e che la sua password funzioni. Nulla viene salvato "
+"finché non premi «Salva»."
+msgstr ""
+"Fill in the fields and press «Test connection»: it checks the connection to "
+"the server, the service account, the OUs and, if you enter a user, that they"
+" are found and that their password works. Nothing is saved until you press "
+"«Save»."
+
+#, python-format
+msgid "Ultimi %(n)s mesi"
+msgstr "Last %(n)s months"
+
+msgid "6 mesi"
+msgstr "6 months"
+
+msgid "12 mesi"
+msgstr "12 months"
+
+msgid "24 mesi"
+msgstr "24 months"
+
+msgid "Mostra i dati"
+msgstr "Show the data"
+
+msgid "Nessun dato"
+msgstr "No data"
+
+msgid "Non più attivo"
+msgstr "No longer active"
+
+msgid "＋ Contratto"
+msgstr "＋ Contract"
+
+msgid "Assistenza"
+msgstr "Support"
+
+msgid "Portale / ticket"
+msgstr "Portal / tickets"
+
+msgid "Nessun dato di assistenza."
+msgstr "No support details."
+
+msgid "Recapiti"
+msgstr "Contacts"
+
+msgid "Sito"
+msgstr "Website"
+
+msgid "P. IVA"
+msgstr "VAT no."
+
+msgid "Nessun referente."
+msgstr "No contacts."
+
+msgid "Modifica fornitore"
+msgstr "Edit supplier"
+
+msgid "Nuovo fornitore"
+msgstr "New supplier"
+
+msgid "Salva per avere altre righe libere."
+msgstr "Save to get more empty rows."
+
+msgid "Rubrica fornitori"
+msgstr "Supplier directory"
+
+msgid "Contatti, assistenza e contratti di ogni fornitore."
+msgstr "Contacts, support and contracts of each supplier."
+
+msgid "＋ Nuovo fornitore"
+msgstr "＋ New supplier"
+
+msgid "Cerca fornitore, referente, codice cliente…"
+msgstr "Search supplier, contact, customer code…"
+
+msgid "Tutte le categorie"
+msgstr "All categories"
+
+msgid "Anche non attivi"
+msgstr "Include inactive"
+
+#, python-format
+msgid "☎ Assistenza %(support_phone)s"
+msgstr "☎ Support %(support_phone)s"
+
+#, python-format
+msgid "Codice cliente %(customer_code)s"
+msgstr "Customer code %(customer_code)s"
+
+#, python-format
+msgid "%(n)s contratto attivo"
+msgid_plural "%(n)s contratti attivi"
+msgstr[0] "%(n)s active contract"
+msgstr[1] "%(n)s active contracts"
+
+msgid "· non attivo"
+msgstr "· inactive"
+
+msgid "Nessun fornitore"
+msgstr "No suppliers"
+
+msgid ""
+"Aggiungi i fornitori con i loro contatti di assistenza. Se hai già contratti"
+" con il fornitore scritto a mano, puoi creare la rubrica da lì."
+msgstr ""
+"Add suppliers with their support contacts. If you already have contracts "
+"with the supplier typed by hand, you can build the directory from there."
+
+msgid "Crea i fornitori dai contratti esistenti"
+msgstr "Create suppliers from existing contracts"
+
+msgid "✓ Segna come fatta"
+msgstr "✓ Mark as done"
+
+msgid "Eliminare il commento?"
+msgstr "Delete the comment?"
+
+msgid ""
+"Nessun commento. Scrivi qui domande, aggiornamenti o passaggi di consegne."
+msgstr "No comments. Write questions, updates or handovers here."
+
+msgid ""
+"Chi menzioni con @ riceve una mail; anche chi è assegnato all'attività viene"
+" avvisato."
+msgstr ""
+"Whoever you mention with @ receives an email; the person assigned to the "
+"task is notified too."
+
+msgid "Commenta"
+msgstr "Comment"
+
+#, python-format
+msgid "/ %(estimated_hours)s h stimate"
+msgstr "/ %(estimated_hours)s h estimated"
+
+msgid "Eliminare?"
+msgstr "Delete?"
+
+msgid "Ancora nessuna ora registrata."
+msgstr "No hours recorded yet."
+
+msgid "Modifica attività"
+msgstr "Edit task"
+
+msgid "Elimina attività"
+msgstr "Delete task"
+
+msgid "Eliminare l'attività?"
+msgstr "Delete the task?"
+
+msgid "Modifica modello"
+msgstr "Edit template"
+
+msgid "Nuovo modello"
+msgstr "New template"
+
+msgid "Modelli"
+msgstr "Templates"
+
+msgid "Usa questo modello"
+msgstr "Use this template"
+
+msgid "Attività del modello"
+msgstr "Template tasks"
+
+msgid "＋ Aggiungi riga"
+msgstr "＋ Add row"
+
+msgid "Scade dopo (gg)"
+msgstr "Due after (days)"
+
+msgid "Inizia dopo l'attività precedente"
+msgstr "Starts after the previous task"
+
+msgid "Dopo la prec."
+msgstr "After prev."
+
+msgid "Elimina riga"
+msgstr "Delete row"
+
+msgid ""
+"«Scade dopo» è contato dalla data di inizio del progetto. «Dopo la prec.» fa"
+" partire l'attività solo quando è completata quella della riga sopra. Le "
+"righe vuote vengono ignorate."
+msgstr ""
+"«Due after» is counted from the project start date. «After prev.» starts the"
+" task only when the one in the row above is completed. Empty rows are "
+"ignored."
+
+msgid "Elimina modello"
+msgstr "Delete template"
+
+msgid "Salva modello"
+msgstr "Save template"
+
+msgid "Eliminare il modello? I progetti già creati restano."
+msgstr "Delete the template? Projects already created are kept."
+
+msgid ""
+"Liste di attività pronte per i lavori che si ripetono: nuova postazione, "
+"migrazione server, rinnovo certificati…"
+msgstr ""
+"Ready-made task lists for recurring jobs: new workstation, server migration,"
+" certificate renewal…"
+
+msgid "＋ Nuovo modello"
+msgstr "＋ New template"
+
+#, python-format
+msgid "%(n)s attività"
+msgstr "%(n)s tasks"
+
+#, python-format
+msgid "%(duration_days)s giorni"
+msgstr "%(duration_days)s days"
+
+msgid "Usa"
+msgstr "Use"
+
+msgid "Nessun modello"
+msgstr "No templates"
+
+msgid ""
+"Crea un modello da zero, oppure apri un progetto ben riuscito e usa «Salva "
+"come modello»."
+msgstr ""
+"Create a template from scratch, or open a successful project and use «Save "
+"as template»."
+
+msgid "Nuovo progetto da modello"
+msgstr "New project from template"
+
+msgid "Attività che verranno create"
+msgstr "Tasks that will be created"
+
+#, python-format
+msgid "dopo %(offset_days)s gg"
+msgstr "after %(offset_days)s days"
+
+msgid "Il modello non ha attività."
+msgstr "The template has no tasks."
+
+#, python-format
+msgid "Timeline · %(title)s"
+msgstr "Timeline · %(title)s"
+
+msgid ""
+"Tutto quello che è successo nel progetto, in ordine cronologico. Gli eventi "
+"non si possono modificare né cancellare."
+msgstr ""
+"Everything that happened in the project, in chronological order. Events "
+"cannot be modified or deleted."
+
+msgid "Esporta PDF certificato"
+msgstr "Export certified PDF"
+
+msgid "Tutto"
+msgstr "Everything"
+
+msgid "Modifiche"
+msgstr "Changes"
+
+msgid "SHA-256 del file"
+msgstr "File SHA-256"
+
+msgid "Nessun evento"
+msgstr "No events"
+
+msgid "La timeline si riempie man mano che il progetto viene modificato."
+msgstr "The timeline fills up as the project is changed."
+
+msgid "Integrità"
+msgstr "Integrity"
+
+msgid "✓ Timeline integra"
+msgstr "✓ Timeline intact"
+
+#, python-format
+msgid ""
+"%(n_events)s eventi concatenati: ognuno contiene l'impronta del precedente, "
+"quindi una modifica fatta direttamente sul database verrebbe scoperta."
+msgstr ""
+"%(n_events)s chained events: each contains the fingerprint of the previous "
+"one, so a change made directly in the database would be detected."
+
+msgid "✕ Timeline alterata"
+msgstr "✕ Timeline altered"
+
+#, python-format
+msgid ""
+"L'evento del %(created_at)s («%(message)s») non corrisponde alla sua "
+"impronta: qualcuno ha modificato i dati fuori dall'applicazione."
+msgstr ""
+"The event of %(created_at)s («%(message)s») does not match its fingerprint: "
+"someone changed the data outside the application."
+
+#, python-format
+msgid "Ultimo anello: %(last_hash)s"
+msgstr "Last link: %(last_hash)s"
+
+msgid "Export precedenti"
+msgstr "Previous exports"
+
+#, python-format
+msgid "Export n. %(pk)s"
+msgstr "Export no. %(pk)s"
+
+msgid "Nessun export."
+msgstr "No exports."
+
+msgid "Verifica un PDF già esportato →"
+msgstr "Verify an already exported PDF →"
+
+msgid "Accesso"
+msgstr "Sign in"
+
+msgid "Locale"
+msgstr "Local"
+
+msgid "Doppia autenticazione attiva"
+msgstr "Two-factor authentication on"
+
+msgid "Accesso alle impostazioni"
+msgstr "Access to settings"
+
+msgid "Super admin"
+msgstr "Super admin"
+
+msgid "Il super admin vede tutto"
+msgstr "The super admin sees everything"
+
+msgid "— nessun accesso"
+msgstr "— no access"
+
+msgid "Gestita dal dominio"
+msgstr "Managed by the domain"
+
+#, python-format
+msgid "Reimposta la password di %(username)s"
+msgstr "Reset the password of %(username)s"
+
+msgid "Reimposta"
+msgstr "Reset"
+
+msgid "Togli la doppia autenticazione (telefono e codici persi)"
+msgstr "Remove two-factor authentication (phone and codes lost)"
+
+msgid ""
+"Togliere la doppia autenticazione a questo utente? Al prossimo accesso "
+"basterà la password."
+msgstr ""
+"Remove two-factor authentication for this user? At the next sign-in the "
+"password will be enough."
+
+msgid "2FA ✕"
+msgstr "2FA ✕"
+
+msgid ""
+"Per gli utenti di dominio il ruolo viene riaggiornato a ogni accesso, se hai"
+" associato i gruppi AD ai ruoli (scheda LDAP)."
+msgstr ""
+"For domain users the role is updated at every sign-in, if you have mapped AD"
+" groups to roles (LDAP tab)."
+
+msgid "Gli utenti di dominio compaiono qui dopo il loro primo accesso."
+msgstr "Domain users appear here after their first sign-in."
+
+msgid "Reimposta la password"
+msgstr "Reset the password"
+
+msgid "Per gli"
+msgstr "For"
+
+msgid "utenti locali"
+msgstr "local users"
+
+msgid ""
+"che hanno dimenticato la password. Gli utenti di Active Directory la "
+"cambiano sul dominio."
+msgstr ""
+"who have forgotten their password. Active Directory users change it on the "
+"domain."
+
+msgid "— scegli un utente locale —"
+msgstr "— choose a local user —"
+
+msgid "(disattivato)"
+msgstr "(disabled)"
+
+msgid "Reimposta password…"
+msgstr "Reset password…"
+
+msgid "Nuovo utente locale"
+msgstr "New local user"
+
+#, python-format
+msgid ""
+"Viene aggiunto all'ufficio in cui stai lavorando (%(name)s); per gli altri "
+"uffici usa la tabella."
+msgstr ""
+"They are added to the office you are working in (%(name)s); for other "
+"offices use the table."
+
+msgid "Crea utente"
+msgstr "Create user"
+
+msgid "Cosa vede ogni ruolo"
+msgstr "What each role sees"
+
+msgid ": tutto, comprese ore di tutti, report e carico di lavoro."
+msgstr ": everything, including everyone's hours, reports and workload."
+
+msgid ""
+": progetti (modifica solo i suoi), attività, calendario, riunioni, base di "
+"conoscenza, registro modifiche; fornitori e contratti in sola lettura."
+msgstr ""
+": projects (edits only their own), tasks, calendar, meetings, knowledge "
+"base, change log; suppliers and contracts read-only."
+
+msgid ": solo licenze e contratti, fornitori e report."
+msgstr ": only licences and contracts, suppliers and reports."
+
+msgid "Reimposta password"
+msgstr "Reset password"
+
+msgid "Chiudi"
+msgstr "Close"
+
+msgid "Nuova password per"
+msgstr "New password for"
+
+msgid "Nuova password"
+msgstr "New password"
+
+msgid "Genera"
+msgstr "Generate"
+
+msgid ""
+"Almeno 8 caratteri, non solo numeri e non troppo simile al nome utente."
+msgstr ""
+"At least 8 characters, not only digits and not too similar to the username."
+
+msgid "Ripeti la password"
+msgstr "Repeat the password"
+
+msgid "Le due password non coincidono."
+msgstr "The two passwords do not match."
+
+msgid ""
+"La vecchia password smette subito di funzionare. Comunica la nuova "
+"all'utente: potrà cambiarla da «Profilo» → «Cambia password»."
+msgstr ""
+"The old password stops working immediately. Give the new one to the user: "
+"they can change it from «Profile» → «Change password»."
+
+msgid ""
+"Controlla che un PDF esportato sia autentico e non sia stato modificato."
+msgstr "Check that an exported PDF is authentic and has not been modified."
+
+msgid "Verifica"
+msgstr "Verify"
+
+msgid "✓ Documento autentico"
+msgstr "✓ Authentic document"
+
+msgid "È esattamente il PDF dell'"
+msgstr "It is exactly the PDF of"
+
+#, python-format
+msgid "export n. %(pk)s"
+msgstr "export no. %(pk)s"
+
+#, python-format
+msgid ""
+"del progetto «%(project_label)s», generato il %(created_at)s da "
+"%(user_label)s."
+msgstr ""
+"of the project «%(project_label)s», generated on %(created_at)s by "
+"%(user_label)s."
+
+msgid "Apri la timeline del progetto →"
+msgstr "Open the project timeline →"
+
+msgid "✕ Nessuna corrispondenza"
+msgstr "✕ No match"
+
+msgid ""
+"Questo file non corrisponde a nessun PDF esportato da qui. È stato "
+"modificato dopo l'esportazione, oppure non proviene da questa applicazione."
+msgstr ""
+"This file does not match any PDF exported from here. It was modified after "
+"export, or it does not come from this application."
+
+#, python-format
+msgid "SHA-256 del file: %(digest)s"
+msgstr "File SHA-256: %(digest)s"
+
+msgid ""
+"Attività aperte di ciascuno, per settimana di scadenza. Più è scura la "
+"casella, più è piena la settimana."
+msgstr ""
+"Open tasks per person, by due week. The darker the cell, the busier the "
+"week."
+
+msgid "Questa sett."
+msgstr "This week"
+
+msgid "Senza data"
+msgstr "No date"
+
+msgid "Ore registrate nelle ultime 4 settimane"
+msgstr "Hours recorded in the last 4 weeks"
+
+msgid "Ore (4 sett.)"
+msgstr "Hours (4 wks)"
+
+#, python-format
+msgid "%(total)s attività · %(projects)s progetti"
+msgstr "%(total)s tasks · %(projects)s projects"
+
+msgid ""
+"Clicca su un numero per vedere le attività. Se nelle attività indichi la "
+"stima delle ore, compare anche il totale stimato della settimana."
+msgstr ""
+"Click a number to see the tasks. If you enter estimated hours on tasks, the "
+"estimated total for the week is shown too."
+
+msgid "Nessuna attività aperta"
+msgstr "No open tasks"
+
+msgid "Attività senza assegnatario"
+msgstr "Unassigned tasks"
+
+msgid "Assegna"
+msgstr "Assign"
+
+msgid "Tutte le attività aperte hanno un assegnatario."
+msgstr "All open tasks have an assignee."
+
+#, python-format
+msgid "Accesso · %(SITE_NAME)s"
+msgstr "Sign in · %(SITE_NAME)s"
+
+msgid "Nome utente o password non corretti."
+msgstr "Incorrect username or password."
+
+msgid "Nome utente"
+msgstr "Username"
+
+msgid "Usa le credenziali di dominio (es. mario.rossi)"
+msgstr "Use your domain credentials (e.g. john.smith)"
+
+msgid "Accedi"
+msgstr "Sign in"
+
+msgid "Codice di verifica"
+msgstr "Verification code"
+
+msgid ""
+"Apri l'app di autenticazione sul telefono e scrivi le 6 cifre che vedi per "
+"Syncora. Se non hai il telefono, usa uno dei codici di recupero."
+msgstr ""
+"Open the authenticator app on your phone and type the 6 digits you see for "
+"Syncora. If you do not have your phone, use one of the recovery codes."
+
+msgid "<span class=\"avatar avatar-{} avatar-empty\" title=\"Non assegnato\">?</span>"
+msgstr "<span class=\"avatar avatar-{} avatar-empty\" title=\"Unassigned\">?</span>"
+
+msgid "<span class=\"due due-none\">nessuna scadenza</span>"
+msgstr "<span class=\"due due-none\">no due date</span>"
+
+#, python-brace-format
+msgid "in ritardo di {days} g"
+msgstr "{days} d late"
+
+msgid "scaduto ieri"
+msgstr "expired yesterday"
+
+#, python-brace-format
+msgid "tra {days} g"
+msgstr "in {days} d"
+
+msgid "Tempo scaduto: inserisci di nuovo nome utente e password."
+msgstr "Time's up: enter your username and password again."
+
+#, python-brace-format
+msgid "Accesso con un codice di recupero (ne restano {n})"
+msgstr "Signed in with a recovery code ({n} left)"
+
+#, python-brace-format
+msgid ""
+"Hai usato un codice di recupero: ne restano {n}. Se hai perso il telefono, "
+"disattiva e riattiva la doppia autenticazione dal profilo."
+msgstr ""
+"You used a recovery code: {n} left. If you lost your phone, turn two-factor "
+"authentication off and on again from your profile."
+
+msgid "Troppi codici sbagliati: ricomincia dall'accesso."
+msgstr "Too many wrong codes: start again from sign-in."
+
+msgid "Codice non valido. Controlla che l'ora del telefono sia giusta."
+msgstr "Invalid code. Check that your phone's clock is correct."
+
+msgid ""
+"Il codice non corrisponde: riprova con quello che vedi adesso nell'app."
+msgstr ""
+"The code does not match: try again with the one you see now in the app."
+
+msgid "Attivata la doppia autenticazione"
+msgstr "Turned on two-factor authentication"
+
+msgid "Password o codice non corretti."
+msgstr "Incorrect password or code."
+
+msgid "Disattivata la doppia autenticazione"
+msgstr "Turned off two-factor authentication"
+
+msgid "Doppia autenticazione disattivata."
+msgstr "Two-factor authentication turned off."
+
+msgid "Rigenerati i codici di recupero"
+msgstr "Regenerated the recovery codes"
+
+#, python-brace-format
+msgid "Tolta la doppia autenticazione a {username}"
+msgstr "Removed two-factor authentication for {username}"
+
+#, python-brace-format
+msgid ""
+"Doppia autenticazione tolta a {username}: al prossimo accesso basterà la "
+"password."
+msgstr ""
+"Two-factor authentication removed for {username}: at the next sign-in the "
+"password will be enough."
+
+#, python-brace-format
+msgid "Progetto creato: «{title}»"
+msgstr "Project created: «{title}»"
+
+msgid "Progetto creato."
+msgstr "Project created."
+
+msgid "Puoi modificare solo i progetti in cui sei coinvolto."
+msgstr "You can only edit projects you are involved in."
+
+msgid "Progetto aggiornato."
+msgstr "Project updated."
+
+msgid "Solo il responsabile o un amministratore può eliminare il progetto."
+msgstr "Only the owner or an administrator can delete the project."
+
+#, python-brace-format
+msgid "Progetto eliminato: «{title}»"
+msgstr "Project deleted: «{title}»"
+
+#, python-brace-format
+msgid "Progetto «{title}» eliminato. La sua timeline resta registrata."
+msgstr "Project «{title}» deleted. Its timeline stays recorded."
+
+#, python-brace-format
+msgid "Progetto eliminato: «{title}» (eliminazione multipla)"
+msgstr "Project deleted: «{title}» (bulk deletion)"
+
+#, python-brace-format
+msgid "Eliminati {deleted} progetti. La loro timeline resta registrata."
+msgstr "Deleted {deleted} projects. Their timeline stays recorded."
+
+#, python-brace-format
+msgid "Progetto «{deleted}» eliminato. La sua timeline resta registrata."
+msgstr "Project «{deleted}» deleted. Its timeline stays recorded."
+
+#, python-brace-format
+msgid ""
+"{n} progetti non eliminati: solo il responsabile o un amministratore può "
+"farlo ({names})."
+msgstr ""
+"{n} projects not deleted: only the owner or an administrator can do it "
+"({names})."
+
+msgid "Nessun progetto selezionato."
+msgstr "No projects selected."
+
+msgid "Puoi cambiare lo stato solo dei progetti in cui sei coinvolto."
+msgstr "You can only change the status of projects you are involved in."
+
+#, python-brace-format
+msgid "Stato: {old_label} → {get_status_display}"
+msgstr "Status: {old_label} → {get_status_display}"
+
+msgid "Puoi aggiungere attività solo ai progetti in cui sei coinvolto."
+msgstr "You can only add tasks to projects you are involved in."
+
+#, python-brace-format
+msgid "Nuova attività «{title}»"
+msgstr "New task «{title}»"
+
+#, python-brace-format
+msgid ", assegnata a {display_name}"
+msgstr ", assigned to {display_name}"
+
+msgid ", scadenza {due_date:%d/%m/%Y}"
+msgstr ", due {due_date:%d/%m/%Y}"
+
+msgid "Attività aggiunta."
+msgstr "Task added."
+
+msgid "Controlla i dati dell'attività."
+msgstr "Check the task details."
+
+#, python-brace-format
+msgid "Attività «{title}» modificata: "
+msgstr "Task «{title}» changed: "
+
+msgid "Attività aggiornata."
+msgstr "Task updated."
+
+#, python-brace-format
+msgid "Completata l'attività «{title}»"
+msgstr "Completed the task «{title}»"
+
+#, python-brace-format
+msgid "Riaperta l'attività «{title}»"
+msgstr "Reopened the task «{title}»"
+
+#, python-brace-format
+msgid "Eliminata l'attività «{title}»"
+msgstr "Deleted the task «{title}»"
+
+msgid "Attività eliminata."
+msgstr "Task deleted."
+
+msgid "Entro 7 giorni"
+msgstr "Within 7 days"
+
+msgid "Più avanti"
+msgstr "Later"
+
+msgid "Senza scadenza"
+msgstr "No due date"
+
+msgid "Completate"
+msgstr "Completed"
+
+#, python-brace-format
+msgid "diario di «{title}»"
+msgstr "log of «{title}»"
+
+#, python-brace-format
+msgid "Diario ({get_kind_display}): {text}"
+msgstr "Log ({get_kind_display}): {text}"
+
+msgid "Aggiunto al diario."
+msgstr "Added to the log."
+
+msgid "Puoi eliminare solo le tue voci."
+msgstr "You can only delete your own entries."
+
+msgid "Eliminata dal diario la voce del {created_at:%d/%m/%Y}: {text}"
+msgstr "Deleted from the log the entry of {created_at:%d/%m/%Y}: {text}"
+
+#, python-brace-format
+msgid "Caricato il documento «{filename}»"
+msgstr "Uploaded the document «{filename}»"
+
+msgid "Documento caricato."
+msgstr "Document uploaded."
+
+msgid "Caricamento non riuscito."
+msgstr "Upload failed."
+
+#, python-brace-format
+msgid "Eliminato il documento «{name}»"
+msgstr "Deleted the document «{name}»"
+
+#, python-brace-format
+msgid "Verificato il PDF dell'export n. {pk}: autentico"
+msgstr "Verified the PDF of export no. {pk}: authentic"
+
+#, python-brace-format
+msgid "Impostazioni modificate: {section}"
+msgstr "Settings changed: {section}"
+
+msgid "Impostazioni salvate."
+msgstr "Settings saved."
+
+msgid "Indica un indirizzo a cui mandare la prova."
+msgstr "Enter an address to send the test to."
+
+#, python-brace-format
+msgid "[{site_name}] Mail di prova"
+msgstr "[{site_name}] Test email"
+
+#, python-brace-format
+msgid "Mail di prova inviata a {to}. Le impostazioni non sono ancora salvate."
+msgstr "Test email sent to {to}. The settings are not saved yet."
+
+#, python-brace-format
+msgid "Invio non riuscito: {e}"
+msgstr "Sending failed: {e}"
+
+#, python-brace-format
+msgid "Non riesco a leggere il file: {e}"
+msgstr "Cannot read the file: {e}"
+
+msgid "Il file non contiene righe."
+msgstr "The file contains no rows."
+
+msgid "Sessione scaduta, ricarica il file."
+msgstr "Session expired, upload the file again."
+
+msgid "Indica quale colonna contiene il titolo del progetto."
+msgstr "Indicate which column contains the project title."
+
+msgid "Gestito da Active Directory"
+msgstr "Managed by Active Directory"
+
+msgid "Preferenze salvate."
+msgstr "Preferences saved."
+
+msgid "Tema non valido"
+msgstr "Invalid theme"
+
+msgid "Garanzie, contratti di assistenza, licenze legate a questo apparato."
+msgstr "Warranties, support contracts, licences tied to this device."
+
+msgid "La garanzia finisce prima dell'acquisto."
+msgstr "The warranty ends before the purchase."
+
+#, python-brace-format
+msgid "Aggiunto all'inventario: «{name}» ({kind})"
+msgstr "Added to the inventory: «{name}» ({kind})"
+
+msgid "Apparato salvato."
+msgstr "Device saved."
+
+msgid "—"
+msgstr "—"
+
+#, python-brace-format
+msgid "Registrata modifica su {system}: {title} ({get_outcome_display})"
+msgstr "Change recorded on {system}: {title} ({get_outcome_display})"
+
+msgid "Modifica registrata."
+msgstr "Change recorded."
+
+msgid "Riceve gli avvisi. Se vuoto, li ricevono gli amministratori."
+msgstr "Receives the reminders. If empty, administrators receive them."
+
+msgid "La scadenza è prima della decorrenza."
+msgstr "The due date is before the start date."
+
+msgid "Il controllo automatico vale solo per certificati e domini."
+msgstr "The automatic check only applies to certificates and domains."
+
+msgid "Indirizzo non valido."
+msgstr "Invalid address."
+
+msgid "Registrato: «{name}», scadenza {end_date:%d/%m/%Y}"
+msgstr "Recorded: «{name}», due {end_date:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Registrato: «{name}», senza scadenza"
+msgstr "Recorded: «{name}», no due date"
+
+msgid "Salvato."
+msgstr "Saved."
+
+#, python-brace-format
+msgid "Controllo automatico: {msg}"
+msgstr "Automatic check: {msg}"
+
+msgid "Controlla la nuova scadenza."
+msgstr "Check the new due date."
+
+msgid "Rinnovato fino al {end_date:%d/%m/%Y}"
+msgstr "Renewed until {end_date:%d/%m/%Y}"
+
+msgid ""
+"Rinnovo di «{name}» (scadenza precedente {end_date:%d/%m/%Y}), nuova "
+"scadenza {end_date2:%d/%m/%Y}"
+msgstr ""
+"Renewal of «{name}» (previous due date {end_date:%d/%m/%Y}), new due date "
+"{end_date2:%d/%m/%Y}"
+
+msgid "Rinnovo registrato."
+msgstr "Renewal recorded."
+
+msgid "Dismesso: non va rinnovato"
+msgstr "Retired: not to be renewed"
+
+msgid "Riattivato"
+msgstr "Reactivated"
+
+#, python-brace-format
+msgid "Rinnovo {name}"
+msgstr "Renewal {name}"
+
+#, python-brace-format
+msgid "Rinnovo di «{name}» ({get_kind_display}"
+msgstr "Renewal of «{name}» ({get_kind_display}"
+
+msgid "), in scadenza il {end_date:%d/%m/%Y}."
+msgstr "), expiring on {end_date:%d/%m/%Y}."
+
+#, python-brace-format
+msgid "Progetto creato per il rinnovo di «{name}»"
+msgstr "Project created for the renewal of «{name}»"
+
+#, python-brace-format
+msgid "Creato il progetto di rinnovo «{title}»"
+msgstr "Created the renewal project «{title}»"
+
+msgid "Progetto di rinnovo creato."
+msgstr "Renewal project created."
+
+msgid ""
+"Nel file non ho trovato appuntamenti. Serve un file .ics esportato dal "
+"calendario."
+msgstr ""
+"No appointments found in the file. An .ics file exported from the calendar "
+"is needed."
+
+msgid "Importato dal calendario: «{name}», scadenza {r:%d/%m/%Y}"
+msgstr "Imported from calendar: «{name}», due {r:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Importati {created} elementi"
+msgstr "Imported {created} items"
+
+#, python-brace-format
+msgid ", {skipped} già presenti"
+msgstr ", {skipped} already present"
+
+msgid "Carica di nuovo il file del cronoprogramma."
+msgstr "Upload the schedule file again."
+
+#, python-brace-format
+msgid "Cronoprogramma importato: {res} progetti creati, {res2} aggiornati"
+msgstr "Schedule imported: {res} projects created, {res2} updated"
+
+#, python-brace-format
+msgid " (di cui {res} conclusi)"
+msgstr " (of which {res} completed)"
+
+#, python-brace-format
+msgid ", {res} aggiornamenti ricostruiti nel diario"
+msgstr ", {res} updates rebuilt in the log"
+
+#, python-brace-format
+msgid ""
+"Referenti non collegati a un utente (annotati nella descrizione): {names}"
+msgstr "Contacts not linked to a user (noted in the description): {names}"
+
+msgid ""
+"Formattazione semplice: **grassetto**, *corsivo*, # Titolo, - elenco, 1. "
+"passi numerati, - [ ] casella da spuntare, [testo](https://indirizzo), "
+"`comando` e blocchi ``` per il codice."
+msgstr ""
+"Simple formatting: **bold**, *italic*, # Heading, - list, 1. numbered steps,"
+" - [ ] checkbox, [text](https://address), `command` and ``` blocks for code."
+
+msgid "Per un collegamento serve l'indirizzo."
+msgstr "A link needs an address."
+
+msgid "Aggiornata"
+msgstr "Updated"
+
+#, python-brace-format
+msgid " la voce «{title}»"
+msgstr " the entry «{title}»"
+
+msgid "Ripristinata la versione del {localtime:%d/%m/%Y %H:%M}"
+msgstr "Restored the version of {localtime:%d/%m/%Y %H:%M}"
+
+msgid "Versione ripristinata."
+msgstr "Version restored."
+
+#, python-brace-format
+msgid "insieme a «{title}»"
+msgstr "together with «{title}»"
+
+#, python-brace-format
+msgid "Eliminata «{title}» con {ids} voci contenute."
+msgstr "Deleted «{title}» with {ids} contained entries."
+
+msgid "Voce eliminata."
+msgstr "Entry deleted."
+
+msgid ""
+"Voce eliminata; le voci contenute sono state spostate un livello sopra."
+msgstr "Entry deleted; the contained entries were moved up one level."
+
+msgid "eliminazione multipla"
+msgstr "bulk deletion"
+
+#, python-brace-format
+msgid "Eliminate {n} voci."
+msgstr "Deleted {n} entries."
+
+msgid "Nessuna voce selezionata."
+msgstr "No entries selected."
+
+#, python-brace-format
+msgid "Eliminata la voce «{title}»{extra}"
+msgstr "Deleted the entry «{title}»{extra}"
+
+msgid ""
+"Esportata il {localtime:%d/%m/%Y %H:%M} da {display_name} · {items} voci"
+msgstr ""
+"Exported on {localtime:%d/%m/%Y %H:%M} by {display_name} · {items} entries"
+
+msgid "aggiornata il {localtime:%d/%m/%Y}"
+msgstr "updated on {localtime:%d/%m/%Y}"
+
+msgid ""
+"Serve un file .docx (da Google Documenti: File → Scarica → Microsoft Word)."
+msgstr ""
+"A .docx file is needed (from Google Docs: File → Download → Microsoft Word)."
+
+#, python-brace-format
+msgid "Non riesco a leggere il documento: {e}"
+msgstr "Cannot read the document: {e}"
+
+#, python-brace-format
+msgid "Importato il documento «{stored}»"
+msgstr "Imported the document «{stored}»"
+
+#, python-brace-format
+msgid "Importate {n} voci in «{title}»"
+msgstr "Imported {n} entries into «{title}»"
+
+#, python-brace-format
+msgid ", con {saved} immagini."
+msgstr ", with {saved} images."
+
+msgid "Indica una persona, un apparato o una postazione."
+msgstr "Enter a person, a device or a workstation."
+
+#, python-brace-format
+msgid "Attenzione: {used} installazioni su {total} licenze acquistate."
+msgstr "Warning: {used} installations for {total} licences purchased."
+
+#, python-brace-format
+msgid "Aggiunta la product key {key}"
+msgstr "Added the product key {key}"
+
+msgid "Product key salvata (cifrata)."
+msgstr "Product key saved (encrypted)."
+
+msgid "Inserisci la product key."
+msgstr "Enter the product key."
+
+#, python-brace-format
+msgid "Vista la product key {key}"
+msgstr "Viewed the product key {key}"
+
+msgid ""
+"La chiave non si può leggere: la SECRET_KEY è cambiata dopo il salvataggio."
+msgstr "The key cannot be read: the SECRET_KEY changed after it was saved."
+
+#, python-brace-format
+msgid "Eliminata la product key {key}"
+msgstr "Deleted the product key {key}"
+
+msgid "Product key eliminata."
+msgstr "Product key deleted."
+
+#, python-brace-format
+msgid "Installata / assegnata a {who}"
+msgstr "Installed / assigned to {who}"
+
+msgid "Installazione registrata."
+msgstr "Installation recorded."
+
+#, python-brace-format
+msgid "Liberata l'installazione di {who}"
+msgstr "Freed the installation of {who}"
+
+msgid "Installazione liberata."
+msgstr "Installation freed."
+
+msgid ""
+"Verificare l'esito dei job della notte\n"
+"Ripristinare un file di prova\n"
+"Controllare lo spazio libero"
+msgstr ""
+"Check the outcome of the nightly jobs\n"
+"Restore a test file\n"
+"Check free space"
+
+msgid "Cosa è emerso? Anomalie, valori letti…"
+msgstr "What came up? Issues, readings…"
+
+msgid "Non si registra un'esecuzione nel futuro."
+msgstr "A run cannot be recorded in the future."
+
+msgid "Modificata"
+msgstr "Updated"
+
+msgid ""
+" la manutenzione «{name}» ({get_recurrence_display}, prossima il "
+"{next_due:%d/%m/%Y})"
+msgstr ""
+" the maintenance «{name}» ({get_recurrence_display}, next on "
+"{next_due:%d/%m/%Y})"
+
+msgid "Manutenzione salvata."
+msgstr "Maintenance saved."
+
+msgid "Eseguita il {performed_at:%d/%m/%Y}: {get_outcome_display}"
+msgstr "Performed on {performed_at:%d/%m/%Y}: {get_outcome_display}"
+
+#, python-brace-format
+msgid "; controlli non fatti: {join}"
+msgstr "; checks not done: {join}"
+
+msgid ". Prossima: {nxt:%d/%m/%Y}"
+msgstr ". Next: {nxt:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Anomalia nella manutenzione «{name}»"
+msgstr "Issue in the maintenance «{name}»"
+
+msgid "Esecuzione registrata. Prossima scadenza: {next_due:%d/%m/%Y}."
+msgstr "Run recorded. Next due date: {next_due:%d/%m/%Y}."
+
+msgid "Saltata la scadenza del {old:%d/%m/%Y}: {get}"
+msgstr "Skipped the due date of {old:%d/%m/%Y}: {get}"
+
+msgid "senza motivo indicato"
+msgstr "no reason given"
+
+msgid "Rimandata al {next_due:%d/%m/%Y}."
+msgstr "Postponed to {next_due:%d/%m/%Y}."
+
+msgid "Cosa va fatto"
+msgstr "What needs to be done"
+
+msgid "Chi?"
+msgstr "Who?"
+
+msgid "Progetto…"
+msgstr "Project…"
+
+msgid "in ritardo dal {due_date:%d/%m} · {display_name}"
+msgstr "overdue since {due_date:%d/%m} · {display_name}"
+
+msgid "scade il {due_date:%d/%m} · {progress}% fatto"
+msgstr "due {due_date:%d/%m} · {progress}% done"
+
+#, python-brace-format
+msgid "in attesa: {reason}"
+msgstr "waiting: {reason}"
+
+msgid "completato il {localtime:%d/%m}"
+msgstr "completed on {localtime:%d/%m}"
+
+#, python-brace-format
+msgid "Manutenzione: {name}"
+msgstr "Maintenance: {name}"
+
+msgid "da fare dal {next_due:%d/%m} · {display_name}"
+msgstr "due since {next_due:%d/%m} · {display_name}"
+
+msgid "scaduto il "
+msgstr "expired on "
+
+msgid "scade il "
+msgstr "expires on "
+
+msgid "Riunione creata con l'ordine del giorno."
+msgstr "Meeting created with the agenda."
+
+msgid "Verbale salvato."
+msgstr "Minutes saved."
+
+msgid "Scegli in quale progetto mettere l'attività."
+msgstr "Choose which project to put the task in."
+
+msgid "Decisa nella riunione del {localtime:%d/%m/%Y}."
+msgstr "Decided in the meeting of {localtime:%d/%m/%Y}."
+
+msgid ""
+"Nuova attività «{title}» decisa nella riunione del {localtime:%d/%m/%Y}"
+msgstr "New task «{title}» decided in the meeting of {localtime:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Attività creata in «{title}»."
+msgstr "Task created in «{title}»."
+
+msgid "Riunione del {when:%d/%m/%Y}: {strip}"
+msgstr "Meeting of {when:%d/%m/%Y}: {strip}"
+
+msgid "Diario (decisione, riunione del {when:%d/%m/%Y}): {strip}"
+msgstr "Log (decision, meeting of {when:%d/%m/%Y}): {strip}"
+
+msgid ""
+"In allegato il verbale della riunione del {when:%d/%m/%Y}.\n"
+"\n"
+"{public_url}{get_absolute_url}"
+msgstr ""
+"Attached are the minutes of the meeting of {when:%d/%m/%Y}.\n"
+"\n"
+"{public_url}{get_absolute_url}"
+
+#, python-brace-format
+msgid "Verbale non inviato: {e}"
+msgstr "Minutes not sent: {e}"
+
+#, python-brace-format
+msgid "Riunione chiusa. {n} decisioni riportate nel diario dei progetti"
+msgstr "Meeting closed. {n} decisions added to the project logs"
+
+#, python-brace-format
+msgid "; verbale inviato a {to} persone."
+msgstr "; minutes sent to {to} people."
+
+msgid "Riunione eliminata."
+msgstr "Meeting deleted."
+
+msgid "{site_name} · Verbale del {when:%d/%m/%Y}"
+msgstr "{site_name} · Minutes of {when:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Verbale · {title}"
+msgstr "Minutes · {title}"
+
+msgid "%d/%m/%Y, ore %H:%M"
+msgstr "%d/%m/%Y, %H:%M"
+
+msgid ", entro il {due_date:%d/%m/%Y}"
+msgstr ", by {due_date:%d/%m/%Y}"
+
+msgid "{every} · prossima {next_due:%d/%m/%Y}"
+msgstr "{every} · next {next_due:%d/%m/%Y}"
+
+msgid "{kind} · scadenza {end_date:%d/%m/%Y} · {state}"
+msgstr "{kind} · due {end_date:%d/%m/%Y} · {state}"
+
+#, python-brace-format
+msgid "ultimi {n} mesi"
+msgstr "last {n} months"
+
+msgid "Completati in tempo"
+msgstr "Completed on time"
+
+#, python-brace-format
+msgid "{on_time} su {with_due} con scadenza"
+msgstr "{on_time} of {with_due} with a due date"
+
+msgid "Durata media"
+msgstr "Average duration"
+
+msgid "dall'inizio al completamento"
+msgstr "from start to completion"
+
+msgid "In ritardo ora"
+msgstr "Overdue now"
+
+#, python-brace-format
+msgid "su {count} aperti"
+msgstr "of {count} open"
+
+msgid "Progetti nuovi e completati"
+msgstr "New and completed projects"
+
+msgid "per mese"
+msgstr "per month"
+
+msgid "Nuovi"
+msgstr "New"
+
+msgid "Completati"
+msgstr "Completed"
+
+msgid "Mese"
+msgstr "Month"
+
+msgid "un progetto di più Comuni divide le ore in parti uguali"
+msgstr "a project with several municipalities splits its hours equally"
+
+msgid "Comune"
+msgstr "Municipality"
+
+msgid "Progetti aperti per stato"
+msgstr "Open projects by status"
+
+msgid "Scadenze di licenze e contratti"
+msgstr "Licence and contract due dates"
+
+msgid "Scadenze"
+msgstr "Due dates"
+
+msgid "Modifiche per sistema"
+msgstr "Changes per system"
+
+msgid "Nome e cognome"
+msgstr "Full name"
+
+#, python-brace-format
+msgid "Fornitore aggiunto: «{name}»"
+msgstr "Supplier added: «{name}»"
+
+msgid "Fornitore salvato."
+msgstr "Supplier saved."
+
+#, python-brace-format
+msgid "Fornitore creato dai contratti: «{name}»"
+msgstr "Supplier created from contracts: «{name}»"
+
+#, python-brace-format
+msgid "Collegati {n} contratti alla rubrica."
+msgstr "Linked {n} contracts to the directory."
+
+msgid "giorni"
+msgstr "days"
+
+msgid "ore"
+msgstr "hours"
+
+msgid "Titolo del nuovo progetto"
+msgstr "Title of the new project"
+
+msgid "Modello salvato."
+msgstr "Template saved."
+
+#, python-brace-format
+msgid "Modello «{name}» eliminato."
+msgstr "Template «{name}» deleted."
+
+#, python-brace-format
+msgid "Progetto creato dal modello «{name}»: «{title}»"
+msgstr "Project created from the template «{name}»: «{title}»"
+
+#, python-brace-format
+msgid "Progetto creato dal modello con {count} attività."
+msgstr "Project created from the template with {count} tasks."
+
+msgid "Modello creato dal progetto: controllalo e sistemalo se serve."
+msgstr "Template created from the project: check it and adjust it if needed."
+
+msgid "Password iniziale"
+msgstr "Initial password"
+
+msgid "Esiste già un utente con questo nome."
+msgstr "A user with this name already exists."
+
+#, python-brace-format
+msgid "Creato l'utente locale {username} ({Role})"
+msgstr "Created the local user {username} ({Role})"
+
+#, python-brace-format
+msgid "Utente {username} creato."
+msgstr "User {username} created."
+
+#, python-brace-format
+msgid "{name}: nessun accesso"
+msgstr "{name}: no access"
+
+#, python-brace-format
+msgid "Utente {username}: "
+msgstr "User {username}: "
+
+#, python-brace-format
+msgid "Salvato ({n} utenti modificati)."
+msgstr "Saved ({n} users changed)."
+
+#, python-brace-format
+msgid ""
+"{username} è un utente di Active Directory: la password si cambia sul "
+"dominio, non qui."
+msgstr ""
+"{username} is an Active Directory user: the password is changed on the "
+"domain, not here."
+
+#, python-brace-format
+msgid "Password di {username} non cambiata: inserisci la nuova password."
+msgstr "Password of {username} not changed: enter the new password."
+
+#, python-brace-format
+msgid "Password di {username} non cambiata: le due password non coincidono."
+msgstr "Password of {username} not changed: the two passwords do not match."
+
+#, python-brace-format
+msgid "Password di {username} non cambiata: "
+msgstr "Password of {username} not changed: "
+
+#, python-brace-format
+msgid "Reimpostata la password dell'utente locale {username}"
+msgstr "Reset the password of the local user {username}"
+
+#, python-brace-format
+msgid ""
+"Password di {username} reimpostata. Comunicala all'utente: potrà cambiarla "
+"da «Profilo» → «Cambia password»."
+msgstr ""
+"Password of {username} reset. Give it to the user: they can change it from "
+"«Profile» → «Change password»."
+
+msgid "Impostazioni del backup salvate."
+msgstr "Backup settings saved."
+
+#, python-brace-format
+msgid "Backup manuale: {filename} (riuscito)"
+msgstr "Manual backup: {filename} (succeeded)"
+
+#, python-brace-format
+msgid "Backup manuale: {filename} (non riuscito)"
+msgstr "Manual backup: {filename} (failed)"
+
+#, python-brace-format
+msgid "Backup creato: {filename}"
+msgstr "Backup created: {filename}"
+
+#, python-brace-format
+msgid "Backup non riuscito: {message}"
+msgstr "Backup failed: {message}"
+
+#, python-brace-format
+msgid "Scaricato il backup {name}"
+msgstr "Downloaded the backup {name}"
+
+msgid "Esiste già un ufficio con questo nome."
+msgstr "An office with this name already exists."
+
+#, python-brace-format
+msgid "Creato l'ufficio «{name}»"
+msgstr "Created the office «{name}»"
+
+#, python-brace-format
+msgid "Ufficio «{name}» creato. Assegna le persone in «Utenti e ruoli»."
+msgstr "Office «{name}» created. Assign people in «Users and roles»."
+
+msgid "Uffici salvati."
+msgstr "Offices saved."
+
+#, python-brace-format
+msgid "Aggiunti {n} enti."
+msgstr "Added {n} organisations."
+
+msgid "Enti salvati."
+msgstr "Organisations saved."
+
+msgid "Scrivi un commento… usa @ per menzionare un collega"
+msgstr "Write a comment… use @ to mention a colleague"
+
+msgid "Facoltativo"
+msgstr "Optional"
+
+msgid "Tra 0,25 e 24 ore."
+msgstr "Between 0.25 and 24 hours."
+
+msgid "Non si registrano ore nel futuro."
+msgstr "Hours cannot be recorded in the future."
+
+#, python-brace-format
+msgid "Nuovo commento su «{title}»"
+msgstr "New comment on «{title}»"
+
+#, python-brace-format
+msgid ""
+"{display_name} ha scritto:\n"
+"\n"
+"{text}"
+msgstr ""
+"{display_name} wrote:\n"
+"\n"
+"{text}"
+
+#, python-brace-format
+msgid "Commento su «{title}»: {text}"
+msgstr "Comment on «{title}»: {text}"
+
+#, python-brace-format
+msgid "Commento aggiunto. Avvisati: {names}."
+msgstr "Comment added. Notified: {names}."
+
+#, python-brace-format
+msgid "Eliminato un commento su «{title}»: {text}"
+msgstr "Deleted a comment on «{title}»: {text}"
+
+msgid "Registrate {fmt_hours} su «{title}» il {date:%d/%m/%Y}"
+msgstr "Recorded {fmt_hours} on «{title}» on {date:%d/%m/%Y}"
+
+#, python-brace-format
+msgid "Registrate {fmt_hours}."
+msgstr "Recorded {fmt_hours}."
+
+msgid "Ore non registrate: "
+msgstr "Hours not recorded: "
+
+msgid ""
+"Eliminate {fmt_hours} del {date:%d/%m/%Y} su «{title}» ({display_name})"
+msgstr "Deleted {fmt_hours} of {date:%d/%m/%Y} on «{title}» ({display_name})"
+
+msgid "Report inviato."
+msgstr "Report sent."
+
+msgid "Nessun destinatario: indicane uno o impostali in Impostazioni."
+msgstr "No recipients: enter one or set them in Settings."

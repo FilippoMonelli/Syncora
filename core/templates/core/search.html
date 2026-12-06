@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Cerca" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Cerca" %}</h1>{% if q %}<div class="sub">{% blocktranslate count n=total %}{{ n }} risultato per «{{ q }}»{% plural %}{{ n }} risultati per «{{ q }}»{% endblocktranslate %}</div>{% endif %}</div></div>
+<form method="get" class="toolbar"><div class="search" style="max-width:640px"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca in progetti, attività, diario, procedure, contratti, fornitori…" %}" autofocus></div><button class="btn btn-primary">{% translate "Cerca" %}</button></form>
+{% if q and not terms %}<div class="card empty-state"><p>{% translate "Scrivi almeno due lettere." %}</p></div>
+{% elif q and not groups %}<div class="card empty-state"><h2>{% translate "Nessun risultato" %}</h2><p>{% translate "Prova con meno parole o con una parola diversa." %}</p></div>
+{% else %}
+{% if groups|length > 1 %}<div class="search-jump">{% for g in groups %}<a href="#g{{ forloop.counter }}" class="tag">{{ g.label }} · {{ g.items|length }}</a>{% endfor %}</div>{% endif %}
+{% for g in groups %}
+<section class="card" id="g{{ forloop.counter }}" style="margin-bottom:16px">
+  <div class="card-head"><h2>{{ g.icon }} {{ g.label }} <span class="badge-count">{{ g.items|length }}</span></h2></div>
+  <ul class="list search-results">{% for r in g.items %}
+    <li><div class="grow"><a class="title" href="{{ r.url }}">{{ r.title }}</a><div class="meta"><span>{{ r.meta }}</span></div>{% if r.snip %}<div class="snip">{{ r.snip }}</div>{% endif %}</div>
+      {% if r.ext %}<a class="btn btn-sm" href="{{ r.ext }}" target="_blank" rel="noopener">↗</a>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

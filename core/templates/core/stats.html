@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Statistiche" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Statistiche" %}</h1><div class="sub">{% blocktranslate %}Ultimi {{ n }} mesi{% endblocktranslate %}{% if entity %} · {{ entity.name }}{% endif %} · {{ request.office.name }}</div></div>
+  <form class="actions" method="get">
+    {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if ente == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+    <div class="seg">
+      <a href="?mesi=6&ente={{ ente }}" class="{% if n == 6 %}on{% endif %}">{% translate "6 mesi" %}</a><a href="?mesi=12&ente={{ ente }}" class="{% if n == 12 %}on{% endif %}">{% translate "12 mesi" %}</a><a href="?mesi=24&ente={{ ente }}" class="{% if n == 24 %}on{% endif %}">{% translate "24 mesi" %}</a></div>
+  </form>
+</div>
+<div class="stats" style="grid-template-columns:repeat(5,1fr)">
+  {% for k in kpis %}<div class="card stat {% if k.late and k.value %}is-late{% endif %}"><div class="stat-label">{{ k.label }}</div><div class="stat-value">{{ k.value }}</div><div class="stat-note">{{ k.note }}</div></div>{% endfor %}
+</div>
+<div class="grid grid-2">
+  {% for b in blocks %}
+  <section class="card chart-card">
+    <div class="card-head"><h2>{{ b.title }}{% if b.sub %} <span class="muted" style="font-weight:500;font-size:.82rem">· {{ b.sub }}</span>{% endif %}</h2>
+      {% if b.legend %}<span class="legend">{% for name, var in b.legend %}<span><i style="background:var({{ var }})"></i>{{ name }}</span>{% endfor %}</span>{% endif %}</div>
+    <div class="card-body">{{ b.svg }}</div>
+    <details class="chart-data"><summary>{% translate "Mostra i dati" %}</summary>
+      <table class="table"><thead><tr>{% for h in b.table.0 %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in b.table.1 %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% empty %}<tr><td colspan="3" class="muted">{% translate "Nessun dato" %}</td></tr>{% endfor %}</tbody></table>
+    </details>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

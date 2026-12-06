@@ -1,0 +1,130 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Calendario" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ month_label }}</h1>
+    <div class="sub">{% blocktranslate count n=n_events %}{{ n }} evento nel mese{% plural %}{{ n }} eventi nel mese{% endblocktranslate %}{% if n_late %} · <span class="due-late">{% blocktranslate %}{{ n_late }} in ritardo{% endblocktranslate %}</span>{% endif %}</div>
+  </div>
+  <div class="actions">
+    <div class="seg">
+      <a href="?mese={{ prev }}&chi={{ scope }}&cosa={{ kinds }}{% if include_done %}&completati=1{% endif %}" title="{% translate "Mese precedente" %}">‹</a>
+      <a href="?mese={{ this_month }}&chi={{ scope }}&cosa={{ kinds }}{% if include_done %}&completati=1{% endif %}" class="{% if is_this_month %}on{% endif %}">{% translate "Oggi" %}</a>
+      <a href="?mese={{ next }}&chi={{ scope }}&cosa={{ kinds }}{% if include_done %}&completati=1{% endif %}" title="{% translate "Mese successivo" %}">›</a>
+    </div>
+  </div>
+</div>
+
+<form class="toolbar" method="get">
+  <input type="hidden" name="mese" value="{{ first|date:'Y-m' }}">
+  <div class="seg">
+    <a href="?mese={{ first|date:'Y-m' }}&chi=me&cosa={{ kinds }}{% if include_done %}&completati=1{% endif %}" class="{% if scope == 'me' %}on{% endif %}">{% translate "Le mie cose" %}</a>
+    <a href="?mese={{ first|date:'Y-m' }}&chi=tutti&cosa={{ kinds }}{% if include_done %}&completati=1{% endif %}" class="{% if scope == 'tutti' %}on{% endif %}">{% translate "Tutto l'ufficio" %}</a>
+  </div>
+  <input type="hidden" name="chi" value="{{ scope }}">
+  <select name="cosa" onchange="this.form.submit()">
+    <option value="tutto" {% if kinds == 'tutto' %}selected{% endif %}>{% translate "Progetti e attività" %}</option>
+    <option value="progetti" {% if kinds == 'progetti' %}selected{% endif %}>{% translate "Solo progetti" %}</option>
+    <option value="attivita" {% if kinds == 'attivita' %}selected{% endif %}>{% translate "Solo attività" %}</option>
+    <option value="contratti" {% if kinds == 'contratti' %}selected{% endif %}>{% translate "Solo licenze e contratti" %}</option>
+  </select>
+  <label class="field-check" style="align-items:center"><input type="checkbox" name="completati" value="1" {% if include_done %}checked{% endif %} onchange="this.form.submit()"> <span style="font-size:.88rem">{% translate "Mostra completati" %}</span></label>
+  <span class="cal-legend">
+    <span><i class="lg lg-start"></i>{% translate "Inizio" %}</span><span><i class="lg lg-project"></i>{% translate "Scadenza progetto" %}</span><span><i class="lg lg-task"></i>{% translate "Attività" %}</span><span><i class="lg lg-contract"></i>{% translate "Licenze e contratti" %}</span><span><i class="lg lg-meeting"></i>{% translate "Riunioni" %}</span><span><i class="lg lg-maintenance"></i>{% translate "Manutenzioni" %}</span><span><i class="lg lg-proj"></i>{% translate "Ricorrenza prevista" %}</span>
+  </span>
+</form>
+
+<div class="cal card">
+  <div class="cal-head">{% for d in weekdays %}<div>{{ d }}</div>{% endfor %}</div>
+  {% for week in grid %}
+  <div class="cal-week">
+    {% for day in week %}
+    <div class="cal-day{% if not day.in_month %} out{% endif %}{% if day.today %} today{% endif %}{% if day.weekend %} weekend{% endif %}" data-date="{{ day.date|date:'Y-m-d' }}">
+      <div class="cal-num">{{ day.date.day }}</div>
+      <div class="cal-events">
+        {% for e in day.events %}
+        <a href="{{ e.url }}" class="ev ev-{{ e.kind }}{% if e.late %} late{% endif %}{% if e.done %} done{% endif %}{% if e.projected %} projected{% endif %}{% if forloop.counter > 4 %} extra{% endif %}"
+           {% if e.move %}draggable="true" data-move="{{ e.move }}"{% endif %} title="{{ e.title }} — {{ e.sub }}">
+          {% if e.kind == "start" %}▶ {% elif e.kind == "project" %}⚑ {% elif e.kind == "contract" %}⌛ {% elif e.kind == "maintenance" %}🔧 {% endif %}{{ e.title }}{% if e.recurring and not e.projected %} ↻{% endif %}
+        </a>
+        {% endfor %}
+        {% if day.events|length > 4 %}<button type="button" class="ev-more" onclick="this.parentNode.classList.add('all');this.remove()">{% blocktranslate with events=day.events|length|add:"-4" %}+{{ events }} altri{% endblocktranslate %}</button>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+<p class="faint cal-hint" style="font-size:.82rem;margin-top:8px">{% translate "Trascina un evento su un altro giorno per spostarne la data: il cambiamento finisce nella timeline del progetto. Le ricorrenze previste (tratteggiate) diventano vere quando si completa l'occorrenza in corso." %}</p>
+
+<section class="card cal-agenda">
+  <div class="card-head"><h2>{% translate "Agenda del mese" %}</h2></div>
+  {% if agenda %}
+  {% for d, evs in agenda %}
+  <div class="ag-day"><div class="ag-date">{{ d|date:"D j" }}</div>
+    <ul class="list">
+      {% for e in evs %}
+      <li><span class="lg lg-{% if e.projected %}proj{% else %}{{ e.kind }}{% endif %}"></span>
+        <div class="grow"><a class="title{% if e.late %} due-late{% endif %}" href="{{ e.url }}">{{ e.title }}</a><div class="meta"><span>{{ e.sub }}</span></div></div></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  {% else %}<div class="card-empty">{% translate "Niente in calendario questo mese." %}</div>{% endif %}
+</section>
+
+<section class="card" style="margin-top:18px;max-width:900px">
+  <div class="card-head"><h2>{% translate "Aggiungi al tuo calendario" %}</h2></div>
+  <div class="card-body">
+    <p class="muted" style="font-size:.88rem">{% translate "Iscriviti a questo indirizzo da Zimbra, Outlook, Thunderbird o dal telefono: le scadenze compaiono nella tua agenda e si aggiornano da sole. Il link è personale, non condividerlo." %}</p>
+    <div class="feed-row"><input type="text" readonly value="{{ feed_url }}" id="feed1"><button type="button" class="btn btn-sm" onclick="copyFeed('feed1', this)">{% translate "Copia" %}</button></div>
+    <div class="help" style="margin:4px 0 12px">{% translate "Solo le tue cose: attività assegnate a te e progetti di cui sei responsabile o in cui sei coinvolto." %}</div>
+    <div class="feed-row"><input type="text" readonly value="{{ feed_url_all }}" id="feed2"><button type="button" class="btn btn-sm" onclick="copyFeed('feed2', this)">{% translate "Copia" %}</button></div>
+    <div class="help" style="margin-top:4px">{% translate "Tutto l'ufficio." %}</div>
+    <details style="margin-top:14px;font-size:.88rem">
+      <summary style="cursor:pointer;font-weight:600">{% translate "Come si aggiunge" %}</summary>
+      <ul style="margin:8px 0 0;padding-left:20px;color:var(--muted)">
+        <li><strong>{% translate "Zimbra" %}</strong>{% translate ": Calendario → tasto destro su «Calendari» → Aggiungi calendario esterno → «Aggiungi un calendario esterno (altro)» → iCal, e incolla il link." %}</li>
+        <li><strong>{% translate "Outlook" %}</strong>{% translate ": Aggiungi calendario → Sottoscrivi dal Web (o «Da Internet»), e incolla il link." %}</li>
+        <li><strong>{% translate "Thunderbird" %}</strong>{% translate ": Nuovo calendario → In rete → incolla il link." %}</li>
+      </ul>
+      <p class="muted" style="margin-top:8px">{% translate "Il server di posta o il client deve poter raggiungere l'indirizzo dell'app: imposta l'indirizzo pubblico giusto in Impostazioni → Generale." %}</p>
+    </details>
+    <form method="post" action="{% url 'calendar_regenerate' %}" style="margin-top:12px" onsubmit="return confirm('{% translate "Il vecchio link smetterà di funzionare. Continuare?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}
+      <button class="btn btn-ghost btn-sm">{% translate "Crea un nuovo link (invalida quello attuale)" %}</button></form>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyFeed(id, btn) {
+  const el = document.getElementById(id); el.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.reject()).catch(() => document.execCommand("copy"));
+  btn.textContent = "Copiato"; setTimeout(() => btn.textContent = "Copia", 1500);
+}
+(function () {
+  const csrf = document.cookie.split("; ").find(c => c.startsWith("csrftoken="))?.split("=")[1];
+  let dragged = null;
+  document.querySelectorAll(".ev[draggable=true]").forEach(ev => {
+    ev.addEventListener("dragstart", e => { dragged = ev; ev.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
+    ev.addEventListener("dragend", () => { ev.classList.remove("dragging"); dragged = null; });
+  });
+  document.querySelectorAll(".cal-day").forEach(day => {
+    day.addEventListener("dragover", e => { if (dragged) { e.preventDefault(); day.classList.add("drop"); } });
+    day.addEventListener("dragleave", () => day.classList.remove("drop"));
+    day.addEventListener("drop", async e => {
+      e.preventDefault(); day.classList.remove("drop");
+      if (!dragged || dragged.closest(".cal-day") === day) return;
+      const ev = dragged, from = ev.closest(".cal-events");
+      day.querySelector(".cal-events").appendChild(ev);
+      const body = new FormData(); body.append("item", ev.dataset.move); body.append("date", day.dataset.date);
+      const r = await fetch("{% url 'calendar_move' %}", { method: "POST", body, headers: { "X-CSRFToken": csrf } });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) { from.appendChild(ev); alert(j.error || "{% translate "Non è stato possibile spostare la data." as m %}{{ m|escapejs }}"); return; }
+      location.reload();
+    });
+  });
+})();
+</script>
+{% endblock %}

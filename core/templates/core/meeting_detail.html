@@ -1,0 +1,67 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'meeting_list' %}">{% translate "Riunioni" %}</a></div><h1>{{ m.title }}</h1>
+    <div class="sub">{{ m.starts_at|date:"l j F Y, H:i"|capfirst }}{% if m.location %} · {{ m.location }}{% endif %} · {% if editable %}{% translate "in programma" %}{% else %}{% translate "svolta" %}{% endif %}</div></div>
+  <div class="actions"><a class="btn" href="{% url 'meeting_pdf' m.pk %}">{% translate "Verbale PDF" %}</a>
+    {% if not editable %}<form method="post" action="{% url 'meeting_reopen' m.pk %}">{% csrf_token %}<button class="btn btn-ghost">{% translate "Riapri" %}</button></form>{% endif %}</div>
+</div>
+<div class="grid grid-main">
+  <div>
+    <form method="post" id="notes-form">{% csrf_token %}<input type="hidden" name="save_notes" value="1">
+    {% for it in items %}
+    <section class="card agenda-item" id="item-{{ it.pk }}">
+      <div class="card-head"><h2><span class="faint">{{ forloop.counter }}.</span> {% if it.project %}<a href="{{ it.project.get_absolute_url }}">{{ it.title }}</a>{% elif it.contract %}<a href="{{ it.contract.get_absolute_url }}">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h2>
+        <span class="ag-kind ag-{{ it.kind }}">{{ it.get_kind_display }}</span></div>
+      <div class="card-body">
+        {% if it.context %}<div class="muted" style="font-size:.84rem;margin-bottom:8px">{{ it.context }}</div>{% endif %}
+        {% if editable %}<textarea name="notes_{{ it.pk }}" rows="2" placeholder="{% translate "Cosa si è detto, cosa si è deciso…" %}">{{ it.notes }}</textarea>
+        {% elif it.notes %}<div class="tl-text">{{ it.notes }}</div>{% endif %}
+        {% with acts=it.actions.all %}{% if acts %}<ul class="actions-list">{% for a in acts %}{% if a.task %}<li>→ <a href="{{ a.task.get_absolute_url }}">{{ a.task.title }}</a> <span class="muted">· {{ a.task.assignee|display_name }}{% if a.task.due_date %} {% blocktranslate with due_date=a.task.due_date|date:"d/m" %}· entro {{ due_date }}{% endblocktranslate %}{% endif %}</span></li>{% endif %}{% endfor %}</ul>{% endif %}{% endwith %}
+      </div>
+    </section>
+    {% endfor %}
+    {% if editable %}
+    <section class="card"><div class="card-body form">
+      <div class="field"><label>{% translate "Aggiungi un punto" %}</label><input type="text" name="new_item" placeholder="{% translate "Nuovo punto all'ordine del giorno" %}"></div>
+      <div class="field"><label>{% translate "Altre note del verbale" %}</label><textarea name="notes" rows="3">{{ m.notes }}</textarea></div>
+      <div class="form-foot"><button class="btn btn-primary">{% translate "Salva verbale" %}</button></div>
+    </div></section>
+    {% elif m.notes %}<section class="card"><div class="card-head"><h2>{% translate "Altre note" %}</h2></div><div class="card-body tl-text">{{ m.notes }}</div></section>{% endif %}
+    </form>
+  </div>
+  <aside class="grid">
+    {% if editable %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Nuova attività" %}</h2></div>
+      <form method="post" class="card-body form" id="action-form">{% csrf_token %}
+        <div class="field"><label>{% translate "Per il punto" %}</label><select id="action-item" required>{% for it in items %}<option value="{% url 'meeting_action' m.pk it.pk %}" data-project="{{ it.project_id|default:'' }}">{{ forloop.counter }}. {{ it.title|truncatechars:40 }}</option>{% endfor %}</select></div>
+        {{ action_form.title }}
+        <div class="form-row">{{ action_form.assignee }}{{ action_form.due_date }}</div>
+        <div id="action-project">{{ action_form.project }}<div class="help">{% translate "Serve solo per i punti che non sono già un progetto." %}</div></div>
+        <button class="btn btn-primary btn-sm">{% translate "Crea attività" %}</button>
+      </form>
+    </section>
+    <section class="card"><div class="card-body form">
+      <label class="field-check"><input type="checkbox" name="send" value="1" checked form="notes-form"> <span>{% translate "Manda il verbale in PDF ai partecipanti" %}</span></label>
+      <button class="btn btn-primary" style="margin-top:10px" form="notes-form" formaction="{% url 'meeting_close' m.pk %}"
+        onclick="return confirm('{% translate "Chiudere la riunione? Il verbale viene salvato e le note dei punti legati a un progetto finiscono nel suo diario come decisioni." as msg %}{{ msg|escapejs }}')">{% translate "Salva e chiudi la riunione" %}</button>
+    </div></section>
+    {% endif %}
+    <section class="card"><div class="card-head"><h2>{% translate "Partecipanti" %}</h2></div>
+      <ul class="list">{% for u in m.attendees.all %}<li><span class="who">{% avatar u "sm" %}{{ u|display_name }}</span></li>{% empty %}<li class="muted">—</li>{% endfor %}</ul></section>
+    <form method="post" action="{% url 'meeting_delete' m.pk %}" onsubmit="return confirm('{% translate "Eliminare la riunione? Le attività create restano." as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm btn-danger">{% translate "Elimina riunione" %}</button></form>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const sel = document.getElementById("action-item"), form = document.getElementById("action-form");
+  if (!sel) return;
+  const sync = () => { form.action = sel.value; document.getElementById("action-project").hidden = !!sel.selectedOptions[0].dataset.project; };
+  sel.addEventListener("change", sync); sync();
+})();
+</script>
+{% endblock %}

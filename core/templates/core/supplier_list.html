@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Fornitori" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Rubrica fornitori" %}</h1><div class="sub">{% translate "Contatti, assistenza e contratti di ogni fornitore." %}</div></div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'supplier_create' %}">{% translate "＋ Nuovo fornitore" %}</a></div>
+</div>
+<form class="toolbar" method="get">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca fornitore, referente, codice cliente…" %}"></div>
+  {% if cats %}<select name="categoria" onchange="this.form.submit()"><option value="">{% translate "Tutte le categorie" %}</option>{% for c in cats %}<option value="{{ c }}" {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>{% endif %}
+  <label class="field-check" style="align-items:center"><input type="checkbox" name="tutti" value="1" {% if all %}checked{% endif %} onchange="this.form.submit()"> <span style="font-size:.88rem">{% translate "Anche non attivi" %}</span></label>
+</form>
+{% if suppliers %}
+<div class="supplier-grid">
+  {% for s in suppliers %}
+  <a class="card supplier-card" href="{{ s.get_absolute_url }}">
+    <div class="sc-head"><strong>{{ s.name }}</strong>{% if s.category %}<span class="tag">{{ s.category }}</span>{% endif %}</div>
+    <div class="sc-lines">
+      {% if s.support_phone %}<div>{% blocktranslate with support_phone=s.support_phone %}☎ Assistenza {{ support_phone }}{% endblocktranslate %}</div>{% elif s.phone %}<div>☎ {{ s.phone }}</div>{% endif %}
+      {% if s.support_email %}<div>✉ {{ s.support_email }}</div>{% elif s.email %}<div>✉ {{ s.email }}</div>{% endif %}
+      {% if s.customer_code %}<div class="faint">{% blocktranslate with customer_code=s.customer_code %}Codice cliente {{ customer_code }}{% endblocktranslate %}</div>{% endif %}
+    </div>
+    <div class="faint" style="font-size:.8rem">{% blocktranslate count n=s.n_active %}{{ n }} contratto attivo{% plural %}{{ n }} contratti attivi{% endblocktranslate %}{% if not s.active %} {% translate "· non attivo" %}{% endif %}</div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}<div class="card empty-state"><h2>{% translate "Nessun fornitore" %}</h2><p>{% translate "Aggiungi i fornitori con i loro contatti di assistenza. Se hai già contratti con il fornitore scritto a mano, puoi creare la rubrica da lì." %}</p>
+  <form method="post" action="{% url 'supplier_link_vendors' %}">{% csrf_token %}<button class="btn">{% translate "Crea i fornitori dai contratti esistenti" %}</button></form></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Registro ore" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% blocktranslate %}Registro ore · {{ month_label }}{% endblocktranslate %}</h1><div class="sub">{% translate "Totale:" %} <strong>{{ total }}</strong></div></div>
+  <div class="actions">
+    <div class="seg">
+      <a href="?mese={{ prev }}&chi={{ who }}">‹</a>
+      <a href="?chi={{ who }}">{% translate "Mese corrente" %}</a>
+      <a href="?mese={{ next }}&chi={{ who }}">›</a>
+    </div>
+    <a class="btn" href="?mese={{ first|date:'Y-m' }}&chi={{ who }}&formato=csv">{% translate "Scarica per Excel" %}</a>
+  </div>
+</div>
+{% if request.user.is_staff %}
+<form class="toolbar" method="get"><input type="hidden" name="mese" value="{{ first|date:'Y-m' }}">
+  <select name="chi" onchange="this.form.submit()">
+    <option value="me" {% if who == 'me' %}selected{% endif %}>{% translate "Le mie ore" %}</option>
+    <option value="tutti" {% if who == 'tutti' %}selected{% endif %}>{% translate "Tutto l'ufficio" %}</option>
+    {% for p in people %}<option value="{{ p.pk }}" {% if who == p.pk|stringformat:'s' %}selected{% endif %}>{{ p|display_name }}</option>{% endfor %}
+  </select>
+</form>
+{% endif %}
+<div class="grid grid-main">
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Giorno per giorno" %}</h2></div>
+    {% if days %}
+    {% for d, items, tot in days %}
+    <div class="ag-day"><div class="ag-date">{{ d|date:"D j" }}<div class="faint" style="font-weight:500">{{ tot }}</div></div>
+      <ul class="list">{% for e in items %}
+        <li><div class="grow"><a class="title" href="{{ e.task.get_absolute_url }}">{{ e.task.title }}</a>
+          <div class="meta"><span>{{ e.task.project.title }}</span>{% if who != 'me' %}<span>{{ e.user|display_name }}</span>{% endif %}{% if e.note %}<span>{{ e.note }}</span>{% endif %}</div></div>
+          <strong style="white-space:nowrap">{{ e.hours|hours }}</strong></li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+    {% else %}<div class="card-empty">{% translate "Nessuna ora registrata in questo mese. Le ore si registrano dalla pagina di ogni attività." %}</div>{% endif %}
+  </section>
+  <aside class="grid">
+    <section class="card"><div class="card-head"><h2>{% translate "Per progetto" %}</h2></div>
+      {% if per_project %}<ul class="list">{% for p in per_project %}
+        <li><div class="grow"><a class="title" href="{% url 'project_detail' p.id %}">{{ p.title }}</a><div class="progress" style="margin-top:6px"><span style="width:{{ p.pct }}%"></span></div></div><strong style="white-space:nowrap">{{ p.h }}</strong></li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">—</div>{% endif %}
+    </section>
+    {% if per_entity %}<section class="card"><div class="card-head"><h2>{% translate "Per Comune" %}</h2></div>
+      <ul class="list">{% for n, h in per_entity %}<li><div class="grow">{{ n }}</div><strong>{{ h }}</strong></li>{% endfor %}</ul>
+      <div class="card-body faint" style="font-size:.78rem">{% translate "Le ore di un progetto con più Comuni sono divise in parti uguali." %}</div></section>{% endif %}
+    {% if who != 'me' and per_person %}
+    <section class="card"><div class="card-head"><h2>{% translate "Per persona" %}</h2></div>
+      <ul class="list">{% for p in per_person %}<li><div class="grow">{{ p.name }}</div><strong>{{ p.h }}</strong></li>{% endfor %}</ul>
+    </section>{% endif %}
+  </aside>
+</div>
+{% endblock %}

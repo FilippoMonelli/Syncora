@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="crumbs"><a href="{% url 'kb_index' %}">{% translate "Base di conoscenza" %}</a>{% for p in ancestors %} / <a href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% endfor %}</div>
+    <h1>{{ a.title }}</h1>
+    <div class="sub">{% blocktranslate with get_kind_display=a.get_kind_display updated_at=a.updated_at|date:"d/m/Y" %}{{ get_kind_display }} · aggiornata il {{ updated_at }}{% endblocktranslate %}{% if a.updated_by %} {% blocktranslate with updated_by=a.updated_by|display_name %}da {{ updated_by }}{% endblocktranslate %}{% endif %}{% if n_revisions %} · <a href="{% url 'article_history' a.pk %}">{% blocktranslate %}{{ n_revisions }} versioni precedenti{% endblocktranslate %}</a>{% endif %}</div></div>
+  <div class="actions">
+    {% if a.url %}<a class="btn btn-primary" href="{{ a.url }}" target="_blank" rel="noopener">{% translate "Apri il collegamento ↗" %}</a>{% endif %}
+    <a class="btn" href="{% url 'kb_export' a.pk %}" title="{% translate "PDF consultabile offline" %}{% if children %}{% translate ", con le voci contenute" %}{% endif %}">{% translate "PDF" %}</a>
+    <a class="btn" href="{% url 'article_edit' a.pk %}">{% translate "Modifica" %}</a>
+  </div>
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    {% if a.body %}<article class="card card-body md">{{ html }}</article>{% elif not children %}<div class="card empty-state"><p>{% translate "Questa voce è vuota." %}</p><a class="btn" href="{% url 'article_edit' a.pk %}">{% translate "Scrivi il contenuto" %}</a></div>{% endif %}
+    {% if children or a.kind == "section" %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Contenuto" %}</h2><a class="btn btn-ghost btn-sm" href="{% url 'article_create' %}?sotto={{ a.pk }}">{% translate "＋ Aggiungi qui" %}</a></div>
+      {% if children %}<ul class="list">{% for c in children %}
+        <li><span class="kb-ic">{{ c.icon }}</span><div class="grow"><a class="title" href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="meta"><span>{{ c.get_kind_display }}</span></div></div>
+          {% if c.url %}<a class="btn btn-sm" href="{{ c.url }}" target="_blank" rel="noopener">↗</a>{% endif %}</li>{% endfor %}</ul>
+      {% else %}<div class="card-empty">{% translate "Vuota." %}</div>{% endif %}
+    </section>{% endif %}
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="facts">
+      {% if a.url %}<div class="fact"><span class="fact-label">{% translate "Collegamento" %}</span><span class="fact-value" style="word-break:break-all;font-size:.82rem"><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.url|truncatechars:60 }}</a></span></div>{% endif %}
+      {% if a.tag_list %}<div class="fact"><span class="fact-label">{% translate "Etichette" %}</span><span class="fact-value">{% for t in a.tag_list %}<a class="tag" href="{% url 'kb_index' %}?tag={{ t|urlencode }}">{{ t }}</a> {% endfor %}</span></div>{% endif %}
+      {% if a.area %}<div class="fact"><span class="fact-label">{% translate "Area / Ente" %}</span><span class="fact-value">{{ a.area }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Creata" %}</span><span class="fact-value">{{ a.created_at|date:"d/m/Y" }}{% if a.created_by %} · {{ a.created_by|display_name }}{% endif %}</span></div>
+    </div></section>
+    {% if projects %}<section class="card"><div class="card-head"><h2>{% translate "Progetti collegati" %}</h2></div><ul class="list">{% for p in projects %}<li><a class="title" href="{{ p.get_absolute_url }}">{{ p.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+    {% if n_descendants %}
+    <details class="card card-body" style="font-size:.88rem"><summary style="cursor:pointer;font-weight:600;color:var(--late)">{% translate "Elimina…" %}</summary>
+      <form method="post" action="{% url 'article_delete' a.pk %}" style="margin-top:10px" onsubmit="return confirm('{% blocktranslate asvar m %}Eliminare solo questa voce? Le {{ n_descendants }} voci contenute saliranno di un livello.{% endblocktranslate %}{{ m|escapejs }}')">{% csrf_token %}
+        <button class="btn btn-ghost btn-sm btn-danger">{% translate "Solo questa voce" %}</button><div class="help">{% translate "Le voci contenute salgono di un livello." %}</div></form>
+      <form method="post" action="{% url 'article_delete' a.pk %}" style="margin-top:10px" onsubmit="return confirm('{% blocktranslate asvar m with title=a.title %}Eliminare «{{ title }}» e TUTTE le {{ n_descendants }} voci contenute (figlie, nipoti…)? Restano registrate nella cronologia ma non si possono ripristinare da qui.{% endblocktranslate %}{{ m|escapejs }}')">{% csrf_token %}<input type="hidden" name="with_children" value="1">
+        <button class="btn btn-sm btn-danger">{% blocktranslate %}Questa voce e tutte le {{ n_descendants }} contenute{% endblocktranslate %}</button><div class="help">{% translate "Figlie, nipoti e così via, con le loro immagini." %}</div></form>
+    </details>
+    {% else %}
+    <form method="post" action="{% url 'article_delete' a.pk %}" onsubmit="return confirm('{% translate "Eliminare questa voce?" as msg %}{{ msg|escapejs }}')">{% csrf_token %}<button class="btn btn-ghost btn-sm btn-danger">{% translate "Elimina voce" %}</button></form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

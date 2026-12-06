@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Licenze e contratti" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Licenze e contratti" %}</h1><div class="sub">{% translate "Scadenzario di licenze, contratti, certificati, domini e garanzie." %}</div></div>
+  <div class="actions"><a class="btn" href="{% url 'contract_import' %}">{% translate "Importa dal calendario" %}</a><a class="btn btn-primary" href="{% url 'contract_create' %}">{% translate "＋ Nuovo" %}</a></div>
+</div>
+<div class="stats">
+  <a class="card stat {% if stats.expired %}is-late{% endif %}" href="?mostra=attenzione"><div class="stat-label">{% translate "Scaduti" %}</div><div class="stat-value">{{ stats.expired }}</div><div class="stat-note">{% translate "ancora attivi" %}</div></a>
+  <a class="card stat {% if stats.expiring %}is-soon{% endif %}" href="?mostra=attenzione"><div class="stat-label">{% translate "In scadenza" %}</div><div class="stat-value">{{ stats.expiring }}</div><div class="stat-note">{% translate "nel periodo di preavviso" %}</div></a>
+  <a class="card stat" href="?mostra=attivi"><div class="stat-label">{% translate "Attivi" %}</div><div class="stat-value">{{ stats.active }}</div><div class="stat-note">{% blocktranslate with next90=stats.next90 %}{{ next90 }} scadono entro 90 giorni{% endblocktranslate %}</div></a>
+  <div class="card stat"><div class="stat-label">{% translate "Rinnovi nei prossimi 12 mesi" %}</div><div class="stat-value" style="font-size:1.5rem">{% if stats.cost %}€ {{ stats.cost|floatformat:"2g" }}{% else %}—{% endif %}</div><div class="stat-note">{% translate "somma degli importi indicati" %}</div></div>
+</div>
+<form class="toolbar" method="get">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca per nome, fornitore, riferimento…" %}"></div>
+  <select name="mostra" onchange="this.form.submit()">
+    <option value="attenzione" {% if show == 'attenzione' %}selected{% endif %}>{% translate "Da guardare (scaduti e in scadenza)" %}</option>
+    <option value="attivi" {% if show == 'attivi' %}selected{% endif %}>{% translate "Tutti gli attivi" %}</option>
+    <option value="chiusi" {% if show == 'chiusi' %}selected{% endif %}>{% translate "Rinnovati e dismessi" %}</option>
+    <option value="tutti" {% if show == 'tutti' %}selected{% endif %}>{% translate "Tutti" %}</option>
+  </select>
+  {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if ente == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+  <select name="tipo" onchange="this.form.submit()"><option value="">{% translate "Tutti i tipi" %}</option>{% for v, l in kinds %}<option value="{{ v }}" {% if kind == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn">{% translate "Filtra" %}</button>
+</form>
+{% if items %}
+<div class="card table-wrap"><table class="table">
+  <thead><tr><th>{% translate "Nome" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Fornitore" %}</th><th>{% translate "Referente" %}</th><th>{% translate "Scadenza" %}</th><th>{% translate "Stato" %}</th></tr></thead>
+  <tbody>{% for c in items %}
+    <tr class="{% if c.state == 'expired' %}is-late{% endif %}">
+      <td class="t-title"><a href="{{ c.get_absolute_url }}">{{ c.name }}</a>{% if c.check_host %} <span class="faint" title="{% if c.check_error %}{{ c.check_error }}{% else %}{% translate "Scadenza controllata in automatico" %}{% endif %}">{% if c.check_error %}⚠{% else %}⟳{% endif %}</span>{% endif %}<div class="t-sub">{% if c.product %}{{ c.product }} · {% endif %}{% if c.quantity and c.is_license %}{% blocktranslate with used=c.seats_used total=c.quantity %}{{ used }}/{{ total }} in uso{% endblocktranslate %} · {% endif %}{{ c.reference }}{% if c.reference and c.area %} · {% endif %}{{ c.area }} {% include "core/partials/entities.html" with items=c.entities.all %}</div></td>
+      <td>{{ c.get_kind_display }}</td>
+      <td>{% if c.supplier %}<a href="{{ c.supplier.get_absolute_url }}">{{ c.supplier.name }}</a>{% else %}{{ c.vendor|default:"—" }}{% endif %}</td>
+      <td><span class="who">{% avatar c.owner "sm" %}{{ c.owner|display_name }}</span></td>
+      <td style="white-space:nowrap">{{ c.end_date|date:"d/m/Y"|default:"—" }}{% if c.status == 'active' and c.end_date and c.days_left <= 14 %}<div class="t-sub">{% due c.end_date %}</div>{% endif %}</td>
+      <td><span class="cstate cstate-{{ c.state }}">{{ c.state_label }}</span>{% if c.auto_renew %} <span class="faint" title="{% translate "Rinnovo automatico" %}">↻</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="card empty-state"><h2>{% if show == 'attenzione' %}{% translate "Niente in scadenza" %}{% else %}{% translate "Nessun elemento" %}{% endif %}</h2>
+  <p>{% if show == 'attenzione' %}{% translate "Nessuna licenza o contratto è scaduto o nel periodo di preavviso." %}{% else %}{% translate "Aggiungi licenze e contratti a mano o importali dall'agenda di Zimbra." %}{% endif %}</p></div>
+{% endif %}
+{% endblock %}

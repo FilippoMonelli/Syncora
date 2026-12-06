@@ -1,0 +1,144 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{% translate "Progetti" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Progetti" %}</h1></div>
+  <div class="actions">
+    <div class="seg">
+      <a href="?view=list&q={{ q|urlencode }}&status={{ status }}&owner={{ owner }}&area={{ area|urlencode }}" class="{% if view == 'list' %}on{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>{% translate "Elenco" %}</a>
+      <a href="?view=board&q={{ q|urlencode }}&status={{ status }}&owner={{ owner }}&area={{ area|urlencode }}" class="{% if view == 'board' %}on{% endif %}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/></svg>{% translate "Bacheca" %}</a>
+    </div>
+    <a class="btn btn-primary" href="{% url 'project_create' %}">{% translate "＋ Nuovo progetto" %}</a>
+  </div>
+</div>
+
+<form class="toolbar" method="get">
+  <input type="hidden" name="view" value="{{ view }}">
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <div class="search"><input type="search" name="q" value="{{ q }}" placeholder="{% translate "Cerca per titolo, codice, area…" %}"></div>
+  <select name="status" onchange="this.form.submit()">
+    <option value="open" {% if status == 'open' %}selected{% endif %}>{% translate "Aperti" %}</option>
+    <option value="overdue" {% if status == 'overdue' %}selected{% endif %}>{% translate "In ritardo" %}</option>
+    {% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    <option value="all" {% if status == 'all' %}selected{% endif %}>{% translate "Tutti" %}</option>
+  </select>
+  <select name="owner" onchange="this.form.submit()">
+    <option value="">{% translate "Tutti i responsabili" %}</option>
+    <option value="me" {% if owner == 'me' %}selected{% endif %}>{% translate "Che mi riguardano" %}</option>
+    <option value="none" {% if owner == 'none' %}selected{% endif %}>{% translate "Senza responsabile" %}</option>
+    {% for u in owners %}<option value="{{ u.pk }}" {% if owner == u.pk|stringformat:'s' %}selected{% endif %}>{{ u|display_name }}</option>{% endfor %}
+  </select>
+  {% if areas %}
+  <select name="area" onchange="this.form.submit()">
+    <option value="">{% translate "Tutte le aree" %}</option>
+    {% for a in areas %}<option value="{{ a }}" {% if area == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  {% if entities %}<select name="ente" onchange="this.form.submit()"><option value="">{% translate "Tutti i Comuni" %}</option>{% for e in entities %}<option value="{{ e.pk }}" {% if ente == e.pk|stringformat:'s' %}selected{% endif %}>{{ e.name }}</option>{% endfor %}</select>{% endif %}
+  <button class="btn" type="submit">{% translate "Filtra" %}</button>
+</form>
+
+{% if view == "list" %}
+  {% if projects %}
+  <form id="bulk" method="post" action="{% url 'project_bulk_delete' %}" data-confirm="{% translate "Eliminare {n} progetti con attività, diario, commenti, ore e allegati? La timeline resta registrata." %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr>
+        <th class="t-check"><input type="checkbox" data-bulk-all title="{% translate "Seleziona tutti" %}" aria-label="{% translate "Seleziona tutti" %}"></th>
+        {% with base="?view=list&q="|add:q|add:"&status="|add:status|add:"&owner="|add:owner|add:"&area="|add:area %}
+        <th><a href="{{ base }}&sort=title" class="{% if sort == 'title' %}sorted{% endif %}">{% translate "Progetto" %}</a></th>
+        <th>{% translate "Stato" %}</th>
+        <th>{% translate "Responsabile" %}</th>
+        <th style="width:140px">{% translate "Avanzamento" %}</th>
+        <th><a href="{{ base }}&sort=priority" class="{% if sort == 'priority' %}sorted{% endif %}">{% translate "Priorità" %}</a></th>
+        <th><a href="{{ base }}&sort=due" class="{% if sort == 'due' %}sorted{% endif %}">{% translate "Scadenza" %}</a></th>
+        <th><a href="{{ base }}&sort=updated" class="{% if sort == 'updated' %}sorted{% endif %}">{% translate "Aggiornato" %}</a></th>
+        {% endwith %}
+      </tr></thead>
+      <tbody>
+      {% for p in projects %}
+        <tr class="{% if p.is_overdue %}is-late{% endif %}">
+          <td class="t-check"><input type="checkbox" name="ids" value="{{ p.pk }}" aria-label="{% blocktranslate with title=p.title %}Seleziona {{ title }}{% endblocktranslate %}"></td>
+          <td class="t-title">
+            <a href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% include "core/partials/flags.html" with o=p %}
+            <div class="t-sub">{% if p.code %}<span class="mono">{{ p.code }}</span> · {% endif %}{{ p.area|default:"" }} {% include "core/partials/entities.html" with items=p.entities.all %}</div>
+          </td>
+          <td>{% include "core/partials/status.html" %}</td>
+          <td><span class="who">{% avatar p.owner "sm" %}{{ p.owner|display_name }}</span></td>
+          <td>
+            {% with pc=p.n_done|pct:p.n_tasks %}
+            <div class="progress-row"><div class="progress {% if pc == 100 %}is-done{% endif %}"><span style="width:{{ pc }}%"></span></div>{% if p.n_tasks %}{{ p.n_done }}/{{ p.n_tasks }}{% else %}—{% endif %}</div>
+            {% endwith %}
+          </td>
+          <td><span class="prio prio-{{ p.priority }}">{{ p.get_priority_display }}</span></td>
+          <td>{% due p.due_date p.status %}</td>
+          <td class="muted" style="font-size:.82rem;white-space:nowrap">{{ p.updated_at|date:"d/m/Y" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "core/partials/bulk_bar.html" %}
+  </form>
+  {% else %}
+  <div class="card empty-state">
+    <h2>{% translate "Nessun progetto trovato" %}</h2>
+    <p>{% translate "Prova a cambiare i filtri, oppure crea un progetto o importa il vostro file Excel." %}</p>
+    <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="{% url 'project_create' %}">{% translate "＋ Nuovo progetto" %}</a><a class="btn" href="{% url 'import_projects' %}">{% translate "Importa da Excel" %}</a></div>
+  </div>
+  {% endif %}
+{% else %}
+  <div class="board">
+    {% for c in columns %}
+    <div class="col" data-status="{{ c.status }}">
+      <div class="col-head"><span class="pill pill-{{ c.status }}">{{ c.label }}</span><span class="badge-count">{{ c.items|length }}</span></div>
+      <div class="col-body">
+        {% for p in c.items %}
+        <div class="kcard {% if p.is_overdue %}is-late{% endif %}" draggable="true" data-id="{{ p.pk }}" data-url="{% url 'project_set_status' p.pk %}">
+          <a class="kcard-title" href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% include "core/partials/flags.html" with o=p %}
+          {% if p.n_tasks %}{% with pc=p.n_done|pct:p.n_tasks %}<div class="progress-row"><div class="progress {% if pc == 100 %}is-done{% endif %}"><span style="width:{{ pc }}%"></span></div>{{ p.n_done }}/{{ p.n_tasks }}</div>{% endwith %}{% endif %}
+          <div class="kcard-meta">
+            <span class="who">{% avatar p.owner "sm" %}{% if p.area %}<span class="tag">{{ p.area }}</span>{% endif %}</span>
+            {% due p.due_date p.status %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="faint" style="font-size:.82rem;margin-top:10px">{% translate "Trascina una scheda in un'altra colonna per cambiarne lo stato. I completati restano visibili per 30 giorni." %}</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if view == "board" %}
+<script>
+(function () {
+  const csrf = document.cookie.split("; ").find(c => c.startsWith("csrftoken="))?.split("=")[1];
+  let dragged = null;
+  document.querySelectorAll(".kcard").forEach(card => {
+    card.addEventListener("dragstart", e => { dragged = card; card.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
+    card.addEventListener("dragend", () => { card.classList.remove("dragging"); dragged = null; });
+  });
+  document.querySelectorAll(".col").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("drop-target"); });
+    col.addEventListener("dragleave", () => col.classList.remove("drop-target"));
+    col.addEventListener("drop", async e => {
+      e.preventDefault(); col.classList.remove("drop-target");
+      if (!dragged || dragged.closest(".col") === col) return;
+      const card = dragged, from = card.closest(".col");
+      col.querySelector(".col-body").prepend(card);
+      const body = new FormData(); body.append("status", col.dataset.status);
+      const r = await fetch(card.dataset.url, { method: "POST", body, headers: { "X-CSRFToken": csrf, "X-Requested-With": "fetch" } });
+      if (!r.ok) { from.querySelector(".col-body").prepend(card); alert("{% translate "Non è stato possibile cambiare lo stato." as m %}{{ m|escapejs }}"); return; }
+      [from, col].forEach(c => c.querySelector(".badge-count").textContent = c.querySelectorAll(".kcard").length);
+    });
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}

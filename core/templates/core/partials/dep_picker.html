@@ -1,0 +1,32 @@
+{% load i18n %}<script>
+(function () {
+  const sel = document.getElementById("id_depends_on");
+  if (!sel) return;
+  const box = document.createElement("div");
+  box.className = "dep-picker";
+  box.innerHTML = '<input type="search" placeholder="{% translate "Cerca progetto o attività…" as m1 %}{{ m1|escapejs }}" aria-label="{% translate "Cerca" as m2 %}{{ m2|escapejs }}"><div class="dep-chips"></div>';
+  sel.parentNode.insertBefore(box, sel);
+  const q = box.querySelector("input"), chips = box.querySelector(".dep-chips");
+  const render = () => {
+    chips.innerHTML = "";
+    [...sel.selectedOptions].forEach(o => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.textContent = o.textContent + " ✕";
+      c.title = "Togli"; c.onclick = () => { o.selected = false; render(); };
+      chips.appendChild(c);
+    });
+    if (!sel.selectedOptions.length) chips.innerHTML = '<span class="faint">{% translate "Nessuna dipendenza: può partire subito." as m %}{{ m|escapejs }}</span>';
+  };
+  // clic semplice = aggiungi/togli, senza dover tenere premuto Ctrl
+  sel.addEventListener("mousedown", e => {
+    if (e.target.tagName !== "OPTION") return;
+    e.preventDefault(); e.target.selected = !e.target.selected; render();
+  });
+  sel.addEventListener("change", render);
+  q.addEventListener("input", () => {
+    const t = q.value.trim().toLowerCase();
+    sel.querySelectorAll("option").forEach(o => { o.hidden = t && !o.textContent.toLowerCase().includes(t); });
+  });
+  render();
+})();
+</script>

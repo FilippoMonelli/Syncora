@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Doppia autenticazione" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs"><a href="{% url 'profile' %}">{% translate "Profilo" %}</a></div><h1>{% translate "Doppia autenticazione" %}</h1>
+  <div class="sub">{% translate "Oltre alla password, all'accesso serve un codice di 6 cifre generato da un'app sul telefono." %}</div></div></div>
+<div class="card" style="max-width:680px"><div class="card-body">
+{% if not local %}
+  <p>{% translate "Accedi con le credenziali di Active Directory: la doppia autenticazione, se c'è, la gestisce il dominio." %}</p>
+{% elif codes %}
+  <div class="notice notice-soon" style="margin-bottom:14px">{% translate "Salva questi codici di recupero adesso: non li vedrai più. Ognuno vale una volta sola e serve se perdi o cambi il telefono." %}</div>
+  <pre class="mono" style="columns:2;font-size:1.05rem;line-height:1.9;padding:14px 18px;background:var(--surface-2);border-radius:8px">{% for c in codes %}{{ c }}
+{% endfor %}</pre>
+  <div class="form-foot"><button class="btn" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(document.querySelector('pre').innerText)">{% translate "Copia" %}</button>
+    <a class="btn btn-primary" href="{% url 'profile' %}">{% translate "Li ho salvati" %}</a></div>
+{% elif enabled %}
+  <p><span class="cstate cstate-ok">{% translate "Attiva" %}</span> {% blocktranslate count n=left %}Ti resta {{ n }} codice di recupero.{% plural %}Ti restano {{ n }} codici di recupero.{% endblocktranslate %}</p>
+  <p class="muted" style="font-size:.88rem">{% translate "Per disattivarla o rigenerare i codici di recupero servono la password e un codice dell'app (o di recupero)." %}</p>
+  <form method="post" class="form" autocomplete="off">{% csrf_token %}
+    <div class="form-row">
+      <div class="field"><label for="id_password">{% translate "Password" %}</label><input type="password" name="password" id="id_password" required autocomplete="current-password"></div>
+      <div class="field"><label for="id_code">{% translate "Codice" %}</label><input type="text" name="code" id="id_code" required inputmode="numeric" autocomplete="one-time-code" class="mono"></div>
+    </div>
+    <div class="form-foot" style="justify-content:space-between">
+      <button class="btn btn-ghost btn-danger" name="action" value="disable">{% translate "Disattiva" %}</button>
+      <button class="btn" name="action" value="codes">{% translate "Nuovi codici di recupero" %}</button>
+    </div>
+  </form>
+{% else %}
+  <ol class="tfa-steps">
+    <li>{% translate "Installa sul telefono un'app di autenticazione: Microsoft Authenticator, Google Authenticator, FreeOTP, Aegis o Bitwarden vanno tutte bene." %}</li>
+    <li>{% translate "Nell'app scegli «Aggiungi account» e inquadra questo codice QR:" %}
+      <div style="margin:12px 0;display:inline-block;padding:8px;background:#fff;border-radius:10px;border:1px solid var(--border)">{{ qr|safe }}</div>
+      <div class="muted" style="font-size:.85rem">{% translate "Se non riesci a inquadrarlo, inserisci a mano questa chiave:" %} <div class="mono" style="user-select:all;margin-top:4px;font-size:.95rem;letter-spacing:.05em">{{ secret }}</div></div></li>
+    <li>{% translate "Scrivi qui il codice di 6 cifre che compare nell'app:" %}
+      <form method="post" class="form" style="margin-top:8px;max-width:320px" autocomplete="off">{% csrf_token %}
+        <input type="text" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="7" class="mono" style="font-size:1.2rem;letter-spacing:.2em" placeholder="123456">
+        <button class="btn btn-primary" name="action" value="enable">{% translate "Attiva la doppia autenticazione" %}</button>
+      </form></li>
+  </ol>
+{% endif %}
+</div></div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Importa da Excel" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Importa da Excel" %}</h1><div class="sub">{% translate "Carica il vostro foglio dei progetti: una riga per progetto." %}</div></div></div>
+<div class="steps"><span class="{% if step == 'upload' %}on{% endif %}">{% translate "1. Carica il file" %}</span><span class="{% if step == 'map' %}on{% endif %}">{% translate "2. Abbina le colonne" %}</span><span class="{% if step == 'done' %}on{% endif %}">{% translate "3. Fatto" %}</span></div>
+
+{% if step == "upload" %}
+<div class="card" style="max-width:620px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    {% include "core/_field.html" with f=form.file %}
+    <p class="muted" style="font-size:.86rem">{% translate "Le colonne vengono riconosciute in automatico (Progetto, Responsabile, Scadenza, Stato, Ultimi aggiornamenti…) e potrai correggere l'abbinamento prima di importare. I responsabili vengono collegati agli utenti per nome e cognome, username o email." %}</p>
+    <div class="form-foot"><button class="btn btn-primary" type="submit">{% translate "Continua" %}</button></div>
+  </form>
+</div></div>
+
+{% elif step == "map" %}
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="confirm" value="1">
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-head"><h2>{{ filename }} <span class="badge-count">{% blocktranslate %}{{ n_rows }} righe{% endblocktranslate %}</span></h2></div>
+    <div class="table-wrap">
+      <table class="table map-table preview">
+        <thead><tr>{% for i, h, m in headers %}<th>{{ h }}</th>{% endfor %}</tr>
+          <tr>{% for i, h, m in headers %}<th style="background:var(--surface)"><select name="col_{{ i }}">{% for v, l in fields %}<option value="{{ v }}" {% if v == m %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></th>{% endfor %}</tr></thead>
+        <tbody>{% for r in preview %}<tr>{% for c in r %}<td title="{{ c|default_if_none:'' }}">{{ c|default_if_none:"" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="actions" style="justify-content:space-between">
+    <label class="field-check"><input type="checkbox" name="update_existing" value="1" checked> <span>{% translate "Aggiorna i progetti già presenti (stesso codice o stesso titolo) invece di duplicarli" %}</span></label>
+    <span class="actions"><a class="btn" href="{% url 'import_projects' %}">{% translate "Annulla" %}</a><button class="btn btn-primary" type="submit">{% blocktranslate %}Importa {{ n_rows }} righe{% endblocktranslate %}</button></span>
+  </div>
+</form>
+
+{% else %}
+<div class="card" style="max-width:620px"><div class="card-body">
+  <h2 style="margin-bottom:10px">{% translate "Importazione completata" %}</h2>
+  <p>{% translate "Creati" %} <strong>{{ result.created }}</strong> {% translate "progetti, aggiornati" %} <strong>{{ result.updated }}</strong>{% if result.skipped %}{% blocktranslate with skipped=result.skipped %}, saltate {{ skipped }} righe senza titolo{% endblocktranslate %}{% endif %}.</p>
+  {% if result.unmatched %}
+  <p class="muted">{% translate "Questi nomi non corrispondono a nessun utente, quindi i relativi progetti sono rimasti senza responsabile (è annotato nel diario):" %}</p>
+  <p>{% for n in result.unmatched %}<span class="tag">{{ n }}</span> {% endfor %}</p>
+  <p class="muted" style="font-size:.86rem">{% translate "Crea gli utenti (o falli accedere una volta via LDAP) e ripeti l'importazione: i progetti esistenti verranno aggiornati." %}</p>
+  {% endif %}
+  <div class="form-foot"><a class="btn" href="{% url 'import_projects' %}">{% translate "Importa un altro file" %}</a><a class="btn btn-primary" href="{% url 'project_list' %}">{% translate "Vai ai progetti" %}</a></div>
+</div></div>
+{% endif %}
+{% endblock %}

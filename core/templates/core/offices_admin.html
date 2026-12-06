@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Uffici e Comuni" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Impostazioni" %}</h1><div class="sub">{% translate "Visibili e modificabili solo dai super amministratori." %}</div></div></div>
+{% include "core/partials/settings_tabs.html" %}
+<div class="grid grid-2">
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Uffici" %}</h2></div>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="save_offices">
+      <ul class="list">{% for o in offices %}
+        <li style="display:grid;grid-template-columns:1fr auto;gap:8px">
+          <input type="text" name="name_{{ o.pk }}" value="{{ o.name }}">
+          <label class="field-check" style="align-items:center"><input type="checkbox" name="active_{{ o.pk }}" value="1" {% if o.active %}checked{% endif %}> <span>{% translate "attivo" %}</span></label>
+          <input type="text" name="rec_{{ o.pk }}" value="{{ o.report_recipients }}" placeholder="{% translate "Destinatari del report mensile (facoltativo)" %}" style="grid-column:1/-1;font-size:.84rem">
+          <div class="faint" style="font-size:.78rem;grid-column:1/-1">{% blocktranslate with n_users=o.n_users n_projects=o.n_projects %}{{ n_users }} persone · {{ n_projects }} progetti{% endblocktranslate %}</div>
+        </li>{% endfor %}</ul>
+      <div class="card-body" style="text-align:right;border-top:1px solid var(--border)"><button class="btn btn-primary btn-sm">{% translate "Salva" %}</button></div>
+    </form>
+    <form method="post" class="card-body form" style="border-top:1px solid var(--border)">{% csrf_token %}<input type="hidden" name="action" value="add_office">
+      <div class="field"><label>{% translate "Nuovo ufficio" %}</label><input type="text" name="name" placeholder="{% translate "Es. Ufficio Tecnico, Segreteria generale" %}"></div>
+      <button class="btn btn-sm">{% translate "Aggiungi ufficio" %}</button>
+      <div class="help">{% translate "Ogni ufficio ha i suoi progetti, contratti, procedure, modifiche, riunioni, modelli e manutenzioni. Fornitori, Comuni e utenti sono condivisi. Chi lavora in più uffici li cambia dal menu a sinistra." %}</div>
+    </form>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Comuni ed enti" %}</h2></div>
+    {% if entities %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="save_entities">
+      <ul class="list">{% for e in entities %}
+        <li style="display:grid;grid-template-columns:1fr 90px auto;gap:8px"><input type="text" name="ename_{{ e.pk }}" value="{{ e.name }}"><input type="text" name="eshort_{{ e.pk }}" value="{{ e.short }}" placeholder="{% translate "Sigla" %}">
+          <label class="field-check" style="align-items:center"><input type="checkbox" name="eactive_{{ e.pk }}" value="1" {% if e.active %}checked{% endif %}> <span>{% translate "attivo" %}</span></label></li>{% endfor %}</ul>
+      <div class="card-body" style="text-align:right;border-top:1px solid var(--border)"><button class="btn btn-primary btn-sm">{% translate "Salva" %}</button></div>
+    </form>{% endif %}
+    <form method="post" class="card-body form" style="border-top:1px solid var(--border)">{% csrf_token %}<input type="hidden" name="action" value="add_entities">
+      <div class="field"><label>{% translate "Aggiungi Comuni o enti (uno per riga)" %}</label><textarea name="entities" rows="5" placeholder="{% blocktranslate %}Unione&#10;Comune di …&#10;Comune di …{% endblocktranslate %}"></textarea></div>
+      <button class="btn btn-sm">{% translate "Aggiungi" %}</button>
+      <div class="help">{% translate "Si possono assegnare a progetti, contratti, modifiche e manutenzioni, per filtrare e ripartire ore e attività per Comune." %}</div>
+    </form>
+  </section>
+</div>
+{% endblock %}

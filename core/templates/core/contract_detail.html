@@ -1,0 +1,92 @@
+{% extends "core/base.html" %}{% load syncora i18n %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+<div class="project-head">
+  <div class="crumbs"><a href="{% url 'contract_list' %}">{% translate "Licenze e contratti" %}</a> / {{ c.get_kind_display }}</div>
+  <div class="page-head" style="margin:0">
+    <div><h1>{{ c.name }}</h1></div>
+    <div class="actions"><a class="btn" href="{% url 'contract_edit' c.pk %}">{% translate "Modifica" %}</a></div>
+  </div>
+  {% if c.state == "expired" %}<div class="notice notice-late">{% blocktranslate with end_date=c.end_date|date:"d/m/Y" days_left=c.days_left|stringformat:"d"|slice:"1:" %}Scaduto il {{ end_date }} ({{ days_left }} giorni fa).{% endblocktranslate %}</div>
+  {% elif c.state == "expiring" %}<div class="notice notice-soon">{% blocktranslate with end_date=c.end_date|date:"d/m/Y" days_left=c.days_left %}Scade il {{ end_date }}, tra {{ days_left }} giorni.{% endblocktranslate %}</div>{% endif %}
+  {% if c.renewed_to %}<div class="notice notice-wait">{% translate "Rinnovato: vedi" %} <a href="{{ c.renewed_to.get_absolute_url }}">{% blocktranslate with end_date=c.renewed_to.end_date|date:"d/m/Y" %}la nuova scadenza ({{ end_date }}){% endblocktranslate %}</a>.</div>{% endif %}
+</div>
+<div class="grid grid-main">
+  <div class="grid">
+    {% if c.check_host %}
+    <section class="card" id="controllo">
+      <div class="card-head"><h2>{% translate "Controllo automatico" %}</h2>
+        {% if "contracts.edit" in P %}<form method="post" action="{% url 'contract_check' c.pk %}">{% csrf_token %}<button class="btn btn-sm">{% translate "Controlla ora" %}</button></form>{% endif %}</div>
+      <div class="facts">
+        <div class="fact"><span class="fact-label">{% if c.kind == "domain" %}{% translate "Dominio" %}{% else %}{% translate "Indirizzo" %}{% endif %}</span><span class="fact-value mono">{{ c.check_host }}</span></div>
+        <div class="fact"><span class="fact-label">{% translate "Ultimo controllo" %}</span><span class="fact-value">{% if c.checked_at %}{{ c.checked_at|date:"d/m/Y H:i" }}{% else %}{% translate "mai" %}{% endif %}</span></div>
+        {% if c.check_error %}<div class="notice notice-late" style="margin:10px 18px">{{ c.check_error }}</div>
+        {% elif c.check_info %}
+          {% if c.check_info.subject %}<div class="fact"><span class="fact-label">{% translate "Rilasciato a" %}</span><span class="fact-value">{{ c.check_info.subject }}</span></div>{% endif %}
+          {% if c.check_info.issuer %}<div class="fact"><span class="fact-label">{% translate "Emesso da" %}</span><span class="fact-value">{{ c.check_info.issuer }}</span></div>{% endif %}
+          {% if c.check_info.names %}<div class="fact"><span class="fact-label">{% translate "Nomi coperti" %}</span><span class="fact-value mono" style="font-size:.82rem">{{ c.check_info.names|join:", "|truncatechars:160 }}</span></div>{% endif %}
+          {% if c.check_info.source %}<div class="fact"><span class="fact-label">{% translate "Fonte" %}</span><span class="fact-value">{{ c.check_info.source }}</span></div>{% endif %}
+          {% if c.check_info.trusted is False %}<div class="notice notice-soon" style="margin:10px 18px">{% blocktranslate with why=c.check_info.trust_error %}Un browser non si fiderebbe di questo certificato: {{ why }}{% endblocktranslate %}</div>{% endif %}
+        {% endif %}
+      </div>
+      <div class="card-body faint" style="font-size:.8rem;border-top:1px solid var(--border)">{% translate "Syncora rilegge la scadenza ogni giorno: quando il certificato o il dominio viene rinnovato, la data si aggiorna da sola e lo trovi nello storico." %}</div>
+    </section>
+    {% endif %}
+    {% if c.is_license or keys or assignments %}{% include "core/partials/license_panel.html" %}{% endif %}
+    {% if c.status == "active" and c.end_date %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Rinnovo" %}</h2></div>
+      <div class="card-body grid" style="gap:14px">
+        <form method="post" action="{% url 'contract_renew' c.pk %}" class="renew-form">{% csrf_token %}
+          <div class="field"><label>{% translate "Nuova scadenza" %}</label>{{ renew_form.end_date }}</div>
+          <div class="field"><label>{% translate "Importo (€)" %}</label>{{ renew_form.cost }}</div>
+          <div class="field"><label>{% translate "Nuovo riferimento" %}</label>{{ renew_form.reference }}</div>
+          <button class="btn btn-primary">{% translate "Segna come rinnovato" %}</button>
+        </form>
+        <div class="muted" style="font-size:.84rem">{% translate "Il rinnovo crea una nuova voce con la nuova scadenza; questa resta nello storico come «Rinnovato»." %}</div>
+        {% if c.renewal_project %}
+        <div>{% translate "Progetto di rinnovo:" %} <a href="{{ c.renewal_project.get_absolute_url }}"><strong>{{ c.renewal_project.title }}</strong></a> · {% include "core/partials/status.html" with p=c.renewal_project %}</div>
+        {% else %}
+        <form method="post" action="{% url 'contract_project' c.pk %}" class="actions">{% csrf_token %}
+          <select name="template"><option value="">{% translate "Progetto vuoto" %}</option>{% for t in templates %}<option value="{{ t.pk }}">{% blocktranslate with name=t.name %}Dal modello: {{ name }}{% endblocktranslate %}</option>{% endfor %}</select>
+          <button class="btn">{% translate "Crea progetto di rinnovo" %}</button>
+        </form>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+    {% if c.notes %}<section class="card"><div class="card-head"><h2>{% translate "Note" %}</h2></div><div class="card-body tl-text">{{ c.notes|urlize }}</div></section>{% endif %}
+    <section class="card">
+      <div class="card-head"><h2>{% translate "Storico" %}</h2></div>
+      {% if events %}<ol class="tl-full">{% for e in events %}
+        <li class="tl-ev tl-{{ e.action }}"><span class="tl-time">{{ e.created_at|date:"d/m/y" }}</span><span class="tl-icon">•</span>
+          <div class="tl-body"><div class="tl-msg">{{ e.message }}</div><div class="tl-who">{{ e.user_label }} · {{ e.created_at|date:"H:i" }}</div></div></li>{% endfor %}</ol>
+      {% else %}<div class="card-empty">—</div>{% endif %}
+    </section>
+  </div>
+  <aside class="grid">
+    <section class="card"><div class="facts">
+      <div class="fact"><span class="fact-label">{% translate "Stato" %}</span><span class="fact-value"><span class="cstate cstate-{{ c.state }}">{{ c.state_label }}</span></span></div>
+      <div class="fact"><span class="fact-label">{% translate "Scadenza" %}</span><span class="fact-value">{% if c.end_date %}{{ c.end_date|date:"d/m/Y" }}{% else %}{% translate "Nessuna (perpetua)" %}{% endif %}</span></div>
+      {% if c.product %}<div class="fact"><span class="fact-label">{% translate "Prodotto" %}</span><span class="fact-value">{{ c.product }}</span></div>{% endif %}
+      {% if c.license_type %}<div class="fact"><span class="fact-label">{% translate "Tipo di licenza" %}</span><span class="fact-value">{{ c.get_license_type_display }}</span></div>{% endif %}
+{% if c.end_date %}      <div class="fact"><span class="fact-label">{% translate "Avviso da" %}</span><span class="fact-value">{% blocktranslate with alert_date=c.alert_date|date:"d/m/Y" notice_days=c.notice_days %}{{ alert_date }} ({{ notice_days }} gg prima){% endblocktranslate %}</span></div>{% endif %}
+      {% if c.start_date %}<div class="fact"><span class="fact-label">{% translate "Decorrenza" %}</span><span class="fact-value">{{ c.start_date|date:"d/m/Y" }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Fornitore" %}</span><span class="fact-value">{% if c.supplier %}<a href="{{ c.supplier.get_absolute_url }}">{{ c.supplier.name }}</a>{% else %}{{ c.vendor|default:"—" }}{% endif %}</span></div>
+      {% if c.reference %}<div class="fact"><span class="fact-label">{% translate "Riferimento" %}</span><span class="fact-value">{{ c.reference }}</span></div>{% endif %}
+{% with ents=c.entities.all %}{% if ents %}<div class="fact"><span class="fact-label">{% translate "Comuni" %}</span><span class="fact-value">{% include "core/partials/entities.html" with items=ents %}</span></div>{% endif %}{% endwith %}
+      {% if c.area %}<div class="fact"><span class="fact-label">{% translate "Area / Ente" %}</span><span class="fact-value">{{ c.area }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Referente" %}</span><span class="fact-value who">{% avatar c.owner "sm" %}{{ c.owner|display_name }}</span></div>
+      {% if c.cost %}<div class="fact"><span class="fact-label">{% translate "Importo" %}</span><span class="fact-value">€ {{ c.cost|floatformat:"2g" }}</span></div>{% endif %}
+      {% if c.quantity %}<div class="fact"><span class="fact-label">{% translate "Quantità" %}</span><span class="fact-value">{{ c.quantity }}</span></div>{% endif %}
+      <div class="fact"><span class="fact-label">{% translate "Rinnovo automatico" %}</span><span class="fact-value">{% if c.auto_renew %}{% translate "Sì" %}{% else %}{% translate "No" %}{% endif %}</span></div>
+      {% if c.document %}<div class="fact"><span class="fact-label">{% translate "Documento" %}</span><span class="fact-value"><a href="{% url 'contract_document' c.pk %}">{% translate "Scarica" %}</a></span></div>{% endif %}
+      {% if previous %}<div class="fact"><span class="fact-label">{% translate "Periodo precedente" %}</span><span class="fact-value"><a href="{{ previous.get_absolute_url }}">{% blocktranslate with end_date=previous.end_date|date:"d/m/Y" %}fino al {{ end_date }}{% endblocktranslate %}</a></span></div>{% endif %}
+    </div></section>
+    <form method="post" action="{% url 'contract_dismiss' c.pk %}" onsubmit="return confirm('{% if c.status == 'active' %}{% translate "Segnare come dismesso? Non riceverai più avvisi." as m %}{{ m|escapejs }}{% else %}{% translate "Riattivare?" as m %}{{ m|escapejs }}{% endif %}')">{% csrf_token %}
+      <button class="btn btn-ghost btn-sm">{% if c.status == 'active' %}{% translate "Dismetti (non va rinnovato)" %}{% elif c.status == 'dismissed' %}{% translate "Riattiva" %}{% endif %}</button></form>
+      {% with linked=c.assets.all %}{% if linked and "assets.view" in P %}<section class="card"><div class="card-head"><h2>{% translate "Apparati" %} <span class="badge-count">{{ linked|length }}</span></h2></div>
+      <ul class="list">{% for x in linked %}<li><div class="grow"><a class="title" href="{{ x.get_absolute_url }}">{{ x.name }}</a><div class="meta"><span>{{ x.get_kind_display }}</span>{% if x.location %}<span>{{ x.location }}</span>{% endif %}</div></div></li>{% endfor %}</ul></section>{% endif %}{% endwith %}
+  </aside>
+</div>
+{% endblock %}

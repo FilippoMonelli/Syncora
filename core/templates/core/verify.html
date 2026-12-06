@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}{% load i18n %}
+{% block title %}{% translate "Verifica documento" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Verifica documento" %}</h1><div class="sub">{% translate "Controlla che un PDF esportato sia autentico e non sia stato modificato." %}</div></div></div>
+<div class="card" style="max-width:680px"><div class="card-body">
+  <form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}
+    {% include "core/_field.html" with f=form.file %}
+    <div class="form-foot"><button class="btn btn-primary" type="submit">{% translate "Verifica" %}</button></div>
+  </form>
+  {% if result %}
+    {% if result.ok %}
+    <div class="verify ok">
+      <div class="integrity ok">{% translate "✓ Documento autentico" %}</div>
+      <p>{% translate "È esattamente il PDF dell'" %}<strong>{% blocktranslate with pk=result.record.pk %}export n. {{ pk }}{% endblocktranslate %}</strong> {% blocktranslate with project_label=result.record.project_label created_at=result.record.created_at|date:"d/m/Y \a\l\l\e H:i" user_label=result.record.user_label %}del progetto «{{ project_label }}», generato il {{ created_at }} da {{ user_label }}.{% endblocktranslate %}</p>
+      {% if result.record.project %}<p><a href="{% url 'project_timeline' result.record.project.pk %}">{% translate "Apri la timeline del progetto →" %}</a></p>{% endif %}
+    </div>
+    {% else %}
+    <div class="verify bad">
+      <div class="integrity bad">{% translate "✕ Nessuna corrispondenza" %}</div>
+      <p>{% translate "Questo file non corrisponde a nessun PDF esportato da qui. È stato modificato dopo l'esportazione, oppure non proviene da questa applicazione." %}</p>
+    </div>
+    {% endif %}
+    <div class="faint mono" style="font-size:.74rem;word-break:break-all;margin-top:8px">{% blocktranslate with digest=result.digest %}SHA-256 del file: {{ digest }}{% endblocktranslate %}</div>
+  {% endif %}
+</div></div>
+{% endblock %}
